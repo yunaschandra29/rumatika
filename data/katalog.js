@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "origami-pangkat",
+      "judul": "Origami Pangkat",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Bilangan berpangkat, bentuk akar, merasionalkan penyebut, dan bentuk baku",
+      "tujuan": "MPI bergaya paper cutout: Raka dan Sekar belajar bersama Bu Laras di Bengkel Kertas Arunika. Delapan modul novel visual dengan laboratorium maya: melipat kertas sampai tebalnya melewati jarak Bumi–Bulan, kubus satuan, tebak tanda basis negatif, pita kertas untuk sifat perkalian, pembagian, dan perpangkatan, menggunting kertas untuk pangkat nol dan negatif, persegi dan kubus karton untuk akar, pohon faktor bentuk akar, animasi akar sekawan, serta geser koma dan Skala Semesta dari virus sampai Matahari. Dilengkapi Ringkasan Materi 8 topik dengan langkah bertahap, 32 latihan bantuan bertingkat berlabel Bloom, Uji Kompetensi 20 soal gaya TKA, LKM dan ringkasan modul ajar siap cetak, serta Laporan Belajar A4.",
+      "durasi": "3 × 80",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "aᵐ × aⁿ = aᵐ⁺ⁿ",
+      "url": "karya/fase-d/origami-pangkat/",
+      "sampul": "assets/img/origami-pangkat.webp",
+      "ukuran": "3,5 MB",
+      "video": "pangkat-nol"
+    },
+    {
       "id": "akademi-sigap",
       "judul": "Akademi SIGAP",
       "fase": "D",

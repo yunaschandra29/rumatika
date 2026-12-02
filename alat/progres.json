@@ -1,5 +1,15 @@
 [
  {
+  "id": "origami-pangkat",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "MPI",
+  "judul": "Origami Pangkat",
+  "topik": "Bilangan berpangkat, bentuk akar, merasionalkan penyebut, dan bentuk baku",
+  "status": "Tayang",
+  "catatan": "3,5 MB"
+ },
+ {
   "id": "akademi-sigap",
   "fase": "D",
   "jenjang": "SMP",

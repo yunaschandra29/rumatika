@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "origami-pangkat",
+   "judul": "Origami Pangkat",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "akademi-sigap",
    "judul": "Akademi SIGAP",
    "jenis": "MPI",
