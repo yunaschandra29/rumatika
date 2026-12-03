@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "dapur-seimbang",
+   "judul": "Dapur Seimbang",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "origami-pangkat",
    "judul": "Origami Pangkat",
    "jenis": "MPI",

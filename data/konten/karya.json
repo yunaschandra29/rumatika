@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "dapur-seimbang",
+      "judul": "Dapur Seimbang",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Persamaan dan pertidaksamaan linear satu variabel, garis bilangan, dan pemodelan masalah",
+      "tujuan": "MPI bergaya claymation: timbangan digital Toko Roti Sari Rasa mati tiga hari sebelum bazar, sehingga Alya dan Dimas belajar memakai neraca tua bersama Ibu Sari. Lima modul novel visual dengan laboratorium maya: pemilah kartu resep untuk kalimat terbuka, Neraca Nenek yang miring bila hanya satu sisi diubah, Meja Racik Persamaan untuk variabel di kedua ruas, tanda kurung, dan pecahan, garis bilangan dengan simulasi tanda dibalik saat dikali bilangan negatif, serta Meja Kasus bazar untuk empat langkah pemodelan. Dilengkapi 20 latihan bantuan bertingkat berlabel Bloom dengan penjaring miskonsepsi, Uji Sumatif 20 soal acak, Ringkasan Materi 12 kartu, LKM dan ringkasan modul ajar siap cetak, serta Laporan Belajar A4.",
+      "durasi": "6 × 80",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "ax + b = c",
+      "url": "karya/fase-d/dapur-seimbang/",
+      "sampul": "assets/img/dapur-seimbang.webp",
+      "ukuran": "3,9 MB",
+      "video": "timbangan-persamaan"
+    },
+    {
       "id": "origami-pangkat",
       "judul": "Origami Pangkat",
       "fase": "D",
