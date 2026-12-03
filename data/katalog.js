@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "jejak-pola",
+      "judul": "Jejak Pola: Akhir Pekan Bersama Ayah",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Prediksi pola susunan benda dan bilangan (generalisasi pola)",
+      "tujuan": "Novel visual 5 episode bergaya 3D: Raka mengira pola bilangan tidak berguna, lalu diajak Ayah berkeliling kota sambil mengisi Jurnal Pola. Setiap episode memadukan Ayah yang menerangkan, Raka yang keliru dengan percaya diri, dan murid yang menjawab: menyusun sendiri pot bunga 1, 3, 5, … di Taman Kota hingga menemukan Uₙ = 2n − 1, membedah antrean motor di lampu merah menjadi a + (n − 1)b beserta algoritmanya, menata kursi aula 4, 7, 10, … untuk mencari suku ke-20 dan nomor baris dari banyak kursi, membandingkan tumpukan kaleng dan ubin persegi yang tidak bertambah tetap, serta merencanakan tabungan kado Ibu. Ditutup Mode Pameran merancang dekorasi bendera berpola dengan rumus sendiri. Menu drum roll, peta kota, tiga kesempatan dengan petunjuk bertingkat, soal berlabel Bloom, refleksi tiap episode, dan Jurnal Pola A4 siap cetak.",
+      "durasi": "4 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "Uₙ = a + (n − 1)b",
+      "url": "karya/fase-d/jejak-pola/",
+      "sampul": "assets/img/jejak-pola.webp",
+      "ukuran": "4,9 MB",
+      "video": ""
+    },
+    {
       "id": "dapur-seimbang",
       "judul": "Dapur Seimbang",
       "fase": "D",

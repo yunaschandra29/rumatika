@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "jejak-pola",
+   "judul": "Jejak Pola: Akhir Pekan Bersama Ayah",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "dapur-seimbang",
    "judul": "Dapur Seimbang",
    "jenis": "MPI",
