@@ -917,7 +917,7 @@ addEventListener('keydown',e=>{if(!$('#lbx'))return;if(e.key=='Escape')$('#lbx')
 var PS=null,PSA=null,TQ=null,TKEY='sum',TNM='Sumatif';
 TT.is='Isian Singkat';ICO.pre='🧭';ICO.lkpd='📄';
 MDESC.pre='Tes awal 10 soal sebelum bermain. Nilainya tidak memengaruhi cerita, tetapi menjadi titik awal untuk melihat kemajuanmu.';
-MDESC.lkpd='Lembar kerja kelompok: tabel angsuran, perbandingan skema, jurnal keputusan, refleksi, dan rubrik. Bisa dicetak atau diunduh.';
+MDESC.lkpd='Lembar kerja kelompok: tabel angsuran, perbandingan skema, jurnal keputusan, refleksi, dan rubrik. Bisa dilihat dan dicetak.';
 const isq=(q,ans,u,e,tol)=>({t:'is',q,ans,u,e,tol});
 function numIn(x){let s=String(x==null?'':x).toLowerCase().replace(/rp|\s/g,'');let m=1;if(/juta|jt/.test(s))m=1e6;else if(/ribu|rb/.test(s))m=1e3;s=s.replace(/[^0-9.,-]/g,'');if(!s)return NaN;
  if(s.includes('.')&&s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)*m}
@@ -1063,9 +1063,9 @@ function lkBody(K){const A=pmt(50e6,.01,36),an=pmt(16e6,.015,24),fl=16e6*1.36/24
 function lkDoc(K){return `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>LKPD Warisan Cicilan${K?' (Kunci Guru)':''}</title><style>@page{size:A4;margin:14mm}body{margin:0;padding:12mm;background:#fff}${LKCSS}@media print{body{padding:0}}</style></head><body><div class="lk">${lkBody(K)}</div></body></html>`}
 let LKK=false;
 function lkpd(K){LKK=!!K;a4x();const d=document.createElement('div');d.id='a4';
- d.innerHTML=`<style>${LKCSS}</style><div class=a4bar><b>LKPD Kelompok${LKK?' · Kunci Guru':''}</b><span><button onclick="window.print()">🖨 Cetak / Simpan PDF</button><button onclick="dlLK()">⬇ Unduh LKPD</button><button onclick="lkpd(!LKK)">${LKK?'Sembunyikan kunci':'Tampilkan kunci guru'}</button><button onclick="a4x()">Tutup</button></span></div><div class="a4p lk">${lkBody(LKK)}</div><div id=lkmsg class=lkmsg></div>`;
+ d.innerHTML=`<style>${LKCSS}</style><div class=a4bar><b>LKPD Kelompok${LKK?' · Kunci Guru':''}</b><span><button onclick="window.print()">🖨 Cetak / Simpan PDF</button><button onclick="lkpd(!LKK)">${LKK?'Sembunyikan kunci':'Tampilkan kunci guru'}</button><button onclick="a4x()">Tutup</button></span></div><div class="a4p lk">${lkBody(LKK)}</div><div id=lkmsg class=lkmsg></div>`;
  document.body.appendChild(d);document.body.classList.add('a4on')}
-async function dlLK(){const name=`LKPD-Warisan-Cicilan${LKK?'-Kunci-Guru':''}.html`,data=lkDoc(LKK),msg=t=>{const m=$('#lkmsg');if(m){m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),3200)}};
+async function dlLK(){return;/* fitur unduh dimatikan */const name=`LKPD-Warisan-Cicilan${LKK?'-Kunci-Guru':''}.html`,data=lkDoc(LKK),msg=t=>{const m=$('#lkmsg');if(m){m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),3200)}};
  let dl=null;try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:name,data});msg('LKPD tersimpan. Buka berkasnya dengan peramban atau Microsoft Word.')}catch(e){if(e&&e.code=='declined')return;msg('Unduhan tidak tersedia di tampilan ini. Gunakan tombol Cetak / Simpan PDF.')}return}
  try{const u=URL.createObjectURL(new Blob([data],{type:'text/html'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('LKPD diunduh. Buka dengan peramban atau Microsoft Word.')}catch(e){msg('Unduhan gagal. Gunakan tombol Cetak / Simpan PDF.')}}
@@ -1108,13 +1108,13 @@ function presShow(){const r=tScore(PQ,PSA||[]),fresh=NAMA=='Kamu';
 function preOpen(){if(PS!=null&&PSA){presShow();return}startTest('pre')}
 function menu(){const m=(k,l,c,x,msg)=>({k,l,c,lk:x,ic:ICO[k],info:`<b>${l}</b><p>${MDESC[k]}</p>`,msg});
  drum([m('game','Game','#d8892f'),m('profil','Profil','#c0443c'),m('ref','Referensi','#7a4fb0'),m('set','Pengaturan','#3f9f7a'),m('sum','Sumatif','#b8901f',E3.size<5,'Terbuka setelah Episode 3 selesai')],mi,k=>{mi=DR.i;({game:eps,profil:profil,ref:refer,set:stg,sum:sum})[k]()},'home()','Menu Utama',`Halo, ${esc(NAMA)}! Kelas ${KLS}`)}
-MDESC.ref='Sumber materi, galeri aset beserta prompt-nya, dan LKPD kelompok yang bisa dicetak atau diunduh.';
+MDESC.ref='Sumber materi, galeri aset beserta prompt-nya, dan LKPD kelompok yang bisa dilihat dan dicetak.';
 function dlLKk(K){LKK=!!K;dlLK()}
 
 function refer(){if(RFT!=2){refer0();}else{MODE='';wrap(`<div class=scr style="background:url(${ASSET.menuBg}) center/cover;padding:0"><div class=dimL></div><button class=pill style="position:absolute;left:28px;top:20px;z-index:3" onclick="menu()">← Menu Utama</button><h1 class=pgt>Referensi</h1><div class=rst style="top:138px;z-index:3"></div>
- <div class="gl rfl" style="top:186px"><p class=muted style="margin:0 0 14px">LKPD dipakai berkelompok (4 orang) sambil memainkan gim: tabel angsuran, perbandingan flat dan efektif, jurnal keputusan, rekam jejak tiga generasi, refleksi, dan rubrik penilaian. Unduhan berupa berkas .html yang bisa dibuka di peramban atau Microsoft Word, lalu dicetak.</p>
- <div class=lkg><div class=lkc><div class=lki>📄</div><b>LKPD Siswa</b><p>Lembar kerja kosong untuk diisi kelompok. 4 halaman A4.</p><div><button class=btn onclick="lkpd(false)">Lihat dan cetak</button><button class=pill onclick="dlLKk(false)">⬇ Unduh</button></div></div>
- <div class=lkc><div class=lki>🔑</div><b>Kunci Guru</b><p>LKPD yang sama dengan jawaban, angka hasil hitung, jalur terbaik Episode 1, dan pedoman rubrik.</p><div><button class=btn onclick="lkpd(true)">Lihat dan cetak</button><button class=pill onclick="dlLKk(true)">⬇ Unduh</button></div></div></div></div><div id=lkmsg class=lkmsg></div></div>`)}
+ <div class="gl rfl" style="top:186px"><p class=muted style="margin:0 0 14px">LKPD dipakai berkelompok (4 orang) sambil memainkan gim: tabel angsuran, perbandingan flat dan efektif, jurnal keputusan, rekam jejak tiga generasi, refleksi, dan rubrik penilaian.</p>
+ <div class=lkg><div class=lkc><div class=lki>📄</div><b>LKPD Siswa</b><p>Lembar kerja kosong untuk diisi kelompok. 4 halaman A4.</p><div><button class=btn onclick="lkpd(false)">Lihat dan cetak</button></div></div>
+ <div class=lkc><div class=lki>🔑</div><b>Kunci Guru</b><p>LKPD yang sama dengan jawaban, angka hasil hitung, jalur terbaik Episode 1, dan pedoman rubrik.</p><div><button class=btn onclick="lkpd(true)">Lihat dan cetak</button></div></div></div></div><div id=lkmsg class=lkmsg></div></div>`)}
  const t=$('.rst');if(t)t.innerHTML=['Sumber','Galeri Aset','LKPD'].map((x,i)=>`<button class="${i==RFT?'on':''}" onclick="RFT=${i};refer()">${x}</button>`).join('')}
 
 loadS();home();

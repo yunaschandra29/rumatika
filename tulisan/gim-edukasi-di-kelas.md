@@ -58,7 +58,7 @@ Tidak semua gim cocok untuk setiap momen dalam pelajaran.
 
 ## Jika internet tidak stabil
 
-Banyak kelas tidak memiliki internet yang andal. Pilih gim yang bisa diunduh lebih dulu dan dibuka tanpa koneksi. Semua karya di Rumatika berupa satu berkas HTML, sehingga bisa disimpan di laptop sebelum berangkat ke sekolah dan dibuka langsung di browser.
+Banyak kelas tidak memiliki internet yang andal. Buka gimnya lebih dulu saat sinyal masih ada, misalnya di ruang guru, lalu biarkan tabnya tetap terbuka. Semua karya di Rumatika berupa satu halaman yang dimuat sekaligus, sehingga tetap bisa dimainkan setelah termuat meskipun sinyal hilang di kelas.
 
 ## Mulai dari satu gim
 

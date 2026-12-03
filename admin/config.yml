@@ -97,7 +97,7 @@ collections:
               - { name: ukuran, label: Ukuran berkas, widget: string, required: false, hint: Terisi otomatis saat berkas karya diunggah. }
               - { name: video, label: Tautan video pendamping, widget: string, required: false }
               - name: perangkatAjar
-                label: Perangkat Ajar Guru
+                label: Perangkat Ajar Guru (tidak ditampilkan; fitur unduh dimatikan)
                 label_singular: berkas
                 widget: list
                 required: false

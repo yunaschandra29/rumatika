@@ -819,16 +819,9 @@ var Catatan = {
     return out.join("\r\n");
   },
   unduh: function(){
-    var nama = "log-misi-perkemahan-" + new Date().toISOString().slice(0,10) + ".csv";
-    var isi = "\uFEFF" + this.csv();
-    try {
-      var b = new Blob([isi], {type:"text/csv;charset=utf-8"});
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(b); a.download = nama;
-      document.body.appendChild(a); a.click();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-    } catch(e){
-      pesan("Log keputusan", "<p>Perangkat ini tidak mengizinkan unduhan. Salin isi berikut:</p>" +
+    /* fitur unduh dimatikan: log ditampilkan untuk dibaca atau disalin */
+    {
+      pesan("Log keputusan", "<p>Catatan keputusan kelas. Pilih teksnya untuk disalin bila perlu.</p>" +
         '<pre style="max-height:40vh;overflow:auto;font-family:var(--f-num);font-size:calc(var(--u)*1.8);white-space:pre-wrap">' +
         this.csv().replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</pre>");
     }
@@ -2234,7 +2227,7 @@ function caraBermain(){
     "<li><b>Kartu Bukti</b> di kanan atas menyimpan semua data yang sudah dibuka.</li>" +
     "<li>Setiap Titik Musyawarah diberi label <b>level Bloom</b> (C3\u2013C5). Jawaban dan perhitungannya ada di <b>Menu \u2192 Kunci guru</b>; jangan ditayangkan saat murid berdiskusi.</li>" +
     "<li>Untuk memulai pembelajaran dari pos tengah (misalnya pertemuan kedua), tekan <b>Menu</b> lalu <b>Buka semua pos</b>.</li>" +
-    "<li>Tekan <b>Menu</b> lalu <b>Unduh log</b> untuk mengambil catatan keputusan kelas sebagai bahan refleksi.</li>" +
+    "<li>Tekan <b>Menu</b> lalu <b>Lihat log</b> untuk membaca catatan keputusan kelas sebagai bahan refleksi.</li>" +
     "</ol>");
 }
 
@@ -2383,7 +2376,7 @@ function gambarAkhir(){
 
   var brs = E("div");
   brs.style.display = "flex"; brs.style.gap = "calc(var(--w)*1.4)"; brs.style.justifyContent = "flex-end";
-  var bu = E("button", "tombol sepi", "Unduh log keputusan");
+  var bu = E("button", "tombol sepi", "Lihat log keputusan");
   var bm = E("button", "tombol", "Main lagi");
   bu.addEventListener("click", function(){ Bunyi.klik(); Catatan.unduh(); });
   bm.addEventListener("click", function(){ Bunyi.klik(); Jam.sembunyi(); ulangKeadaan(); pergi("mulai"); });
@@ -2449,7 +2442,7 @@ document.getElementById("b-menu").addEventListener("click", function(){
       '<button class="tombol sepi" id="m-regu">Ubah jumlah kelompok</button>' +
       '<button class="tombol sepi" id="m-kunci">Kunci guru</button>' +
       '<button class="tombol sepi" id="m-cara">Cara bermain</button>' +
-      '<button class="tombol sepi" id="m-log">Unduh log keputusan</button>' +
+      '<button class="tombol sepi" id="m-log">Lihat log keputusan</button>' +
       '<button class="tombol sepi" id="m-ulang">Mulai dari awal</button>' +
       '<button class="tombol" id="m-tutup2">Tutup</button>' +
     "</div>"

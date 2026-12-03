@@ -17,3 +17,5 @@ package-lock.json
 tulisan
 unggah
 data/konten
+# Fitur unduh dimatikan: perangkat ajar (LKPD, RPM, kunci) tidak disajikan di situs
+karya/*/*/perangkat

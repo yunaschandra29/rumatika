@@ -1344,7 +1344,7 @@ function logMisconception(soalHtml, pesanHtml){
 }
 
 /* --------------------------------------------------------------------
-   LAPORAN KELAS — ringkasan yang bisa diunduh/disalin siswa untuk guru
+   LAPORAN KELAS — ringkasan yang bisa disalin atau dicetak siswa untuk guru
    -------------------------------------------------------------------- */
 function fmtTanggal(iso){
   try{ return new Date(iso).toLocaleString('id-ID', {dateStyle:'long', timeStyle:'short'}); }
@@ -1443,7 +1443,7 @@ function buildReportText(){
   return L.join('\n');
 }
 function slugName(s){ return String(s||'kadet').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') || 'kadet'; }
-function downloadReport(){
+function downloadReport(){ return; /* fitur unduh dimatikan */
   const txt = buildReportText();
   const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob);
@@ -1463,7 +1463,7 @@ async function copyReport(btn){
     ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
     document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); toast('Laporan disalin ke papan klip'); }
-    catch(e2){ toast('Gagal menyalin — gunakan tombol unduh'); }
+    catch(e2){ toast('Gagal menyalin, gunakan tombol cetak'); }
     ta.remove();
   }
 }
@@ -1877,7 +1877,7 @@ function openInfo(kind, back){
     const weak = reinforcementList();
     b.innerHTML = `
       <div class="lab-brief"><div class="t">RINGKASAN UNTUK GURU</div>
-        <p>Laporan ini tersimpan hanya di perangkat ini. Unduh, salin, atau cetak untuk dikirim ke gurumu — lewat WhatsApp, email, kertas, atau cara lain yang diarahkan gurumu.</p></div>
+        <p>Laporan ini tersimpan hanya di perangkat ini. Salin atau cetak untuk dikirim ke gurumu — lewat WhatsApp, email, kertas, atau cara lain yang diarahkan gurumu.</p></div>
       <div class="rstats" style="margin:1.4cqh 0;grid-template-columns:repeat(5,1fr)">
         <div class="rstat"><div class="v">${S.level}</div><div class="l">LEVEL</div></div>
         <div class="rstat"><div class="v">${S.xp}</div><div class="l">XP TOTAL</div></div>
@@ -1895,12 +1895,10 @@ function openInfo(kind, back){
         <p>${misList.slice(0,5).map(([msg,n])=>`<b style="color:var(--gold)">${n}×</b> ${esc(msg)}`).join('<br>')}</p></div>` : ''}
       <div style="display:flex;gap:1cqw;flex-wrap:wrap">
         <button class="btn primary sm" id="btnPrReport">CETAK LAPORAN</button>
-        <button class="btn sm" id="btnDlReport">UNDUH (.txt)</button>
         <button class="btn sm" id="btnCpReport">SALIN</button>
         <button class="btn sm ghost" id="btnResetProgress" style="margin-left:auto;color:var(--bad);border-color:rgba(255,107,107,.4)">HAPUS PROGRES</button>
       </div>`;
     $('#btnPrReport').onclick = ()=>{ Audio2.click(); printReport(); };
-    $('#btnDlReport').onclick = ()=>{ Audio2.click(); downloadReport(); };
     $('#btnCpReport').onclick = ()=>{ Audio2.click(); copyReport(); };
     $('#btnResetProgress').onclick = ()=>{
       if(!confirm('Semua progres (' + S.name + ') akan dihapus dari perangkat ini dan tidak bisa dikembalikan. Lanjutkan?')) return;

@@ -61,8 +61,9 @@
   /* ---------- komponen ---------- */
   function perangkatAjar(k) { return Array.isArray(k.perangkatAjar) ? k.perangkatAjar.filter(function (b) { return b && b.berkas; }) : []; }
 
+  /* Fitur unduh dimatikan: perangkat ajar tidak ditampilkan dan berkasnya tidak disajikan (lihat .assetsignore). */
   function blokPerangkatAjar(k) {
-    var daftar = perangkatAjar(k);
+    var daftar = [];
     if (!daftar.length) return '';
     return '<section class="perangkat-ajar" aria-labelledby="judul-perangkat-ajar">' +
       '<h2 id="judul-perangkat-ajar">Perangkat Ajar Guru</h2>' +
@@ -89,7 +90,7 @@
       '<div class="kartu-isi">' +
         '<div class="chip-baris"><span class="chip" data-jenis="' + j + '">' + esc(k.jenis) + '</span>' +
         '<span class="chip">Fase ' + esc(k.fase) + '</span>' +
-        (perangkatAjar(k).length ? '<span class="chip chip-ajar">' + (perangkatAjar(k).some(function (p) { return /LKPD|LKM|RPM/.test(p.nama); }) ? 'LKPD &amp; RPM' : 'Perangkat guru') + '</span>' : '') + '</div>' +
+        '</div>' +
         '<h3>' + esc(k.judul) + '</h3>' +
         '<p>' + esc(k.topik) + '</p>' +
         '<div class="kartu-kaki"><span>' + esc(k.durasi) + ' menit</span><span>' +
@@ -295,7 +296,7 @@
           '<span class="rumus">' + esc(k.simbol) + '</span>' +
           '<button class="tombol tombol-muat" type="button" id="tombol-muat">Muat di halaman ini' + (k.ukuran ? ' · ' + esc(k.ukuran) : '') + '</button>' +
           '<p>Karya dimuat setelah diklik, supaya kuota HP tidak terpakai sebelum siap.</p></div>' +
-        (k.sampul ? '<p class="ket-muat">Klik gambar untuk memuat gim di halaman ini. Gim baru diunduh setelah diklik, supaya kuota HP tidak terpakai sebelum siap.</p>' : '')
+        (k.sampul ? '<p class="ket-muat">Klik gambar untuk memuat gim di halaman ini. Gim baru dimuat setelah diklik, supaya kuota HP tidak terpakai sebelum siap.</p>' : '')
       : '<div class="bingkai bingkai-segera ada-sampul-segera" data-jenis="' + j + '">' +
           '<img class="sampul-gambar" src="' + esc(sampulKarya(k)) + '" alt="Karya sedang dibangun" onerror="this.remove()">' +
           '<span class="rumus">' + esc(k.simbol) + '</span></div>' +
@@ -313,7 +314,6 @@
       '<a href="https://wa.me/?text=' + encodeURIComponent(k.judul + " · " + k.jenis + " Fase " + k.fase + "\n" + bagikan) +
         '" target="_blank" rel="noopener">Bagikan ke WhatsApp</a>'
     ];
-    if (siap && !PRATINJAU) kedua.push('<a href="' + esc(alamat(k)) + '" download="' + esc(k.id) + '.html">Unduh offline' + (k.ukuran ? ' (' + esc(k.ukuran) + ')' : '') + '</a>');
     if (v) {
       kedua.push(v.status === "tayang" && idYoutube(v.url)
         ? '<button class="tautan-tombol" type="button" data-putar="' + esc(v.id) + '">Tonton videonya</button>'
