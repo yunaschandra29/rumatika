@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "titik-temu",
+   "judul": "Titik Temu: Misi Ketua Panitia",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "jejak-pola",
    "judul": "Jejak Pola: Akhir Pekan Bersama Ayah",
    "jenis": "Gim",

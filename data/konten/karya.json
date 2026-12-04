@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "titik-temu",
+      "judul": "Titik Temu: Misi Ketua Panitia",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Pemahaman konsep dan penyelesaian sistem persamaan linear dua variabel (SPLDV)",
+      "tujuan": "Gim novel visual bergaya gambar kapur di papan tulis: murid menjadi wakil ketua panitia Studi Wisata Kelas VIII bersama Nadia, Dimas, dan Pak Hadi. Lima misi membangun SPLDV dari konteks nyata: mengubah dua nota ATK menjadi persamaan dan menguji pasangan harga yang memenuhi keduanya, menggambar dua jalur angkot di bidang koordinat untuk menemukan halte di titik potong, menukar kupon nasi kotak sebagai peragaan substitusi, mengalikan dan mencoret suku kembar pada nota tiket museum (eliminasi), lalu memodelkan rasio guru pendamping dan kombinasi bus serta minibus dalam anggaran Rp10.000.000. Ditutup Mode Tantangan konteks nasional, global, IPA, dan Bahasa Indonesia. Menu drum roll, peta misi, tiga kesempatan dengan petunjuk bertingkat, lencana dan catatan konsep, serta laporan belajar A4 siap cetak.",
+      "durasi": "4 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "ax + by = c",
+      "url": "karya/fase-d/titik-temu/",
+      "sampul": "assets/img/titik-temu.webp",
+      "ukuran": "4,5 MB",
+      "video": ""
+    },
+    {
       "id": "jejak-pola",
       "judul": "Jejak Pola: Akhir Pekan Bersama Ayah",
       "fase": "D",
