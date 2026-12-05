@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "satu-alamat",
+      "judul": "Satu Alamat: Relasi dan Fungsi",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Pemahaman konsep dan penyajian relasi dan fungsi",
+      "tujuan": "MPI bergaya animasi 3D: murid menjadi dispatcher bazar sekolah bersama Nayla, Rafi, Sinta, dan Bu Ratna, dengan aturan utama \"setiap paket, tepat satu alamat\". Empat modul membahas relasi dan tiga penyajiannya, syarat fungsi (termasuk miskonsepsi bahwa anggota kodomain tidak boleh menerima dua pasangan), notasi dan nilai fungsi, domain–kodomain–range, serta pemodelan fungsi dari data. Tiga lab interaktif: Papan Benang, Gerbang Fungsi dengan uji garis vertikal, dan Mesin Fungsi dengan mode tebak aturan. Uji Keterampilan 10 soal acak (KKM 70), Meja Kasus konteks lokal, nasional, global, IPA, IPS, dan Informatika, kartu rangkuman, serta laporan belajar A4 siap cetak. Nilai 70 membuka gim Kilat Antar: enam babak mengantar paket, dari gudang sortir sampai memilih rute tercepat sebelum bazar dibuka.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "f : A → B",
+      "url": "karya/fase-d/satu-alamat/",
+      "sampul": "assets/img/satu-alamat.webp",
+      "ukuran": "4,1 MB",
+      "video": ""
+    },
+    {
       "id": "titik-temu",
       "judul": "Titik Temu: Misi Ketua Panitia",
       "fase": "D",

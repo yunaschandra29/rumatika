@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "satu-alamat",
+   "judul": "Satu Alamat: Relasi dan Fungsi",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "titik-temu",
    "judul": "Titik Temu: Misi Ketua Panitia",
    "jenis": "Gim",
