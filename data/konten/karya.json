@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "grafik-bicara",
+      "judul": "Grafik Bicara: Fungsi Linear dan Non Linear",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Pemahaman konsep, perbedaan, dan penyajian grafik fungsi linear dan non linear",
+      "tujuan": "MPI bergaya ilustrasi editorial risograf: murid menjadi editor data Edisi Khusus mading sekolah bersama Nayla, Rafi, Sinta, dan Bu Ratna, yang harus memeriksa setiap grafik sebelum terbit. Empat modul membahas fungsi linear y = ax + b beserta makna a dan b, fungsi non linear (y = x², y = 2ˣ, pertumbuhan yang melambat) dan uji selisih, tiga wajah penyajian fungsi (tabel, titik Kartesius, grafik, skala yang jujur, teknologi), serta interpretasi grafik dan batas ramalan. Tiga lab interaktif: Penggeser a & b dengan misi, Tuang Air ke empat wadah berbeda bentuk, dan Tiga Wajah. Uji Keterampilan 10 soal acak (KKM 70), Meja Kasus konteks lokal, nasional, global, IPA, dan Informatika, papan rangkuman, serta laporan belajar A4 siap cetak.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "y = ax + b",
+      "url": "karya/fase-d/grafik-bicara/",
+      "sampul": "assets/img/grafik-bicara.webp",
+      "ukuran": "4,3 MB",
+      "video": ""
+    },
+    {
       "id": "satu-alamat",
       "judul": "Satu Alamat: Relasi dan Fungsi",
       "fase": "D",

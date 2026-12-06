@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "grafik-bicara",
+   "judul": "Grafik Bicara: Fungsi Linear dan Non Linear",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "satu-alamat",
    "judul": "Satu Alamat: Relasi dan Fungsi",
    "jenis": "MPI",
