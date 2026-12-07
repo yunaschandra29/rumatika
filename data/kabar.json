@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "cetak-biru-ayah",
+   "judul": "Cetak Biru Ayah: Studio Garis Lurus",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "grafik-bicara",
    "judul": "Grafik Bicara: Fungsi Linear dan Non Linear",
    "jenis": "MPI",

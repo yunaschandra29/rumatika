@@ -1,5 +1,15 @@
 [
  {
+  "id": "cetak-biru-ayah",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "Gim",
+  "judul": "Cetak Biru Ayah: Studio Garis Lurus",
+  "topik": "Persamaan garis lurus: grafik, kemiringan, dan bentuk persamaan",
+  "status": "Tayang",
+  "catatan": "8,9 MB"
+ },
+ {
   "id": "grafik-bicara",
   "fase": "D",
   "jenjang": "SMP",

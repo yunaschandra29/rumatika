@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "cetak-biru-ayah",
+      "judul": "Cetak Biru Ayah: Studio Garis Lurus",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Persamaan garis lurus: grafik, kemiringan, dan bentuk persamaan",
+      "tujuan": "Gim edukasi bergaya animasi 3D: Kirana menjadi asisten magang di studio arsitek Ayah bersama Bang Tegar, tukang senior yang sering mengandalkan perkiraan. Lima proyek memadukan penjelasan bertahap di Meja Gambar Ayah dengan masalah bertingkat Dasar (C3), Menengah (C4), dan HOTS (C5–C6): memasang patok pagar dari tabel dan titik potong sumbu, merancang ramp kursi roda untuk Nenek Sari sesuai aturan kemiringan 1 : 12 dan bordes, menyusun persamaan talang dan pipa buangan 2%, menentukan persamaan pipa dari dua titik, serta merancang jalan kompleks yang sejajar dan tegak lurus. Proyek Akhir Taman Ramah Semua menggabungkan semuanya. Buku Saku Arsitek memuat aturan nyata (Permen PUPR 14/2017, PP 12/2021, ADA, panduan PBB, UU Arsitek dan Kode Etik IAI), disertai dua keputusan etis arsitek. Menu drum roll, peta proyek, tiga kesempatan dengan petunjuk bertingkat, musik latar, dan Laporan Arsitek Cilik A4 siap cetak.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "y = mx + c",
+      "url": "karya/fase-d/cetak-biru-ayah/",
+      "sampul": "assets/img/cetak-biru-ayah.webp",
+      "ukuran": "8,9 MB",
+      "video": ""
+    },
+    {
       "id": "grafik-bicara",
       "judul": "Grafik Bicara: Fungsi Linear dan Non Linear",
       "fase": "D",
