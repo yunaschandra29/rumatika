@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "sama-persis-sama-bentuk",
+   "judul": "Sama Persis, Sama Bentuk: Kekongruenan dan Kesebangunan",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "cetak-biru-ayah",
    "judul": "Cetak Biru Ayah: Studio Garis Lurus",
    "jenis": "Gim",

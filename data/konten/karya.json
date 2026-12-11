@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "sama-persis-sama-bentuk",
+      "judul": "Sama Persis, Sama Bentuk: Kekongruenan dan Kesebangunan",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Pemahaman konsep, penentuan sifat-sifat kekongruenan dan kesebangunan pada segitiga dan segi empat",
+      "tujuan": "MPI bergaya stop-motion bata susun: murid menjadi pemeriksa rakitan di Studio Miniatur Nusantara bersama Gilang, Bu Sekar, dan Bang Jodi, yang sedang menyiapkan pameran miniatur bangunan Nusantara. Lima modul membahas arti kongruen dan unsur yang bersesuaian, syarat segitiga kongruen (S-S-S, S-Sd-S, Sd-S-Sd), segi empat sebangun dan faktor skala, segitiga sebangun termasuk balok sejajar alas, serta penerapan seperti mengukur tinggi menara dari bayangan. Menu berupa meja rakit yang menambah bagian pendopo setiap modul tuntas. Empat simulasi: Meja Impit, Rakit Rangka, Mesin Pembesar, dan Balok Sejajar. Uji Keterampilan 10 soal acak (KKM 70), tujuh kasus terapan termasuk merancang miniatur sendiri, dua belas kartu rangkuman, serta laporan belajar A4 siap cetak.",
+      "durasi": "6 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "≅ dan ∼",
+      "url": "karya/fase-d/sama-persis-sama-bentuk/",
+      "sampul": "assets/img/sama-persis-sama-bentuk.webp",
+      "ukuran": "2,7 MB",
+      "video": ""
+    },
+    {
       "id": "cetak-biru-ayah",
       "judul": "Cetak Biru Ayah: Studio Garis Lurus",
       "fase": "D",
