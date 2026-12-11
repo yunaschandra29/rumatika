@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "sudut-angin",
+      "judul": "Sudut Angin: Bengkel Layang-layang Kakek Darto",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Pengukuran sudut dan hubungan antarsudut pada dua garis berpotongan dan dua garis sejajar yang dipotong garis transversal",
+      "tujuan": "Gim edukasi bergaya gambar teknik cetak biru: murid menjadi Dimas yang merakit enam layang-layang bersama Kakek Darto, Laras, dan Bang Jali yang sering keliru, untuk festival layangan kampung. Setiap episode berisi cerita, penjelasan Kakek bertahap dengan gambar animasi, merakit rangka dengan busur derajat virtual tanpa angka bantuan, empat soal berlabel Bloom C3–C6 dengan tiga kesempatan (coba lagi, petunjuk, kunci), uji terbang yang menilai kestabilan layangan, refleksi, dan lencana. Materi: unsur sudut dan putaran, membaca skala busur dan jenis sudut, sudut berpelurus dan berpenyiku, sudut bertolak belakang, sudut sehadap, berseberangan, dan sepihak, serta sudut yang belum diketahui pada segitiga dan segi empat. Menu berupa dinding bengkel, Mode Tantangan 5 soal bergaya TKA, jurnal dengan kartu rangkuman dan coba soal belum tuntas, musik latar, serta laporan belajar A4 siap cetak.",
+      "durasi": "6 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "∠ dan °",
+      "url": "karya/fase-d/sudut-angin/",
+      "sampul": "assets/img/sudut-angin.webp",
+      "ukuran": "4,3 MB",
+      "video": ""
+    },
+    {
       "id": "sama-persis-sama-bentuk",
       "judul": "Sama Persis, Sama Bentuk: Kekongruenan dan Kesebangunan",
       "fase": "D",
