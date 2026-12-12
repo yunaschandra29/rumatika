@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "lingkar-taman",
+      "judul": "Lingkar Taman: Perancang Muda Taman Bundar",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Lingkaran: unsur lingkaran, nilai π, keliling, luas, sudut pusat dan sudut keliling, panjang busur, dan luas juring",
+      "tujuan": "MPI bergaya diorama isometrik: murid menjadi Perancang Muda (Raka atau Nisa) yang magang di Dinas Pertamanan bersama Bu Laras untuk merancang Taman Bundar, lalu mempresentasikannya kepada Wali Kota. Peta taman memuat enam zona yang terbuka bertahap: Gerbang Tapak (unsur lingkaran), Kolam Air Mancur (keliling dan menemukan π), Hamparan Rumput (luas lingkaran), Jam Bunga (sudut pusat dan sudut keliling), Petak Bunga Juring (panjang busur dan luas juring), serta Panggung dan Lintasan (masalah kontekstual gabungan). Setiap zona berisi cerita dengan tokoh penyuara miskonsepsi, penjelasan Bu Laras bertahap dengan gambar animasi, lab interaktif (mengenali 8 unsur, menggulung lingkaran untuk menemukan π, menyusun juring menjadi persegi panjang, menyeret jarum jam bunga, merancang petak juring, dan merancang lintasan 400 m), lima soal berlabel Bloom C3–C6 dengan tiga kesempatan (coba lagi, petunjuk, kunci), refleksi, dan lencana. Dilengkapi asesmen sumatif 15 soal bergaya TKA dalam tiga paket beserta pembahasan, 14 kartu rangkuman, kartu wawasan kontekstual dan interdisipliner, coba soal belum tuntas, musik latar, serta laporan belajar A4 siap cetak.",
+      "durasi": "6 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "π dan r",
+      "url": "karya/fase-d/lingkar-taman/",
+      "sampul": "assets/img/lingkar-taman.webp",
+      "ukuran": "4,4 MB",
+      "video": ""
+    },
+    {
       "id": "sudut-angin",
       "judul": "Sudut Angin: Bengkel Layang-layang Kakek Darto",
       "fase": "D",

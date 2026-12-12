@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "lingkar-taman",
+   "judul": "Lingkar Taman: Perancang Muda Taman Bundar",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "sudut-angin",
    "judul": "Sudut Angin: Bengkel Layang-layang Kakek Darto",
    "jenis": "Gim",
