@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "kode-gerak",
+      "judul": "Kode Gerak: Robot di Arena Neon",
+      "fase": "D",
+      "jenis": "MPI",
+      "topik": "Transformasi geometri tunggal: translasi, refleksi, rotasi, dan dilatasi",
+      "tujuan": "MPI bergaya neon synthwave: murid bergabung dengan tim robotika sekolah (Alya, Bimo, dan Pak Yoga) yang memprogram robot RUMI di arena koordinat Lomba Robotika Kabupaten. Menu berupa meja kerja tim: laptop (Buku Panduan), tablet arena (Simulasi), trofi (Uji Keterampilan), lembar peraturan (Tujuan), map kasus (Terapan), buku catatan (Rangkuman), dan tanda pengenal (Tentang). Lima modul (Translasi, Refleksi terhadap sumbu x, sumbu y, y = x, y = −x, x = h, y = k, Rotasi 90°/180°/270° pusat O, Dilatasi pusat O dengan faktor k termasuk k negatif dan perubahan luas, serta Penerapan) memuat 12 halaman materi dengan grafik beranimasi dan koreksi miskonsepsi Bimo, ditambah 15 latihan berlabel Bloom C3–C6 (isian, klik titik di bidang koordinat, menjodohkan, pilihan ganda) dengan tiga kesempatan (coba lagi, petunjuk, kunci) dan coba soal belum tuntas. Empat lab interaktif (Jalur Geser, Cermin Laser, Lengan Putar, Proyektor Logo) dengan titik yang dapat diseret, tabel koordinat langsung, dan misi bendera. Dilengkapi 7 kasus terapan kontekstual dan interdisipliner (logo UMKM, ukiran, taman kota, jalur bus, gerak senam, sprite animasi, filter AR), 12 kartu rangkuman, Uji Keterampilan 12 soal dalam tiga paket berangka acak beserta pembahasan, musik latar, serta laporan belajar A4 siap cetak.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "T(a, b)",
+      "url": "karya/fase-d/kode-gerak/",
+      "sampul": "assets/img/kode-gerak.webp",
+      "video": ""
+    },
+    {
       "id": "lingkar-taman",
       "judul": "Lingkar Taman: Perancang Muda Taman Bundar",
       "fase": "D",

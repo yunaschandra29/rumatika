@@ -1,5 +1,15 @@
 [
  {
+  "id": "kode-gerak",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "MPI",
+  "judul": "Kode Gerak: Robot di Arena Neon",
+  "topik": "Transformasi geometri tunggal: translasi, refleksi, rotasi, dan dilatasi",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "lingkar-taman",
   "fase": "D",
   "jenjang": "SMP",

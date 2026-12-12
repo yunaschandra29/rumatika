@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "kode-gerak",
+   "judul": "Kode Gerak: Robot di Arena Neon",
+   "jenis": "MPI",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "lingkar-taman",
    "judul": "Lingkar Taman: Perancang Muda Taman Bundar",
    "jenis": "MPI",
