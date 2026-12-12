@@ -1,9 +1,6 @@
 {
   "keterangan": "Karya yang sudah dibuat atau direncanakan tetapi BELUM ada di data/katalog.js. Hapus entri dari sini begitu karyanya masuk katalog. 'judulAsli' mengganti judul kartu katalog yang masih memakai nama sementara.",
-  "judulAsli": {
-    "duo-dagang": "Misteri Kantin: Dua Harga yang Hilang",
-    "batik-transformasi": "Sang Perancang Batik: Rahasia Motif Berulang"
-  },
+  "judulAsli": {},
   "rencana": [
     { "judul": "Poros Nol", "fase": "D", "jenis": "MPI", "topik": "Bilangan bulat" },
     { "judul": "Detective Math: Misteri Transaksi Sekolah", "fase": "D", "jenis": "Gim", "topik": "SPLDV dan SPLTV" },

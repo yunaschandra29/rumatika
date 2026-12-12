@@ -867,32 +867,6 @@
       "video": ""
     },
     {
-      "id": "duo-dagang",
-      "judul": "Duo Dagang",
-      "fase": "D",
-      "jenis": "MPI",
-      "topik": "Sistem persamaan linear dua variabel",
-      "tujuan": "Memodelkan masalah jual-beli dengan sistem persamaan linear dua variabel.",
-      "durasi": 40,
-      "perangkat": "Proyektor dan HP",
-      "simbol": "2x + 3y = 12",
-      "url": "",
-      "video": ""
-    },
-    {
-      "id": "batik-transformasi",
-      "judul": "Batik Transformasi",
-      "fase": "D",
-      "jenis": "MPI",
-      "topik": "Transformasi geometri",
-      "tujuan": "Mengenali translasi, refleksi, rotasi, dan dilatasi lewat pola batik.",
-      "durasi": 40,
-      "perangkat": "Proyektor",
-      "simbol": "(x, y) → (−y, x)",
-      "url": "",
-      "video": ""
-    },
-    {
       "id": "langkah-penyusup",
       "judul": "Langkah Penyusup",
       "fase": "E",

@@ -386,20 +386,6 @@
    "siap": true
   },
   {
-   "id": "duo-dagang",
-   "judul": "Duo Dagang",
-   "jenis": "MPI",
-   "fase": "D",
-   "siap": false
-  },
-  {
-   "id": "batik-transformasi",
-   "judul": "Batik Transformasi",
-   "jenis": "MPI",
-   "fase": "D",
-   "siap": false
-  },
-  {
    "id": "langkah-penyusup",
    "judul": "Langkah Penyusup",
    "jenis": "Gim",

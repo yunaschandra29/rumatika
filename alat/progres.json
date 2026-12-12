@@ -550,26 +550,6 @@
   "catatan": "7 MB"
  },
  {
-  "id": "duo-dagang",
-  "fase": "D",
-  "jenjang": "SMP",
-  "jenis": "MPI",
-  "judul": "Misteri Kantin: Dua Harga yang Hilang",
-  "topik": "Sistem persamaan linear dua variabel",
-  "status": "Segera hadir",
-  "catatan": "Kartu sudah ada, berkas belum dikirim"
- },
- {
-  "id": "batik-transformasi",
-  "fase": "D",
-  "jenjang": "SMP",
-  "jenis": "MPI",
-  "judul": "Sang Perancang Batik: Rahasia Motif Berulang",
-  "topik": "Transformasi geometri",
-  "status": "Segera hadir",
-  "catatan": "Kartu sudah ada, berkas belum dikirim"
- },
- {
   "id": "langkah-penyusup",
   "fase": "E",
   "jenjang": "SMA",
