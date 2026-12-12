@@ -61,6 +61,7 @@ window.RUMATIKA_KATALOG = {
       "simbol": "T(a, b)",
       "url": "karya/fase-d/kode-gerak/",
       "sampul": "assets/img/kode-gerak.webp",
+      "ukuran": "2,2 MB",
       "video": ""
     },
     {
