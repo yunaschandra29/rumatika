@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "biro-kemungkinan",
+      "judul": "Biro Kemungkinan",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Peluang: ruang sampel, nilai peluang, peluang empiris, dan frekuensi harapan",
+      "tujuan": "Gim edukasi novel visual bergaya paper cutout: murid magang di Biro Kemungkinan bersama Rani dan Dimas, dibimbing Bu Laras. Sebelum menerima klien, murid menyelesaikan empat latihan di Ruang Latihan (ruang sampel, nilai peluang dan garis peluang 0–1, lab kotak stik untuk membandingkan peluang teoretis dan empiris, serta frekuensi harapan lewat 60 lemparan dadu) untuk mendapatkan Kartu Pegawai Magang. Kartu membuka Peta Misi berisi lima klien dengan konteks berbeda: undian pensi, roda putar pasar malam, cuaca perkemahan Pramuka, bibit kebun sekolah, dan stok masker UKS, lalu misi final menyusun siaran peluang di Radio Kota. Setiap misi memuat cerita, catatan Bu Laras, kegiatan interaktif, tiga soal berlabel Bloom C3–C6 dengan tiga kesempatan (coba lagi, petunjuk, kunci) dan coba soal belum tuntas, refleksi, serta lencana. Dilengkapi Mode Tantangan lima soal acak, kartu rangkuman, galeri aset AI beserta prompt, dan laporan belajar A4 siap cetak.",
+      "durasi": "4 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "P(A)",
+      "url": "karya/fase-d/biro-kemungkinan/",
+      "sampul": "assets/img/biro-kemungkinan.webp",
+      "ukuran": "2,5 MB",
+      "video": ""
+    },
+    {
       "id": "kode-gerak",
       "judul": "Kode Gerak: Robot di Arena Neon",
       "fase": "D",
