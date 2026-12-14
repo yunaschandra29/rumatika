@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biro Kemungkinan · Gim Edukasi Peluang</title><style>:root{--cream:#FBF4E4;--kraft:#C29A63;--sky:#6FB7D9;--navy:#2F3E5C;--coral:#E8735A;--mustard:#E9B44C;--leaf:#7FB069;--plum:#8E5A8C;--ink:#26324a;--ok:#4f9a5a;--bad:#c9503a}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#1d2536;font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:var(--cream);container-type:size;font-size:1.45cqw;user-select:none}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;container-type:size}
+#stage{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;overflow:hidden;background:var(--cream);font-size:min(1.45cqw,2.578cqh);user-select:none}
 #stage img{-webkit-user-drag:none}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lay{position:absolute;inset:0}
@@ -57,10 +57,10 @@ h1,h2,h3{color:var(--navy)}h2{font-size:1.6em;margin-bottom:.4em}h3{font-size:1.
 .papan .fr b{border-color:#f4f0e6}
 .jl{position:absolute;left:28%;right:28%;bottom:4%;display:flex;gap:.6em;justify-content:center;z-index:6}
 /* menu */
-.menu{position:absolute;left:5%;right:5%;top:12%;bottom:5%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:1.1em}
-.mc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;cursor:pointer;padding:.6em;text-align:center;transition:transform .15s}
+.menu{position:absolute;left:5%;right:5%;top:12%;bottom:5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.1em}
+.mc{min-height:0;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;cursor:pointer;padding:.6em;text-align:center;transition:transform .15s}
 .mc:hover{transform:translateY(-.25em) rotate(-.5deg)}
-.mc img{height:52%;max-width:80%;object-fit:contain;filter:drop-shadow(0 .3em .3em rgba(0,0,0,.2))}
+.mc img{flex:1 1 0;min-height:0;max-height:55%;max-width:80%;object-fit:contain;filter:drop-shadow(0 .3em .3em rgba(0,0,0,.2))}
 .mc b{font-size:1.15em;color:var(--navy)}.mc small{color:#6a5a40}
 .mc.lock{cursor:not-allowed}.mc.lock>img,.mc.lock>b,.mc.lock>small,.mc.lock>.prog{filter:grayscale(.9);opacity:.45}
 .mc .gembok{position:absolute;top:.5em;right:.6em;font-weight:700;color:var(--navy);border:.12em solid var(--navy);border-radius:.4em;padding:0 .4em;font-size:.85em;background:#fff}
@@ -611,7 +611,7 @@ R.menu=()=>{const el=STG();const ls=latSelesai(),ms=misiSelesai(),pr=Math.round(
   const rs=el.querySelector('.rs');rs.onclick=()=>{if(!rs.dataset.y){rs.dataset.y=1;rs.textContent='Yakin hapus semua? Klik lagi';return}try{localStorage.removeItem(KEY)}catch(e){}S=null;STG().innerHTML='';R.sampul()};
 };
 R.latihan=()=>{const el=STG();
-  el.innerHTML=im('bg_ruang_latihan','bg')+topbar('Ruang Latihan','menu')+`<div class="menu" style="grid-template-columns:repeat(4,1fr);grid-template-rows:1fr;top:22%;bottom:22%">${LAT.map((l,i)=>{const r=S.lat[l.id]||{};const kunci=i>0&&!(S.lat[LAT[i-1].id]||{}).done;
+  el.innerHTML=im('bg_ruang_latihan','bg')+topbar('Ruang Latihan','menu')+`<div class="menu" style="grid-template-rows:minmax(0,1fr);top:22%;bottom:22%">${LAT.map((l,i)=>{const r=S.lat[l.id]||{};const kunci=i>0&&!(S.lat[LAT[i-1].id]||{}).done;
    return`<div class="mc paper${kunci?' lock':''}" data-i="${l.id}">${kunci?'<span class="gembok">Terkunci</span>':''}${im(l.ikon)}<b>Latihan ${l.id}</b><small>${l.judul}</small>${r.done?bintangHTML(r.bintang):`<small>${r.step?'Sedang dikerjakan':'Belum mulai'}</small>`}</div>`}).join('')}</div>`;
   ikatTop();
   el.querySelectorAll('.mc').forEach(c=>c.onclick=()=>{if(c.classList.contains('lock')){bunyi('salah');toast('Selesaikan latihan sebelumnya dulu');return}bunyi('klik');const id=+c.dataset.i;const r=S.lat[id];go('ep',{k:'lat',id,step:r&&!r.done?r.step||0:0})});
