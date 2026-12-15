@@ -10,6 +10,7 @@
 */
 
 import { tanganiKabar, periksaKontenBaru } from "./kabar.js";
+import { alihkan } from "./pindah.js";
 
 const SKEMA = "CREATE TABLE IF NOT EXISTS hitungan (kunci TEXT PRIMARY KEY, jumlah INTEGER NOT NULL DEFAULT 0)";
 const TAMBAH = "INSERT INTO hitungan (kunci, jumlah) VALUES (?1, 1) ON CONFLICT(kunci) DO UPDATE SET jumlah = jumlah + 1";
@@ -68,6 +69,8 @@ function json(data, status = 200) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const pengalihan = alihkan(request, url);
+    if (pengalihan) return pengalihan;
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     if (url.pathname.startsWith("/api/kabar/")) {

@@ -49,6 +49,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Notifikasi dikirim otomatis oleh `worker/kabar.js`: Cron Trigger tiap 10 menit membaca `data/kabar.json` dan `data/artikel.js`, lalu mengirim kabar untuk karya yang baru siap (`url` terisi), video berstatus `tayang`, dan artikel baru. Tidak perlu langkah tambahan selain menjalankan skrip seperti biasa dan push.
 - Langganan dan kunci VAPID tersimpan di D1 (tabel `langganan` dan `pengaturan`). Jangan mengganti kunci VAPID; semua pelanggan akan berhenti menerima notifikasi.
 - Domain resmi sejak Desember 2026: `rumatika.id` (dibeli di Hostinger, DNS di Cloudflare, dipasang sebagai Custom Domain di `wrangler.jsonc`). Progres siswa (localStorage), aplikasi terpasang, dan langganan notifikasi terikat pada alamat; pengguna lama di alamat workers.dev perlu memasang ulang aplikasi dan menyalakan ulang notifikasi di rumatika.id. `SITUS` ada di `alat/bagikan.py` dan `worker/kabar.js`.
+- Alamat lama workers.dev dan www.rumatika.id dialihkan ke rumatika.id oleh `worker/pindah.js` (`run_worker_first: true` di `wrangler.jsonc`). Halaman di alamat lama membawa isi localStorage ke `pindah/index.html` di rumatika.id (tanpa menimpa progres yang sudah ada; hanya diterima dari alamat lama). `/api/*` dan `/sw.js` di alamat lama tetap dilayani. Jangan hapus `pindah/`.
 
 ## Dasbor progres (wajib setiap push)
 - Rekap progres per fase ada di dasbor claude.ai "Progres Rumatika": https://claude.ai/artifact/5VDCku5v3tcXuLK2wY4u8c

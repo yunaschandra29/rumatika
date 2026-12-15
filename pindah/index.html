@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Memindahkan progres — Rumatika</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;color:#17223b;background:#f4f7fc;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:20px}a{color:#1f5fd6}</style>
+</head>
+<body>
+<p>Memindahkan progres belajar ke rumatika.id&hellip;</p>
+<p><a href="/">Buka beranda Rumatika</a></p>
+<script>
+/*
+  Menerima progres (localStorage) dari alamat lama rumatika.yunaschandra29.workers.dev.
+  Hanya diterima jika halaman ini dibuka langsung dari alamat lama, dan tidak menimpa
+  progres yang sudah ada di rumatika.id. Data dikirim lewat bagian # sehingga tidak
+  pernah sampai ke server.
+*/
+(function () {
+  var ke = "/";
+  try {
+    var asal = document.referrer ? new URL(document.referrer).hostname : "";
+    var isi = location.hash.slice(1);
+    history.replaceState(null, "", "/pindah/");
+    if (asal === "rumatika.yunaschandra29.workers.dev" && isi) {
+      var b64 = isi.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var paket = JSON.parse(new TextDecoder().decode(bytes));
+      var d = paket && paket.d;
+      if (d && typeof d === "object") {
+        Object.keys(d).forEach(function (k) {
+          if (typeof d[k] === "string" && localStorage.getItem(k) === null) {
+            try { localStorage.setItem(k, d[k]); } catch (e) { /* penyimpanan penuh */ }
+          }
+        });
+      }
+      if (paket && typeof paket.t === "string" && /^\/(?![\/\\])/.test(paket.t)) ke = paket.t;
+    }
+  } catch (e) { /* abaikan, langsung ke beranda */ }
+  location.replace(ke);
+})();
+</script>
+</body>
+</html>
