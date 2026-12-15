@@ -1,5 +1,15 @@
 [
  {
+  "id": "juru-data-pasar",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "Gim",
+  "judul": "Juru Data Pasar",
+  "topik": "Penyajian data: turus, tabel frekuensi, diagram batang, dan diagram lingkaran",
+  "status": "Tayang",
+  "catatan": "3,0 MB"
+ },
+ {
   "id": "biro-kemungkinan",
   "fase": "D",
   "jenjang": "SMP",

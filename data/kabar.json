@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "juru-data-pasar",
+   "judul": "Juru Data Pasar",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "biro-kemungkinan",
    "judul": "Biro Kemungkinan",
    "jenis": "Gim",

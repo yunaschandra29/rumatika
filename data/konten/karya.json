@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "juru-data-pasar",
+      "judul": "Juru Data Pasar",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Penyajian data: turus, tabel frekuensi, diagram batang, dan diagram lingkaran",
+      "tujuan": "Gim edukasi bergaya paper cutout dengan model jasa klien: murid menjadi juru data magang di Pasar Kampung, dibimbing Bu Wati, ketua paguyuban, bersama Ucup yang sering menebak tanpa data. Pelatihan di balai membahas turus, tabel frekuensi, diagram batang, dan diagram lingkaran, diakhiri lima soal gerbang. Empat klien UMKM menunggu: es buah Mbak Rina (mencacah 40 pembeli dengan turus dan menyusun diagram batang), warung sembako Pak Darman (membaca buku turus, memilih skala, sumbu dimulai dari nol, diagram batang ganda), lapak sayur Bu Tini (mencacah keranjang dan menghitung sudut sektor), serta toko kue Koh Alim (mengubah persen menjadi banyak kue dan sudut, memilih diagram yang tepat). Proyek akhir Rapat Paguyuban: mencacah 60 kertas suara, menyajikannya, dan menyusun rekomendasi yang didukung data. Setiap lapak memuat cerita, penjelasan Bu Wati, kegiatan interaktif, soal berlabel Bloom C3–C6 dengan tiga kesempatan, akibat keputusan, refleksi, dan lencana. Tersedia mode mandiri dan kelompok (giliran menjawab dan papan skor), Mode Tantangan, kartu rangkuman, galeri aset AI beserta prompt, dan laporan belajar A4 siap cetak.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "f/n",
+      "url": "karya/fase-d/juru-data-pasar/",
+      "sampul": "assets/img/juru-data-pasar.webp",
+      "ukuran": "3,0 MB",
+      "video": ""
+    },
+    {
       "id": "biro-kemungkinan",
       "judul": "Biro Kemungkinan",
       "fase": "D",
