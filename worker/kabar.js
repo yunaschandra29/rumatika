@@ -15,7 +15,7 @@
   GET  /api/kabar/terbaru     kabar terakhir yang dikirim
 */
 
-const SITUS = "https://rumatika.yunaschandra29.workers.dev";
+const SITUS = "https://rumatika.id";
 const KONTAK = "mailto:yunaschandra29@gmail.com";
 const MAKS_KIRIM = 3;
 

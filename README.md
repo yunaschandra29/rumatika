@@ -34,7 +34,7 @@ lalu buka http://localhost:8080
 
 ## Halaman admin (tanpa push manual)
 
-Buka https://rumatika.yunaschandra29.workers.dev/admin/ dari laptop atau HP.
+Buka https://rumatika.id/admin/ dari laptop atau HP.
 
 1. Pertama kali: pilih **Sign In Using Access Token**. Klik tautan di kotak itu untuk membuat token GitHub
    (izin repo `rumatika`: Contents read and write), salin, lalu tempel. Token tersimpan di browser itu.
@@ -86,7 +86,7 @@ Setelah video tayang, ganti `url` dengan tautan YouTube-nya dan ubah `status` me
 
 ## Rilis ke internet (Cloudflare Workers)
 
-Situs aktif di **https://rumatika.yunaschandra29.workers.dev** dan tersambung ke repo GitHub `rumatika`.
+Situs aktif di **https://rumatika.id** dan tersambung ke repo GitHub `rumatika`.
 Setiap push ke cabang `main` otomatis dibangun dan tayang dalam beberapa menit.
 Statusnya bisa dilihat di dasbor Cloudflare → Workers & Pages → rumatika → Deployments.
 

@@ -37,7 +37,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Setiap perubahan dicek di lebar HP (±400 px) dan lebar proyektor (1280 × 720).
 
 ## Rilis
-- Situs (https://rumatika.yunaschandra29.workers.dev) dirilis otomatis oleh Cloudflare Workers setiap kali ada push ke cabang `main`.
+- Situs (https://rumatika.id; alamat lama https://rumatika.yunaschandra29.workers.dev tetap aktif) dirilis otomatis oleh Cloudflare Workers setiap kali ada push ke cabang `main`.
 - Perubahan besar dikerjakan di cabang terpisah dulu dan dicek di pratinjau lokal sebelum digabung ke `main`.
 - Berkas kerja yang tidak boleh tampil di situs didaftarkan di `.assetsignore`.
 - `wrangler.jsonc` mengatur Worker dan database D1 `rumatika-statistik`; `worker/index.js` hanya menangani alamat `/api/*`, sisanya berkas statis.
@@ -48,7 +48,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - `sw.js` sengaja tidak menyimpan cache halaman; tugasnya hanya menampilkan notifikasi.
 - Notifikasi dikirim otomatis oleh `worker/kabar.js`: Cron Trigger tiap 10 menit membaca `data/kabar.json` dan `data/artikel.js`, lalu mengirim kabar untuk karya yang baru siap (`url` terisi), video berstatus `tayang`, dan artikel baru. Tidak perlu langkah tambahan selain menjalankan skrip seperti biasa dan push.
 - Langganan dan kunci VAPID tersimpan di D1 (tabel `langganan` dan `pengaturan`). Jangan mengganti kunci VAPID; semua pelanggan akan berhenti menerima notifikasi.
-- Pindah ke domain sendiri berarti pengguna harus memasang ulang aplikasi dan menyalakan ulang notifikasi. Ganti juga `SITUS` di `worker/kabar.js`.
+- Domain resmi sejak Desember 2026: `rumatika.id` (dibeli di Hostinger, DNS di Cloudflare, dipasang sebagai Custom Domain di `wrangler.jsonc`). Progres siswa (localStorage), aplikasi terpasang, dan langganan notifikasi terikat pada alamat; pengguna lama di alamat workers.dev perlu memasang ulang aplikasi dan menyalakan ulang notifikasi di rumatika.id. `SITUS` ada di `alat/bagikan.py` dan `worker/kabar.js`.
 
 ## Dasbor progres (wajib setiap push)
 - Rekap progres per fase ada di dasbor claude.ai "Progres Rumatika": https://claude.ai/artifact/5VDCku5v3tcXuLK2wY4u8c

@@ -2,6 +2,7 @@
 // Berkas situs disajikan langsung dari folder ini; hanya alamat /api/* yang dijalankan oleh worker/index.js.
 // Berkas kerja yang tidak ikut diunggah didaftarkan di .assetsignore.
 // Cron tiap 10 menit memeriksa konten baru dan mengirim notifikasi (worker/kabar.js).
+// Domain resmi rumatika.id dan www.rumatika.id dipasang sebagai Custom Domain; alamat workers.dev tetap aktif.
 {
   "name": "rumatika",
   "main": "worker/index.js",
@@ -18,6 +19,10 @@
       "database_name": "rumatika-statistik",
       "database_id": "ead0cf41-045c-4f65-acaa-265a268602f4"
     }
+  ],
+  "routes": [
+    { "pattern": "rumatika.id", "custom_domain": true },
+    { "pattern": "www.rumatika.id", "custom_domain": true }
   ],
   "triggers": { "crons": ["*/10 * * * *"] },
   "observability": { "enabled": true }

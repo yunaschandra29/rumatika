@@ -14,8 +14,8 @@ backend:
     uploadMedia: 'Admin: unggah "{{path}}"'
     deleteMedia: 'Admin: hapus berkas "{{path}}"'
 
-site_url: https://rumatika.yunaschandra29.workers.dev
-display_url: https://rumatika.yunaschandra29.workers.dev
+site_url: https://rumatika.id
+display_url: https://rumatika.id
 logo:
   src: /assets/merek/ikon-192.png
 
