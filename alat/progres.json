@@ -1,5 +1,15 @@
 [
  {
+  "id": "detektif-sampel",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "Gim",
+  "judul": "Detektif Sampel",
+  "topik": "Penentuan sampel dan populasi: sensus, survei sampel, sampel yang mewakili, bias, dan menaksir populasi",
+  "status": "Tayang",
+  "catatan": "4,4 MB"
+ },
+ {
   "id": "juru-data-pasar",
   "fase": "D",
   "jenjang": "SMP",

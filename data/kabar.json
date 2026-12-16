@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "detektif-sampel",
+   "judul": "Detektif Sampel",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "juru-data-pasar",
    "judul": "Juru Data Pasar",
    "jenis": "Gim",

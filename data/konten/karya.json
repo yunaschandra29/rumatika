@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "detektif-sampel",
+      "judul": "Detektif Sampel",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Penentuan sampel dan populasi: sensus, survei sampel, sampel yang mewakili, bias, dan menaksir populasi",
+      "tujuan": "Gim edukasi model detektif bergaya komik berpanel: murid menjadi detektif magang Biro Lensa yang memeriksa klaim survei di Kota Lensa, dibimbing Inspektur Rara bersama Bimo yang mudah percaya angka. Pelatihan di ruang arsip membahas populasi dan sampel, sensus dan survei sampel, sampel yang mewakili, serta empat tersangka penyebab bias, diakhiri sortir arsip dan lima soal ujian acak. Empat kasus menunggu: Bakso Juara (bias tempat, simulasi survei di depan warung dan acak se-kota), Polling Taman (sampel sukarela, undian 20 rumah), Pabrik Kerupuk (uji yang merusak dan ukuran sampel, simulasi sampel 5, 20, dan 50), serta Parkiran Sepeda (responden di luar populasi, menaksir pesepeda dari sampel). Kasus akhir Sidang Jalur Bus Kota: mengaudit empat usulan survei, menaksir penumpang, dan menyusun rekomendasi. Setiap kasus memuat komik pembuka, catatan Inspektur Rara, papan bukti untuk mengikat bukti ke tersangka, simulasi, soal berlabel Bloom C2–C6 dengan tiga kesempatan, akibat keputusan, refleksi, dan lencana. Tersedia mode mandiri dan kelompok (giliran menjawab dan papan skor), Mode Tantangan, kartu rangkuman, galeri aset AI beserta prompt, dan laporan belajar A4 siap cetak.",
+      "durasi": "5 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "n/N",
+      "url": "karya/fase-d/detektif-sampel/",
+      "sampul": "assets/img/detektif-sampel.webp",
+      "ukuran": "4,4 MB",
+      "video": ""
+    },
+    {
       "id": "juru-data-pasar",
       "judul": "Juru Data Pasar",
       "fase": "D",
