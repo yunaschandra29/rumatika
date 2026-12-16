@@ -352,18 +352,17 @@
       '</div>' +
       (lain.length ? '<div class="karya-lain"><h2>Karya lain di Ruang Fase ' + esc(k.fase) + '</h2><div class="grid-kartu">' + lain.map(kartuKarya).join("") + '</div></div>' : '');
 
+    if (siap) catatMain(k);
+
     function muat() {
       var el = $("#bingkai-karya");
       if (!el || $("iframe", el)) return el;
-      catatMain(k);
       el.className = "bingkai";
       var ket = $(".ket-muat");
       if (ket) ket.remove();
       el.innerHTML = '<iframe src="' + esc(alamat(k)) + '" title="' + esc(k.judul) + '" allow="fullscreen; autoplay; camera; microphone"></iframe>';
       return el;
     }
-    var tombolMainkan = $("#tombol-mainkan");
-    if (tombolMainkan) tombolMainkan.addEventListener("click", function () { catatMain(k); });
 
     var bingkaiMuat = $("#bingkai-karya.bingkai-siap");
     if (bingkaiMuat) bingkaiMuat.addEventListener("click", function () {
@@ -543,9 +542,19 @@
   function simpanSesi(kunci) { try { sessionStorage.setItem(kunci, "1"); } catch (e) { /* abaikan */ } }
   function adaSesi(kunci) { try { return sessionStorage.getItem(kunci) === "1"; } catch (e) { return false; } }
 
+  /* Dihitung setiap kali halaman karya dibuka (tiap klik), meskipun belum dimainkan.
+     Jeda 1 detik hanya mencegah satu klik terhitung dua kali. */
+  var terakhirDicatat = {};
   function catatMain(k) {
-    if (!ADA_SERVER || !k || adaSesi("rumatika-main-" + k.id)) return;
-    simpanSesi("rumatika-main-" + k.id);
+    if (!ADA_SERVER || !k) return;
+    var kini = Date.now();
+    if (terakhirDicatat[k.id] && kini - terakhirDicatat[k.id] < 1000) return;
+    terakhirDicatat[k.id] = kini;
+    if (STAT && STAT.main) {
+      STAT.main[k.id] = (STAT.main[k.id] || 0) + 1;
+      var dd = $("#karya-dimainkan");
+      if (dd) dd.textContent = angka(STAT.main[k.id]) + " kali";
+    }
     var data = JSON.stringify({ id: k.id });
     try {
       if (navigator.sendBeacon && navigator.sendBeacon("/api/main", data)) return;
