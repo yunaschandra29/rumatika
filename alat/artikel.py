@@ -8,10 +8,13 @@ supaya bisa dibaca mesin pencari dan peninjau AdSense. Membuat:
   - artikel/<slug>/index.html     halaman satu artikel
   - assets/og/artikel-<slug>.jpg  gambar pratinjau WhatsApp
   - data/artikel.js               daftar ringkas untuk beranda dan halaman karya
+  - k/<id>/index.html             halaman profil setiap karya (bisa dibaca Google; juga tautan berbagi WA)
+  - fase/<a-f>/index.html         halaman Ruang Fase berisi daftar karyanya
   - sitemap.xml dan robots.txt    peta situs untuk Google
   - ads.txt                       hanya jika ADSENSE di bawah sudah diisi
 
-Jalankan dari folder utama proyek setiap kali ada artikel baru atau diubah:
+Jalankan dari folder utama proyek setiap kali ada artikel baru atau diubah, dan setiap kali
+katalog karya berubah (setelah alat/katalog.py dan alat/bagikan.py):
     python alat/artikel.py
 Butuh: pip install markdown pillow json5 pyyaml
 
@@ -159,7 +162,7 @@ MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("Teras Trik",
         ("Pojok Baca", "artikel/"), ("Panduan Guru", "#panduan-guru"), ("Tentang", "#tentang"), ("Kontak", "#kontak")]
 
 
-def kepala_html(p, judul, desk, kanonik, og_gambar, rumus, jenis_og="article", tambahan=""):
+def kepala_html(p, judul, desk, kanonik, og_gambar, rumus, jenis_og="article", tambahan="", aktif="Pojok Baca"):
     iklan = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={E(ADSENSE)}" '
              'crossorigin="anonymous"></script>\n') if ADSENSE else ""
     katex = (f'<link rel="stylesheet" href="{p}assets/vendor/katex/katex.min.css">\n'
@@ -198,7 +201,7 @@ def kepala_html(p, judul, desk, kanonik, og_gambar, rumus, jenis_og="article", t
     <a class="merek" href="{p}#beranda" aria-label="Rumatika, ke beranda">{logo_merek(p)}</a>
     <nav class="menu" aria-label="Menu utama">
 """ + "".join(
-        '      <a href="{}{}"{}>{}</a>\n'.format(p, h, ' aria-current="page"' if n == "Pojok Baca" else "", n) for n, h in MENU
+        '      <a href="{}{}"{}>{}</a>\n'.format(p, h, ' aria-current="page"' if n == aktif else "", n) for n, h in MENU
     ) + """    </nav>
   </div>
 </header>
@@ -409,6 +412,215 @@ def halaman_daftar(semua, katalog):
     return teks
 
 
+
+# ---------------------------------------------------------------- halaman karya dan ruang fase
+# Halaman biasa (bukan alamat #) supaya setiap karya dan Ruang Fase bisa ditemukan di Google.
+# k/<id>/ sekaligus menjadi tautan berbagi WhatsApp: pratinjau, lalu tombol "Mainkan".
+
+def ringkas(teks, batas=158):
+    teks = " ".join(str(teks).split())
+    if len(teks) <= batas:
+        return teks
+    potong = teks[:batas].rsplit(" ", 1)[0].rstrip(",;:.–- ")
+    return potong + "…"
+
+
+def menit_durasi(durasi):
+    """'5 × 40' -> 200, '45' -> 45, '10–60' -> 60; None jika tidak terbaca."""
+    t = str(durasi).replace(" ", "")
+    m = re.fullmatch(r"(\d+)[×x*](\d+)", t)
+    if m:
+        return int(m.group(1)) * int(m.group(2))
+    angka = [int(x) for x in re.findall(r"\d+", t)]
+    return max(angka) if angka else None
+
+
+def teks_durasi(durasi):
+    t = str(durasi)
+    return ("± " if t.isdigit() else "") + t + " menit"
+
+
+def sampul_karya(k):
+    return k.get("sampul") or ("" if k.get("url") else "assets/img/segera-hadir.webp")
+
+
+def kartu_karya(k, p, href):
+    jenis = JENIS_KELAS.get(k["jenis"], "mpi")
+    sampul = sampul_karya(k)
+    gambar = f'<img class="sampul-gambar" src="{p}{E(sampul)}" alt="" loading="lazy" onerror="this.remove()">' if sampul else ""
+    segera = "" if k.get("url") else '<span class="label-segera">Segera hadir</span>'
+    return (f'<a class="kartu" href="{href}">'
+            f'<div class="sampul" data-jenis="{jenis}"><span class="sampul-rumus">{E(k["simbol"])}</span>{gambar}{segera}</div>'
+            f'<div class="kartu-isi"><div class="chip-baris"><span class="chip" data-jenis="{jenis}">{E(k["jenis"])}</span>'
+            f'<span class="chip">Fase {E(k["fase"])}</span></div>'
+            f'<h3>{E(k["judul"])}</h3><p>{E(k["topik"])}</p>'
+            f'<div class="kartu-kaki"><span>{E(teks_durasi(k["durasi"]))}</span></div></div></a>')
+
+
+def remah_json(daftar):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(daftar)]}
+
+
+def halaman_karya(k, katalog, artikel):
+    p = "../../"
+    kanonik = f"{SITUS}/k/{k['id']}/"
+    f = next((x for x in katalog["fase"] if x["kode"] == k["fase"]), None)
+    jenjang = f"{f['jenjang']} {f['kelas']}" if f else ""
+    siap = bool(k.get("url"))
+    jenis = JENIS_KELAS.get(k["jenis"], "mpi")
+    kamar = {"MPI": "Kamar Belajar", "Gim": "Kamar Main", "Lab Maya": "Laboratorium"}.get(k["jenis"], k["jenis"])
+    portal = f"{p}#karya-{E(k['id'])}"
+    fase_url = f"{p}fase/{k['fase'].lower()}/"
+    desk = ringkas(f"{k['jenis']} matematika Fase {k['fase']} ({jenjang}) tentang {k['topik'].split(':')[0]}. {k['tujuan']}")
+    sampul = sampul_karya(k)
+
+    gambar = (f'<img class="sampul-gambar" src="{p}{E(sampul)}" alt="Sampul {E(k["judul"])}" width="960" height="540">'
+              if sampul else "")
+    media = (f'<a class="bingkai bingkai-segera bingkai-siap{" ada-sampul" if sampul else ""}" href="{portal}" data-jenis="{jenis}">'
+             f'{gambar}<span class="rumus">{E(k["simbol"])}</span>'
+             f'<span class="tombol tombol-utama tombol-muat">{"Mainkan sekarang" if siap else "Segera hadir"}</span></a>')
+
+    bacaan = [a for a in artikel if a.get("karya") == k["id"]]
+    kedua = [f'<a href="{fase_url}">Karya lain di Ruang Fase {E(k["fase"])}</a>']
+    if bacaan:
+        kedua.append(f'<a href="{p}artikel/{E(bacaan[0]["slug"])}/">Baca artikelnya</a>')
+
+    lain = [x for x in katalog["karya"] if x["fase"] == k["fase"] and x["id"] != k["id"]]
+    lain.sort(key=lambda x: not x.get("url"))
+    lain = lain[:4]
+
+    data = {"@context": "https://schema.org", "@graph": [
+        {k2: v for k2, v in {
+            "@type": "LearningResource",
+            "name": k["judul"],
+            "description": " ".join(k["tujuan"].split()),
+            "url": kanonik,
+            "image": f"{SITUS}/assets/og/{k['id']}.jpg",
+            "inLanguage": "id",
+            "isAccessibleForFree": True,
+            "learningResourceType": k["jenis"],
+            "educationalLevel": f"Fase {k['fase']}" + (f" ({jenjang})" if jenjang else ""),
+            "teaches": k["topik"],
+            "about": "Matematika",
+            "timeRequired": f"PT{menit_durasi(k['durasi'])}M" if menit_durasi(k["durasi"]) else None,
+            "author": {"@type": "Person", "name": PENULIS},
+            "publisher": {"@type": "Organization", "name": "Rumatika", "url": f"{SITUS}/"},
+        }.items() if v is not None},
+        remah_json([("Beranda", f"{SITUS}/"), (f"Ruang Fase {k['fase']}", f"{SITUS}/fase/{k['fase'].lower()}/"),
+                    (k["judul"], kanonik)]),
+    ]}
+
+    teks = kepala_html(p, f"{k['judul']} · {k['jenis']} Matematika Fase {k['fase']} · Rumatika", desk, kanonik,
+                       f"{SITUS}/assets/og/{k['id']}.jpg", False, jenis_og="website", aktif="Semua Karya",
+                       tambahan=f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+    teks += f"""
+  <div class="wrap isi-halaman">
+    <nav class="remah" aria-label="Posisi halaman"><a href="{p}#beranda">Beranda</a><span aria-hidden="true">/</span><a href="{fase_url}">Ruang Fase {E(k['fase'])}</a><span aria-hidden="true">/</span><span>{E(k['judul'])}</span></nav>
+    <div class="karya-tata">
+      <div class="karya-media">{media}</div>
+      <div class="karya-info">
+        <div class="chip-baris"><span class="chip" data-jenis="{jenis}">{E(kamar)}</span><span class="chip">Fase {E(k['fase'])}</span></div>
+        <h1>{E(k['judul'])}</h1>
+        <p class="tujuan">{E(" ".join(k['tujuan'].split()))}</p>
+        <dl class="meta">
+          <dt>Jenis</dt><dd>{E(k['jenis'])}</dd>
+          <dt>Fase</dt><dd>{E(k['fase'] + (' · ' + jenjang if jenjang else ''))}</dd>
+          <dt>Topik</dt><dd>{E(k['topik'])}</dd>
+          <dt>Durasi</dt><dd>{E(teks_durasi(k['durasi']))}</dd>
+          <dt>Perangkat</dt><dd>{E(k.get('perangkat', ''))}</dd>
+          <dt>Biaya</dt><dd>Gratis, tanpa login</dd>
+        </dl>
+        <div class="karya-aksi"><a class="tombol tombol-utama" href="{portal}">{"Mainkan sekarang" if siap else "Lihat di Rumatika"}</a></div>
+        <div class="karya-aksi-kedua">{'<span aria-hidden="true">·</span>'.join(kedua)}</div>
+      </div>
+    </div>
+"""
+    if lain:
+        teks += (f'    <div class="karya-lain"><h2>Karya lain di Ruang Fase {E(k["fase"])}</h2><div class="grid-kartu">' +
+                 "".join(kartu_karya(x, p, f"../{x['id']}/") for x in lain) + "</div></div>\n")
+    teks += "  </div>\n"
+    sapa = katalog["kontak"].get("nama", "Pak Yunas")
+    teks += kaki_html(p, katalog["kontak"], f'Halo {sapa}, saya ingin bertanya tentang karya Rumatika "{k["judul"]}": ')
+    return teks
+
+
+def halaman_fase(f, katalog, artikel):
+    p = "../../"
+    kode = f["kode"]
+    kanonik = f"{SITUS}/fase/{kode.lower()}/"
+    daftar = [k for k in katalog["karya"] if k["fase"] == kode]
+    daftar.sort(key=lambda x: not x.get("url"))
+    siap = sum(1 for k in daftar if k.get("url"))
+    bacaan = [a for a in artikel if a["fase"] == kode]
+    judul = f"Ruang Fase {kode} · Matematika {f['jenjang']} {f['kelas']}"
+    desk = ringkas(f"{siap} MPI, gim edukasi, dan lab maya Matematika Fase {kode} ({f['jenjang']} {f['kelas']}), gratis dan tanpa login. "
+                   f"{f.get('ringkas', '')}")
+    urut = [x["kode"] for x in katalog["fase"]]
+    i = urut.index(kode)
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": judul, "description": desk, "url": kanonik, "inLanguage": "id",
+         "isPartOf": {"@type": "WebSite", "name": "Rumatika", "url": f"{SITUS}/"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": n + 1, "url": f"{SITUS}/k/{k['id']}/", "name": k["judul"]}
+             for n, k in enumerate(daftar)]}},
+        remah_json([("Beranda", f"{SITUS}/"), (f"Ruang Fase {kode}", kanonik)]),
+    ]}
+    teks = kepala_html(p, f"{judul} · Rumatika", desk, kanonik, f"{SITUS}/assets/og/rumatika.jpg", False,
+                       jenis_og="website", aktif="Semua Karya",
+                       tambahan=f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n')
+    teks += f"""
+  <div class="kepala-halaman">
+    <div class="wrap fase-kepala">
+      <div class="fase-huruf" aria-hidden="true">{E(kode)}</div>
+      <div>
+        <p class="alis">Ruang Fase {E(kode)}</p>
+        <h1 class="judul-halaman">Matematika {E(f['jenjang'] + ' ' + f['kelas'])}</h1>
+        <p class="lead">{E(f.get('ringkas', ''))} {siap} karya siap dipakai di kelas: MPI, gim edukasi, dan lab maya, gratis dan tanpa login.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap isi-halaman">
+    <nav class="remah" aria-label="Posisi halaman"><a href="{p}#beranda">Beranda</a><span aria-hidden="true">/</span><span>Ruang Fase {E(kode)}</span></nav>
+    <div class="grid-kartu">
+{"".join(kartu_karya(k, p, f"{p}k/{k['id']}/") for k in daftar)}
+    </div>
+"""
+    if not daftar:
+        teks += '    <div class="kosong"><h3>Karya untuk Ruang Fase ini sedang disiapkan</h3></div>\n'
+    if bacaan:
+        teks += ('    <div class="karya-lain"><h2>Bacaan di Pojok Baca</h2><div class="grid-kartu grid-artikel">' +
+                 "".join(kartu_artikel(a, p, f"{p}artikel/{a['slug']}/") for a in bacaan[:4]) + "</div></div>\n")
+    nav = []
+    if i > 0:
+        nav.append(f'<a href="../{urut[i-1].lower()}/">← Ruang Fase {urut[i-1]}</a>')
+    if i < len(urut) - 1:
+        nav.append(f'<a href="../{urut[i+1].lower()}/">Ruang Fase {urut[i+1]} →</a>')
+    nav.append(f'<a href="{p}#fase-{kode.lower()}">Buka di portal Rumatika</a>')
+    pisah = '<span aria-hidden="true">·</span>'
+    teks += f'    <div class="karya-aksi-kedua">{pisah.join(nav)}</div>\n  </div>\n'
+    sapa = katalog["kontak"].get("nama", "Pak Yunas")
+    teks += kaki_html(p, katalog["kontak"], f"Halo {sapa}, saya melihat Ruang Fase {kode} di Rumatika dan ingin bertanya: ")
+    return teks
+
+
+def tulis_halaman_karya(katalog, artikel):
+    """k/<id>/ dan fase/<x>/; halaman untuk karya atau fase yang sudah dihapus ikut dibersihkan."""
+    for folder, isi in (("k", [(k["id"], halaman_karya(k, katalog, artikel)) for k in katalog["karya"]]),
+                        ("fase", [(f["kode"].lower(), halaman_fase(f, katalog, artikel)) for f in katalog["fase"]])):
+        akar = AKAR / folder
+        akar.mkdir(exist_ok=True)
+        ada = set()
+        for nama, teks in isi:
+            ada.add(nama)
+            (akar / nama).mkdir(exist_ok=True)
+            (akar / nama / "index.html").write_text(teks, encoding="utf-8")
+        for lama in akar.iterdir():
+            if lama.is_dir() and lama.name not in ada:
+                shutil.rmtree(lama)
+
+
 # ---------------------------------------------------------------- gambar pratinjau
 
 def gambar_artikel(a, katalog):
@@ -475,21 +687,25 @@ def main():
                 og.unlink()
     (KELUAR / "index.html").write_text(halaman_daftar(semua, katalog), encoding="utf-8")
 
-    ringkas = [{
+    ringkas_list = [{
         "slug": a["slug"], "judul": a["judul"], "ringkasan": a["ringkasan"], "fase": a["fase"],
         "kategori": a["kategori"], "karya": a.get("karya", ""), "simbol": a.get("simbol", ""),
         "tanggal": a["tgl"].isoformat(), "tanggalTampil": tanggal_tampil(a["tgl"]), "menit": a["menit"],
     } for a in semua]
     (AKAR / "data" / "artikel.js").write_text(
         "/* DAFTAR ARTIKEL — dibuat otomatis oleh alat/artikel.py dari folder tulisan/. Jangan diubah manual. */\n"
-        "window.RUMATIKA_ARTIKEL = " + json.dumps(ringkas, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+        "window.RUMATIKA_ARTIKEL = " + json.dumps(ringkas_list, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+
+    tulis_halaman_karya(katalog, semua)
 
     terbaru = semua[0]["tgl"].isoformat() if semua else datetime.date.today().isoformat()
     url = [(f"{SITUS}/", terbaru), (f"{SITUS}/artikel/", terbaru)]
     url += [(f"{SITUS}/artikel/{a['slug']}/", a.get("diperbarui") or a["tgl"].isoformat()) for a in semua]
+    url += [(f"{SITUS}/fase/{f['kode'].lower()}/", None) for f in katalog["fase"]]
+    url += [(f"{SITUS}/k/{k['id']}/", None) for k in katalog["karya"]]
     (AKAR / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{E(u)}</loc><lastmod>{t}</lastmod></url>\n" for u, t in url) +
+        "".join(f"  <url><loc>{E(u)}</loc>" + (f"<lastmod>{t}</lastmod>" if t else "") + "</url>\n" for u, t in url) +
         "</urlset>\n", encoding="utf-8")
     (AKAR / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {SITUS}/sitemap.xml\n", encoding="utf-8")
     ads = AKAR / "ads.txt"
@@ -498,7 +714,8 @@ def main():
     elif ads.exists():
         ads.unlink()
 
-    print(f"Selesai: {len(semua)} artikel di artikel/, data/artikel.js, sitemap.xml, robots.txt")
+    print(f"Selesai: {len(semua)} artikel di artikel/, {len(katalog['karya'])} halaman karya di k/, "
+          f"{len(katalog['fase'])} Ruang Fase di fase/, data/artikel.js, sitemap.xml, robots.txt")
 
 
 if __name__ == "__main__":

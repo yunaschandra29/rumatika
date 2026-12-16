@@ -3,11 +3,10 @@
 RUMATIKA — pembuat halaman berbagi
 
 Membuat, untuk setiap karya di data/katalog.js:
-  - k/<id>/index.html     halaman kecil berisi tag pratinjau (judul, deskripsi, gambar)
-                          yang langsung mengarahkan ke halaman karya di portal
   - assets/og/<id>.jpg    gambar pratinjau 1200 x 630 untuk WhatsApp, Facebook, dan lain-lain
 serta assets/og/rumatika.jpg, tag pratinjau beranda di index.html, dan data/kabar.json
 (daftar ringkas karya dan video yang dibaca worker untuk mengirim notifikasi konten baru).
+Halaman berbagi k/<id>/ (sekaligus halaman profil karya untuk Google) dibuat oleh alat/artikel.py.
 
 Jalankan dari folder utama proyek setiap kali katalog berubah:
     python alat/bagikan.py
@@ -19,7 +18,6 @@ import json
 import json5
 import pathlib
 import re
-import shutil
 from PIL import Image, ImageDraw, ImageFont
 
 SITUS = "https://rumatika.id"   # ganti di sini jika memakai domain sendiri
@@ -171,33 +169,6 @@ def gambar_beranda(katalog):
     return keluar
 
 
-HALAMAN = """<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{judul} · Rumatika</title>
-<meta name="description" content="{desk}">
-<link rel="canonical" href="{situs}/k/{id}/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Rumatika">
-<meta property="og:locale" content="id_ID">
-<meta property="og:title" content="{judul} · {jenis} Fase {fase}">
-<meta property="og:description" content="{desk}">
-<meta property="og:url" content="{situs}/k/{id}/">
-<meta property="og:image" content="{situs}/assets/og/{id}.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=../../#karya-{id}">
-<script>location.replace("../../#karya-{id}");</script>
-</head>
-<body>
-<p>Membuka <a href="../../#karya-{id}">{judul}</a> di Rumatika…</p>
-</body>
-</html>
-"""
-
 OG_BERANDA = """<!--OG:MULAI (dibuat otomatis oleh alat/bagikan.py; jangan diubah manual)-->
 <link rel="canonical" href="{situs}/">
 <meta property="og:type" content="website">
@@ -210,7 +181,26 @@ OG_BERANDA = """<!--OG:MULAI (dibuat otomatis oleh alat/bagikan.py; jangan diuba
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{data}</script>
 <!--OG:SELESAI-->"""
+
+
+def data_beranda(katalog):
+    """Data terstruktur beranda: situs, Rumatika sebagai organisasi, dan Founder Rumatika."""
+    kontak = katalog.get("kontak", {})
+    sosial = [u for u in ("https://www.youtube.com/@yunascp", "https://www.instagram.com/yunascp/")]
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": SITUS + "/#situs", "name": "Rumatika", "alternateName": "Rumahnya Matematika",
+         "url": SITUS + "/", "inLanguage": "id", "publisher": {"@id": SITUS + "/#organisasi"}},
+        {"@type": "EducationalOrganization", "@id": SITUS + "/#organisasi", "name": "Rumatika",
+         "url": SITUS + "/", "logo": SITUS + "/assets/merek/ikon-192.png",
+         "description": "Portal MPI, gim edukasi, lab maya, dan video tips Matematika Fase A sampai F, gratis tanpa login.",
+         "founder": {"@type": "Person", "name": "Yunas Chandra Perdana, M.Pd.", "jobTitle": "Founder Rumatika",
+                     "sameAs": sosial}},
+    ]}
+    if kontak.get("email"):
+        data["@graph"][1]["email"] = kontak["email"]
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
 def tulis_kabar(katalog):
@@ -228,34 +218,24 @@ def tulis_kabar(katalog):
 def main():
     katalog = baca_katalog()
     (AKAR / "assets" / "og").mkdir(parents=True, exist_ok=True)
-    folder_k = AKAR / "k"
-    folder_k.mkdir(exist_ok=True)
-
     ids = set()
     for k in katalog["karya"]:
         ids.add(k["id"])
         gambar_karya(k)
-        tujuan = folder_k / k["id"]
-        tujuan.mkdir(exist_ok=True)
-        (tujuan / "index.html").write_text(HALAMAN.format(
-            situs=SITUS, id=k["id"], fase=k["fase"], jenis=html.escape(k["jenis"]),
-            judul=html.escape(k["judul"]), desk=html.escape(k["tujuan"])), encoding="utf-8")
 
-    # bersihkan halaman berbagi untuk karya yang sudah dihapus dari katalog
-    for lama in folder_k.iterdir():
-        if lama.is_dir() and lama.name not in ids:
-            shutil.rmtree(lama)
-            og = AKAR / "assets" / "og" / (lama.name + ".jpg")
-            if og.exists():
-                og.unlink()
+    # bersihkan gambar pratinjau untuk karya yang sudah dihapus dari katalog
+    for og in (AKAR / "assets" / "og").glob("*.jpg"):
+        if og.stem != "rumatika" and not og.stem.startswith("artikel-") and og.stem not in ids:
+            og.unlink()
 
     tulis_kabar(katalog)
     gambar_beranda(katalog)
     idx = AKAR / "index.html"
     teks = idx.read_text(encoding="utf-8")
-    teks = re.sub(r"<!--OG:MULAI[\s\S]*?<!--OG:SELESAI-->", OG_BERANDA.format(situs=SITUS), teks)
+    teks = re.sub(r"<!--OG:MULAI[\s\S]*?<!--OG:SELESAI-->",
+                  lambda m: OG_BERANDA.format(situs=SITUS, data=data_beranda(katalog)), teks)
     idx.write_text(teks, encoding="utf-8")
-    print("Selesai: {} halaman berbagi di k/, gambar pratinjau di assets/og/".format(len(ids)))
+    print("Selesai: {} gambar pratinjau di assets/og/ (halaman k/ dibuat oleh alat/artikel.py)".format(len(ids)))
 
 
 if __name__ == "__main__":
