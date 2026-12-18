@@ -36,10 +36,20 @@ async function idKarya(env, url) {
   try {
     const res = await env.ASSETS.fetch(new URL("/data/katalog.js", url));
     const teks = await res.text();
-    const awal = teks.search(/\n\s*karya:\s*\[/);
-    const akhir = teks.search(/\n\s*video:\s*\[/);
-    const bagian = awal >= 0 ? teks.slice(awal, akhir > awal ? akhir : undefined) : "";
-    daftarId = new Set([...bagian.matchAll(/\bid:\s*"([a-z0-9-]{1,64})"/g)].map((m) => m[1]));
+    let ids = [];
+    try {
+      // katalog.js berisi JSON murni setelah "window.RUMATIKA_KATALOG ="
+      const awal = teks.indexOf("{", teks.indexOf("RUMATIKA_KATALOG"));
+      const akhir = teks.lastIndexOf("}");
+      ids = JSON.parse(teks.slice(awal, akhir + 1)).karya.map((k) => String(k.id));
+    } catch (e) {
+      // cadangan: format lama tanpa tanda kutip pada nama kolom
+      const awal = teks.search(/\n\s*"?karya"?:\s*\[/);
+      const akhir = teks.search(/\n\s*"?video"?:\s*\[/);
+      const bagian = awal >= 0 ? teks.slice(awal, akhir > awal ? akhir : undefined) : "";
+      ids = [...bagian.matchAll(/"?\bid"?:\s*"([a-z0-9-]{1,64})"/g)].map((m) => m[1]);
+    }
+    daftarId = new Set(ids.filter((id) => /^[a-z0-9-]{1,64}$/.test(id)));
     daftarIdWaktu = Date.now();
   } catch (e) {
     daftarId = daftarId || new Set();
@@ -102,7 +112,8 @@ export default {
         const valid = await idKarya(env, url);
         if (!valid.has(id)) return json({ ok: false, pesan: "Karya tidak dikenal" }, 400);
         await env.DB.prepare(TAMBAH).bind("main:" + id).run();
-        return json({ ok: true });
+        const baris = await env.DB.prepare("SELECT jumlah FROM hitungan WHERE kunci = ?1").bind("main:" + id).first();
+        return json({ ok: true, id, jumlah: baris ? baris.jumlah : null });
       }
 
       return json({ ok: false, pesan: "Alamat tidak dikenal" }, 404);

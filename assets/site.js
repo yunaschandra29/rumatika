@@ -556,10 +556,21 @@
       if (dd) dd.textContent = angka(STAT.main[k.id]) + " kali";
     }
     var data = JSON.stringify({ id: k.id });
+    var tampilkan = function (j) {
+      if (!j || typeof j.jumlah !== "number") return;
+      if (!STAT) STAT = { total: 0, hariIni: 0, main: {} };
+      STAT.main = STAT.main || {};
+      STAT.main[k.id] = Math.max(STAT.main[k.id] || 0, j.jumlah);
+      segarkanStatistik();
+    };
     try {
-      if (navigator.sendBeacon && navigator.sendBeacon("/api/main", data)) return;
-    } catch (e) { /* lanjut ke fetch */ }
-    try { fetch("/api/main", { method: "POST", body: data, keepalive: true }).catch(function () {}); } catch (e) { /* abaikan */ }
+      fetch("/api/main", { method: "POST", body: data, keepalive: true, cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(tampilkan)
+        .catch(function () {});
+    } catch (e) {
+      try { if (navigator.sendBeacon) navigator.sendBeacon("/api/main", data); } catch (e2) { /* abaikan */ }
+    }
   }
 
   function segarkanStatistik() {
@@ -586,6 +597,10 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d.total !== "number") return;
+        /* jangan menurunkan angka yang sudah diperbarui oleh catatMain sebelum statistik tiba */
+        if (STAT && STAT.main && d.main) {
+          Object.keys(STAT.main).forEach(function (id) { d.main[id] = Math.max(d.main[id] || 0, STAT.main[id]); });
+        }
         STAT = d;
         if (!sudah) simpanSesi("rumatika-kunjungan");
         segarkanStatistik();
