@@ -52,7 +52,7 @@
       "paket": [
         {
           "nama": "Paket Lengkap Kelas VII",
-          "harga": 199000,
+          "harga": 99000,
           "hargaCoret": 330000,
           "isi": [
             "Buku Murid Kelas VII",
@@ -69,7 +69,7 @@
         },
         {
           "nama": "Paket Lengkap Kelas VIII",
-          "harga": 199000,
+          "harga": 99000,
           "hargaCoret": 330000,
           "isi": [
             "Buku Murid Kelas VIII",
@@ -86,7 +86,7 @@
         },
         {
           "nama": "Paket Lengkap Kelas IX",
-          "harga": 179000,
+          "harga": 99000,
           "hargaCoret": 275000,
           "isi": [
             "Buku Murid Kelas IX",
@@ -103,8 +103,8 @@
         },
         {
           "nama": "Paket Fase D (Kelas VII, VIII, IX)",
-          "harga": 300000,
-          "hargaCoret": 577000,
+          "harga": 249000,
+          "hargaCoret": 297000,
           "isi": [
             "Ketiga Paket Lengkap sekaligus",
             "3 Buku Murid",
