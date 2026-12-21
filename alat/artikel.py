@@ -10,6 +10,7 @@ supaya bisa dibaca mesin pencari dan peninjau AdSense. Membuat:
   - data/artikel.js               daftar ringkas untuk beranda dan halaman karya
   - k/<id>/index.html             halaman profil setiap karya (bisa dibaca Google; juga tautan berbagi WA)
   - fase/<a-f>/index.html         halaman Ruang Fase berisi daftar karyanya
+  - toko/, toko/fase-<x>/, data/toko.js   Toko Rumatika dari data/konten/toko.json (lihat alat/toko.py)
   - sitemap.xml dan robots.txt    peta situs untuk Google
   - ads.txt                       hanya jika ADSENSE di bawah sudah diisi
 
@@ -159,7 +160,7 @@ def ikon_situs(p):
             '<meta name="theme-color" content="#2554D6">\n')
 
 MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("Teras Trik", "#teras-trik"),
-        ("Pojok Baca", "artikel/"), ("Panduan Guru", "#panduan-guru"), ("Tentang", "#tentang"), ("Kontak", "#kontak")]
+        ("Pojok Baca", "artikel/"), ("Toko", "toko/"), ("Panduan Guru", "#panduan-guru"), ("Tentang", "#tentang"), ("Kontak", "#kontak")]
 
 
 def kepala_html(p, judul, desk, kanonik, og_gambar, rumus, jenis_og="article", tambahan="", aktif="Pojok Baca"):
@@ -232,6 +233,7 @@ def kaki_html(p, kontak, teks_wa):
       <a href="{p}#semua-karya">Semua Karya</a>
       <a href="{p}#teras-trik">Teras Trik</a>
       <a href="{p}artikel/">Pojok Baca</a>
+      <a href="{p}toko/">Toko</a>
       <a href="{p}#panduan-guru">Panduan Guru</a>
       <a href="{p}#tentang">Tentang</a>
       <a href="{p}#kontak">Kontak</a>
@@ -483,6 +485,12 @@ def halaman_karya(k, katalog, artikel):
 
     bacaan = [a for a in artikel if a.get("karya") == k["id"]]
     kedua = [f'<a href="{fase_url}">Karya lain di Ruang Fase {E(k["fase"])}</a>']
+    guru = ""
+    for kode, b in TOKO_KARYA.get(k["id"], [])[:1]:
+        guru = (f'<div class="untuk-guru"><p class="alis">Untuk guru</p><p>Karya ini dipakai di <b>Buku Murid Kelas {E(b["kelas"])} '
+                f'{"Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else ""}: {E(b["judul"])}</b>. PPT, LKM, dan Modul Ajar bab ini '
+                f'tersedia di Toko Rumatika.</p><a class="tombol tombol-garis" href="{p}toko/fase-{kode.lower()}/#bab-{b["kelas"].lower()}-{b["no"]}">'
+                f'Lihat perangkat ajarnya</a></div>')
     if bacaan:
         kedua.append(f'<a href="{p}artikel/{E(bacaan[0]["slug"])}/">Baca artikelnya</a>')
 
@@ -533,6 +541,7 @@ def halaman_karya(k, katalog, artikel):
         </dl>
         <div class="karya-aksi"><a class="tombol tombol-utama" href="{portal}">{"Mainkan sekarang" if siap else "Lihat di Rumatika"}</a></div>
         <div class="karya-aksi-kedua">{'<span aria-hidden="true">·</span>'.join(kedua)}</div>
+        {guru}
       </div>
     </div>
 """
@@ -598,11 +607,16 @@ def halaman_fase(f, katalog, artikel):
     if i < len(urut) - 1:
         nav.append(f'<a href="../{urut[i+1].lower()}/">Ruang Fase {urut[i+1]} →</a>')
     nav.append(f'<a href="{p}#fase-{kode.lower()}">Buka di portal Rumatika</a>')
+    if kode in TOKO_FASE:
+        nav.append(f'<a href="{p}toko/fase-{kode.lower()}/">Perangkat ajar Fase {kode} di Toko</a>')
     pisah = '<span aria-hidden="true">·</span>'
     teks += f'    <div class="karya-aksi-kedua">{pisah.join(nav)}</div>\n  </div>\n'
     sapa = katalog["kontak"].get("nama", "Pak Yunas")
     teks += kaki_html(p, katalog["kontak"], f"Halo {sapa}, saya melihat Ruang Fase {kode} di Rumatika dan ingin bertanya: ")
     return teks
+
+
+TOKO_KARYA, TOKO_FASE = {}, set()
 
 
 def tulis_halaman_karya(katalog, artikel):
@@ -696,12 +710,19 @@ def main():
         "/* DAFTAR ARTIKEL — dibuat otomatis oleh alat/artikel.py dari folder tulisan/. Jangan diubah manual. */\n"
         "window.RUMATIKA_ARTIKEL = " + json.dumps(ringkas_list, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
+    global TOKO_KARYA, TOKO_FASE
+    import toko as modul_toko
+    data_toko = modul_toko.baca(AKAR)
+    TOKO_KARYA = modul_toko.peta_karya(data_toko)
+    TOKO_FASE = {f["kode"] for f in data_toko["fase"]}
     tulis_halaman_karya(katalog, semua)
+    alamat_toko = modul_toko.tulis(sys.modules[__name__], katalog)
 
     terbaru = semua[0]["tgl"].isoformat() if semua else datetime.date.today().isoformat()
     url = [(f"{SITUS}/", terbaru), (f"{SITUS}/artikel/", terbaru)]
     url += [(f"{SITUS}/artikel/{a['slug']}/", a.get("diperbarui") or a["tgl"].isoformat()) for a in semua]
     url += [(f"{SITUS}/fase/{f['kode'].lower()}/", None) for f in katalog["fase"]]
+    url += [(u, None) for u in alamat_toko]
     url += [(f"{SITUS}/k/{k['id']}/", None) for k in katalog["karya"]]
     (AKAR / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

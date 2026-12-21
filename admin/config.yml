@@ -180,6 +180,89 @@ collections:
               - { name: kelas, label: Kelas, widget: string }
               - { name: ringkas, label: Ringkasan materi, widget: text }
 
+      - name: toko
+        label: Toko Rumatika (produk dan tautan bayar UTAS)
+        file: data/konten/toko.json
+        format: json
+        fields:
+          - name: harga
+            label: Harga satuan (rupiah, tanpa titik)
+            widget: object
+            fields:
+              - { name: bukuMurid, label: Buku Murid per kelas, widget: number, value_type: int }
+              - { name: bukuGuru, label: Buku Guru per elemen, widget: number, value_type: int }
+              - { name: ppt, label: PPT per bab, widget: number, value_type: int }
+              - { name: lkm, label: LKM/LKPD per bab, widget: number, value_type: int }
+              - { name: modul, label: Modul Ajar per bab, widget: number, value_type: int }
+          - name: fase
+            label: Fase yang sudah dijual
+            label_singular: fase
+            widget: list
+            collapsed: true
+            summary: 'Fase {{fields.kode}}'
+            hint: Fase yang belum ada di sini tampil "Segera hadir" di halaman toko. Tautan bayar yang kosong memunculkan jendela "Segera hadir".
+            fields:
+              - name: kode
+                label: Fase
+                widget: select
+                options: [A, B, C, D, E, F]
+              - { name: judul, label: Judul halaman, widget: string }
+              - { name: ringkas, label: Ringkasan, widget: text }
+              - name: paket
+                label: Paket
+                label_singular: paket
+                widget: list
+                collapsed: true
+                summary: '{{fields.nama}} · {{fields.harga}}'
+                fields:
+                  - { name: nama, label: Nama paket, widget: string }
+                  - { name: harga, label: Harga, widget: number, value_type: int }
+                  - { name: hargaCoret, label: Harga coret (jika dibeli terpisah), widget: number, value_type: int, required: false }
+                  - { name: isi, label: Isi paket, widget: list, field: { name: baris, label: Baris, widget: string } }
+                  - { name: sampul, label: Sampul (alamat gambar), widget: list, required: false, field: { name: gambar, label: Gambar, widget: string } }
+                  - { name: sorot, label: Tandai Paling hemat, widget: boolean, default: false }
+                  - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+              - name: bukuMurid
+                label: Buku Murid
+                label_singular: buku murid
+                widget: list
+                collapsed: true
+                summary: 'Kelas {{fields.kelas}}'
+                fields:
+                  - { name: kelas, label: Kelas, widget: string }
+                  - { name: keterangan, label: Keterangan, widget: string, required: false }
+                  - { name: sampul, label: Sampul (alamat gambar), widget: string, required: false }
+                  - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+              - name: bukuGuru
+                label: Buku Guru
+                label_singular: buku guru
+                widget: list
+                collapsed: true
+                summary: '{{fields.elemen}}'
+                fields:
+                  - { name: elemen, label: Elemen, widget: string }
+                  - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+              - name: bab
+                label: Per bab (PPT, LKM, Modul Ajar)
+                label_singular: bab
+                widget: list
+                collapsed: true
+                summary: 'Kelas {{fields.kelas}} Bab {{fields.no}} · {{fields.judul}}'
+                fields:
+                  - { name: kelas, label: Kelas, widget: string }
+                  - { name: no, label: Nomor bab, widget: number, value_type: int }
+                  - { name: judul, label: Judul bab, widget: string }
+                  - { name: karya, label: ID karya terkait, widget: list, required: false, field: { name: id, label: ID karya, widget: string } }
+                  - name: jenis
+                    label: Yang dijual
+                    widget: select
+                    multiple: true
+                    options: [PPT, LKM/LKPD, Modul Ajar]
+                    default: [PPT, LKM/LKPD, Modul Ajar]
+                  - { name: tautanPpt, label: Tautan bayar PPT, widget: string, required: false }
+                  - { name: tautanLkm, label: Tautan bayar LKM/LKPD, widget: string, required: false }
+                  - { name: tautanModul, label: Tautan bayar Modul Ajar, widget: string, required: false }
+
   # ------------------------------------------------------------------ POJOK BACA
   - name: artikel
     label: Pojok Baca (artikel)

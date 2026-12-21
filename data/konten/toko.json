@@ -1,0 +1,495 @@
+{
+  "harga": {
+    "bukuMurid": 50000,
+    "bukuGuru": 50000,
+    "ppt": 15000,
+    "lkm": 10000,
+    "modul": 10000
+  },
+  "fase": [
+    {
+      "kode": "D",
+      "judul": "Satu paket untuk mengajar Matematika SMP setahun penuh",
+      "ringkas": "Buku Murid, Buku Guru, PPT, LKM, dan Modul Ajar Kelas VII, VIII, IX yang saling terhubung dengan gim dan MPI gratis di rumatika.id.",
+      "bukuMurid": [
+        {
+          "kelas": "VII",
+          "keterangan": "8 bab · 212 halaman",
+          "sampul": "assets/img/toko/buku-murid-kelas-7.webp",
+          "tautan": ""
+        },
+        {
+          "kelas": "VIII",
+          "keterangan": "8 bab · 220 halaman",
+          "sampul": "assets/img/toko/buku-murid-kelas-8.webp",
+          "tautan": ""
+        },
+        {
+          "kelas": "IX",
+          "keterangan": "6 bab dan Siap TKA · 216 halaman",
+          "sampul": "assets/img/toko/buku-murid-kelas-9.webp",
+          "tautan": ""
+        }
+      ],
+      "bukuGuru": [
+        {
+          "elemen": "Bilangan",
+          "tautan": ""
+        },
+        {
+          "elemen": "Aljabar",
+          "tautan": ""
+        },
+        {
+          "elemen": "Geometri dan Pengukuran",
+          "tautan": ""
+        },
+        {
+          "elemen": "Analisis Data dan Peluang",
+          "tautan": ""
+        }
+      ],
+      "paket": [
+        {
+          "nama": "Paket Lengkap Kelas VII",
+          "harga": 199000,
+          "hargaCoret": 330000,
+          "isi": [
+            "Buku Murid Kelas VII",
+            "8 PPT",
+            "8 LKM/LKPD",
+            "8 Modul Ajar",
+            "Kunci Guru"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-7.webp"
+          ],
+          "sorot": false,
+          "tautan": ""
+        },
+        {
+          "nama": "Paket Lengkap Kelas VIII",
+          "harga": 199000,
+          "hargaCoret": 330000,
+          "isi": [
+            "Buku Murid Kelas VIII",
+            "8 PPT",
+            "8 LKM/LKPD",
+            "8 Modul Ajar",
+            "Kunci Guru"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-8.webp"
+          ],
+          "sorot": false,
+          "tautan": ""
+        },
+        {
+          "nama": "Paket Lengkap Kelas IX",
+          "harga": 179000,
+          "hargaCoret": 275000,
+          "isi": [
+            "Buku Murid Kelas IX",
+            "7 PPT (6 bab dan Siap TKA)",
+            "6 LKM/LKPD",
+            "6 Modul Ajar",
+            "Kunci Guru"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-9.webp"
+          ],
+          "sorot": false,
+          "tautan": ""
+        },
+        {
+          "nama": "Paket Fase D (Kelas VII, VIII, IX)",
+          "harga": 300000,
+          "hargaCoret": 577000,
+          "isi": [
+            "Ketiga Paket Lengkap sekaligus",
+            "3 Buku Murid",
+            "23 PPT",
+            "22 LKM/LKPD",
+            "22 Modul Ajar",
+            "Kunci Guru tiap kelas"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-7.webp",
+            "assets/img/toko/buku-murid-kelas-8.webp",
+            "assets/img/toko/buku-murid-kelas-9.webp"
+          ],
+          "sorot": true,
+          "tautan": ""
+        }
+      ],
+      "bab": [
+        {
+          "kelas": "VII",
+          "no": 1,
+          "judul": "Bilangan Bulat",
+          "karya": [
+            "misi-perkemahan"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 2,
+          "judul": "Bilangan Rasional dan Desimal",
+          "karya": [
+            "detektif-label-jajanan"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 3,
+          "judul": "Rasio, Proporsi, dan Aritmetika Sosial",
+          "karya": [
+            "biro-skala",
+            "bendahara-baru"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 4,
+          "judul": "Bentuk Aljabar",
+          "karya": [
+            "resep-rahasia-x"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 5,
+          "judul": "PLSV dan PtLSV",
+          "karya": [
+            "dapur-seimbang"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 6,
+          "judul": "Garis dan Sudut",
+          "karya": [
+            "sudut-angin"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 7,
+          "judul": "Data dan Penyajiannya",
+          "karya": [
+            "juru-data-pasar"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VII",
+          "no": 8,
+          "judul": "Populasi dan Sampel",
+          "karya": [
+            "detektif-sampel"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 1,
+          "judul": "Bilangan Berpangkat",
+          "karya": [
+            "origami-pangkat"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 2,
+          "judul": "Teorema Pythagoras",
+          "karya": [
+            "akademi-sigap",
+            "operasi-sigap"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 3,
+          "judul": "Pola Bilangan",
+          "karya": [
+            "jejak-pola"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 4,
+          "judul": "Relasi dan Fungsi",
+          "karya": [
+            "satu-alamat"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 5,
+          "judul": "Fungsi Linear dan Non Linear",
+          "karya": [
+            "grafik-bicara"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 6,
+          "judul": "Persamaan Garis Lurus",
+          "karya": [
+            "cetak-biru-ayah"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 7,
+          "judul": "Lingkaran",
+          "karya": [
+            "lingkar-taman"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "VIII",
+          "no": 8,
+          "judul": "Pemusatan dan Penyebaran Data",
+          "karya": [
+            "rata-rata-belum-tentu-adil"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 1,
+          "judul": "Bentuk Akar dan Notasi Ilmiah",
+          "karya": [
+            "origami-pangkat"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 2,
+          "judul": "SPLDV",
+          "karya": [
+            "titik-temu"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 3,
+          "judul": "Transformasi Geometri",
+          "karya": [
+            "kode-gerak"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 4,
+          "judul": "Kekongruenan dan Kesebangunan",
+          "karya": [
+            "sama-persis-sama-bentuk"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 5,
+          "judul": "Bangun Ruang",
+          "karya": [
+            "maket-taman-kota"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 6,
+          "judul": "Peluang",
+          "karya": [
+            "biro-kemungkinan"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD",
+            "Modul Ajar"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "IX",
+          "no": 7,
+          "judul": "Siap TKA",
+          "karya": [],
+          "jenis": [
+            "PPT"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        }
+      ]
+    }
+  ]
+}

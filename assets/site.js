@@ -261,6 +261,12 @@
     $("#fase-alis").textContent = "Ruang Fase " + f.kode;
     $("#fase-judul").textContent = f.jenjang + " " + f.kelas;
     $("#fase-lead").textContent = f.ringkas;
+    var toko = (window.RUMATIKA_TOKO || {})[f.kode];
+    var tautanToko = $("#fase-toko");
+    if (tautanToko) {
+      tautanToko.hidden = !toko;
+      if (toko) { tautanToko.href = toko; tautanToko.textContent = "Perangkat ajar Fase " + f.kode + " untuk guru"; }
+    }
 
     var semua = K.karya.filter(function (k) { return k.fase === kode; });
     var ada = ["MPI", "Gim", "Lab Maya"].filter(function (j) {
