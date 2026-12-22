@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "bungkus-lalu-buka",
+      "judul": "Bungkus, Lalu Buka",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Komposisi fungsi dan fungsi invers: domain dan range, sifat fungsi, operasi aljabar pada fungsi, komposisi, invers, serta penerapannya",
+      "tujuan": "MPI berlatar toko kado bergaya clay: fungsi tampil sebagai lapisan pembungkus yang dipasang dari dalam dan dibuka dari luar. Lima modul membahas domain, kodomain, range, dan sifat fungsi (Kado dan Nama), operasi fungsi beserta domain hasilnya (Dua Nota), komposisi dan fungsi pembentuk (Lapis demi Lapis), invers, grafik cermin, dan invers komposisi (Buka dari Luar), serta diskon, pajak, kurs, dan kalibrasi (Hari Pengiriman). Dilengkapi 20 kartu interaktif, 15 latihan dengan tiga kesempatan (coba lagi, petunjuk, pembahasan), empat lab (Meja Nama, Adu Urutan, Cermin Invers, Kasir Mundur), tiga kasus keputusan, rangkuman, asesmen 15 soal yang angkanya berganti beserta pembahasan, musik latar, serta laporan belajar A4 yang bisa dicetak.",
+      "durasi": "10 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "(f ∘ g)⁻¹ = g⁻¹ ∘ f⁻¹",
+      "url": "karya/fase-f/bungkus-lalu-buka/",
+      "sampul": "assets/img/bungkus-lalu-buka.webp",
+      "ukuran": "3,1 MB",
+      "video": ""
+    },
+    {
       "id": "satu-ketuk-lagi",
       "judul": "Satu Ketuk Lagi",
       "fase": "F",

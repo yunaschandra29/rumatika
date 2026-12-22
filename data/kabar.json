@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "bungkus-lalu-buka",
+   "judul": "Bungkus, Lalu Buka",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "satu-ketuk-lagi",
    "judul": "Satu Ketuk Lagi",
    "jenis": "MPI",
