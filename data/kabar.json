@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "satu-ketuk-lagi",
+   "judul": "Satu Ketuk Lagi",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "struk-dari-masa-depan",
    "judul": "Struk dari Masa Depan",
    "jenis": "MPI",

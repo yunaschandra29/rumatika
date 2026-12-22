@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "satu-ketuk-lagi",
+      "judul": "Satu Ketuk Lagi",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Barisan dan deret: pola bilangan, barisan dan deret aritmetika, barisan dan deret geometri, deret geometri tak hingga, serta penerapannya",
+      "tujuan": "MPI berlatar bengkel marimba bergaya paper cutout: setiap suku barisan menjadi sebilah kayu yang bisa dilihat dan didengar. Murid menggeser suku pertama, beda, atau rasio, lalu menekan Bunyikan untuk mendengar polanya. Lima modul membahas pola, bentuk rekursif, dan bentuk eksplisit (Tangkap Polanya), aritmetika (Naik Setangga), geometri (Lipat Ganda), deret tak hingga dan kekonvergenan (Gema), serta penerapan dan lembar sebar (Panggung). Rumus jumlah dibuktikan secara visual: balik lalu tumpuk untuk deret aritmetika, geser lalu saling hilang untuk deret geometri. Dilengkapi 20 kartu interaktif, 15 latihan dengan tiga kesempatan (coba lagi, petunjuk, pembahasan), empat lab (Mesin Bilah, Tumpuk Balik, Ruang Gema, Tabel Studio), tiga kasus keputusan, rangkuman, asesmen 15 soal beserta pembahasan, serta laporan belajar A4 yang bisa dicetak.",
+      "durasi": "10 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "Sₙ = ½n(a + Uₙ)",
+      "url": "karya/fase-f/satu-ketuk-lagi/",
+      "sampul": "assets/img/satu-ketuk-lagi.webp",
+      "ukuran": "0,8 MB",
+      "video": ""
+    },
+    {
       "id": "struk-dari-masa-depan",
       "judul": "Struk dari Masa Depan",
       "fase": "F",

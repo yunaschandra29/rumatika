@@ -1,5 +1,15 @@
 [
  {
+  "id": "satu-ketuk-lagi",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Satu Ketuk Lagi",
+  "topik": "Barisan dan deret: pola bilangan, barisan dan deret aritmetika, barisan dan deret geometri, deret geometri tak hingga, serta penerapannya",
+  "status": "Tayang",
+  "catatan": "0,8 MB"
+ },
+ {
   "id": "struk-dari-masa-depan",
   "fase": "F",
   "jenjang": "SMA",
