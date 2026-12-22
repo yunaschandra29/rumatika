@@ -14,8 +14,20 @@
 export const DOMAIN = "rumatika.id";
 const SITUS = "https://" + DOMAIN;
 
+/* Karya yang berpindah fase: alamat folder lama -> baru. */
+const PINDAH_FASE = {
+  "/karya/fase-e/misteri-transaksi": "/karya/fase-f/misteri-transaksi",
+  "/karya/fase-e/brankas-menara-pola": "/karya/fase-f/brankas-menara-pola",
+  "/karya/fase-e/simpang-kendali": "/karya/fase-f/simpang-kendali"
+};
+
+function jalurBaru(jalur) {
+  const m = jalur.match(/^(\/karya\/[^/]+\/[^/]+)(\/.*)?$/);
+  return m && Object.hasOwn(PINDAH_FASE, m[1]) ? PINDAH_FASE[m[1]] + (m[2] || "/") : jalur;
+}
+
 function tujuan(url) {
-  return SITUS + url.pathname + url.search;
+  return SITUS + jalurBaru(url.pathname) + url.search;
 }
 
 function halamanPindah(url) {
@@ -86,6 +98,9 @@ export function alihkan(request, url) {
     if (halaman) return halamanPindah(url);
     return Response.redirect(tujuan(url), 301);
   }
+
+  const baru = jalurBaru(url.pathname);
+  if (baru !== url.pathname) return Response.redirect(url.origin + baru + url.search, 301);
 
   return null;
 }

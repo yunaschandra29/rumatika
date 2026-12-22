@@ -34,13 +34,13 @@
       "kode": "E",
       "jenjang": "SMA",
       "kelas": "Kelas 10",
-      "ringkas": "Eksponen dan logaritma, trigonometri, peluang, data dua variabel."
+      "ringkas": "Eksponen, pertidaksamaan linear, fungsi kuadrat dan eksponensial, trigonometri, analisis data."
     },
     {
       "kode": "F",
       "jenjang": "SMA",
       "kelas": "Kelas 11–12",
-      "ringkas": "Lingkaran, peluang majemuk dan bersyarat, matematika keuangan, model linear data."
+      "ringkas": "Barisan dan deret, matematika keuangan, transformasi fungsi, lingkaran, peluang, data bivariat, dan Tingkat Lanjut."
     }
   ]
 }

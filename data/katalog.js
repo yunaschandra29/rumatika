@@ -39,13 +39,13 @@ window.RUMATIKA_KATALOG = {
       "kode": "E",
       "jenjang": "SMA",
       "kelas": "Kelas 10",
-      "ringkas": "Eksponen dan logaritma, trigonometri, peluang, data dua variabel."
+      "ringkas": "Eksponen, pertidaksamaan linear, fungsi kuadrat dan eksponensial, trigonometri, analisis data."
     },
     {
       "kode": "F",
       "jenjang": "SMA",
       "kelas": "Kelas 11–12",
-      "ringkas": "Lingkaran, peluang majemuk dan bersyarat, matematika keuangan, model linear data."
+      "ringkas": "Barisan dan deret, matematika keuangan, transformasi fungsi, lingkaran, peluang, data bivariat, dan Tingkat Lanjut."
     }
   ],
   "karya": [
@@ -466,14 +466,14 @@ window.RUMATIKA_KATALOG = {
     {
       "id": "simpang-kendali",
       "judul": "Simpang Kendali",
-      "fase": "E",
+      "fase": "F",
       "jenis": "MPI",
       "topik": "Peluang: distribusi peluang, aturan penjumlahan, dan aturan perkalian",
       "tujuan": "Magang di ruang kendali lalu lintas kota bersama Pak Hendra, Nayla, dan Rafi. Murid membaca rekaman CCTV untuk menyusun ruang sampel, distribusi peluang, dan frekuensi harapan, memilah kendaraan ke diagram Venn untuk kejadian saling lepas dan tidak saling lepas, lalu menguji kejadian saling bebas di koridor dua simpang dengan model luas. Setiap konsep diperagakan dengan animasi mobil. Tiga simulasi, tiga kasus terapan, dan Uji Lisensi 12 soal, ditutup gim arkade Jaga Simpang lima babak: ganti lampu tepat waktu, baca prakiraan arus, dan loloskan ambulans.",
       "durasi": 120,
       "perangkat": "Proyektor dan HP",
       "simbol": "P(A ∪ B)",
-      "url": "karya/fase-e/simpang-kendali/",
+      "url": "karya/fase-f/simpang-kendali/",
       "sampul": "assets/img/simpang-kendali.webp",
       "ukuran": "5 MB",
       "video": ""
@@ -903,14 +903,14 @@ window.RUMATIKA_KATALOG = {
     {
       "id": "misteri-transaksi",
       "judul": "Misteri Transaksi",
-      "fase": "E",
+      "fase": "F",
       "jenis": "Gim",
       "topik": "Barisan, deret, dan bunga",
       "tujuan": "Menyelidiki delapan buku kas sekolah: memakai uji selisih dan uji rasio untuk menemukan baris yang salah catat pada barisan aritmetika, geometri, serta bunga tunggal dan majemuk.",
       "durasi": 45,
       "perangkat": "Proyektor dan HP",
       "simbol": "Mₙ = M(1 + i)ⁿ",
-      "url": "karya/fase-e/misteri-transaksi/",
+      "url": "karya/fase-f/misteri-transaksi/",
       "sampul": "assets/img/misteri-transaksi.webp",
       "ukuran": "1,2 MB",
       "video": ""
@@ -918,14 +918,14 @@ window.RUMATIKA_KATALOG = {
     {
       "id": "brankas-menara-pola",
       "judul": "Brankas Menara Pola",
-      "fase": "E",
+      "fase": "F",
       "jenis": "Gim",
       "topik": "Barisan dan deret aritmetika",
       "tujuan": "Membuka lima brankas dengan menemukan suku ke-n, melengkapi barisan berlubang, dan menjumlahkan deret aritmetika.",
       "durasi": 30,
       "perangkat": "Proyektor dan HP",
       "simbol": "Uₙ = a + (n − 1)b",
-      "url": "karya/fase-e/brankas-menara-pola/",
+      "url": "karya/fase-f/brankas-menara-pola/",
       "sampul": "assets/img/brankas-menara-pola.webp",
       "ukuran": "0,9 MB",
       "video": ""

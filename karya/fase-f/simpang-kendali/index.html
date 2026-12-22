@@ -1799,7 +1799,7 @@ SCREENS.home = (el) => {
     <h1 style="font-size:76px;line-height:.98;font-weight:800;letter-spacing:-2px">Simpang<br><span style="color:var(--y)">Kendali</span></h1>
     <p style="font-size:22px;font-style:italic;color:var(--muted);margin-top:18px;font-weight:500">Membaca kemungkinan di setiap nyala lampu</p>
     <div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap">
-      <span class="pill">Matematika · Fase E</span><span class="pill y">Bab 7 · Peluang</span><span class="pill">Distribusi · Penjumlahan · Perkalian</span>
+      <span class="pill">Matematika · Fase F</span><span class="pill y">Peluang</span><span class="pill">Distribusi · Penjumlahan · Perkalian</span>
     </div>
     <div style="display:flex;gap:12px;margin-top:40px">
       <button class="btn go" id="mulai" style="height:56px;padding:0 30px;font-size:18px">Masuk Ruang Kendali ${ICON.next}</button>
@@ -1852,7 +1852,7 @@ SCREENS.identitas = (el) => {
     <input id="fNama" class="q-in" style="width:100%;margin:6px 0 16px;font-family:var(--sans);background:var(--navy2);border-color:var(--line);color:var(--ink)" maxlength="40" value="${esc(S.id.nama)}">
     <div style="display:flex;gap:14px">
       <div style="flex:1"><label style="font-size:13px;color:var(--muted);font-weight:700">Kelas</label>
-      <input id="fKelas" class="q-in" style="width:100%;margin-top:6px;font-family:var(--sans);background:var(--navy2);border-color:var(--line);color:var(--ink)" maxlength="12" placeholder="X-1" value="${esc(S.id.kelas)}"></div>
+      <input id="fKelas" class="q-in" style="width:100%;margin-top:6px;font-family:var(--sans);background:var(--navy2);border-color:var(--line);color:var(--ink)" maxlength="12" placeholder="XI-1" value="${esc(S.id.kelas)}"></div>
       <div style="width:150px"><label style="font-size:13px;color:var(--muted);font-weight:700">No. absen</label>
       <input id="fAbsen" class="q-in" style="width:100%;margin-top:6px;font-family:var(--sans);background:var(--navy2);border-color:var(--line);color:var(--ink)" maxlength="3" inputmode="numeric" value="${esc(S.id.absen)}"></div>
     </div>
@@ -1964,7 +1964,7 @@ SCREENS.menu = (el) => {
   const done = k => k === 'apersepsi' ? !!S.apersepsi : 'ABC'.includes(k) ? modDone(k) && S.sim[k] : k === 'terapan' ? terDone() : k === 'rangkuman' ? (S.visits.rangkuman > 0) : k === 'asesmen' ? !!S.asm : k === 'gim' ? [1, 2, 3, 4, 5].every(b => S.game[b] && S.game[b].done) : false;
   const open = k => k === 'apersepsi' ? true : isOpen(k);
   const pct = progressPct();
-  el.innerHTML = topbar('Peta Kendali', 'Simpang Kendali · Bab 7 Peluang', { back: false }) + `
+  el.innerHTML = topbar('Peta Kendali', 'Simpang Kendali · Peluang', { back: false }) + `
   <div class="body">
     <div style="position:absolute;left:0;top:0;width:880px;height:662px;background:#0d1a2d;overflow:hidden"><div id="map" style="position:absolute;inset:0"></div></div>
     <div style="position:absolute;right:0;top:0;width:400px;height:662px;background:#0b1626;border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:16px">
@@ -2166,7 +2166,7 @@ SCREENS.tentang = (el) => {
       <div class="paper" style="padding:22px 26px">
         <div class="kick">Tentang media ini</div>
         <h2 style="margin:4px 0 10px;font-size:24px">Simpang Kendali</h2>
-        <p style="font-size:15.5px">Media pembelajaran interaktif Matematika Fase E, Bab 7 Peluang: Distribusi Peluang, Aturan Penjumlahan, dan Aturan Perkalian. Murid berperan sebagai operator magang di ruang kendali lalu lintas kota, membaca data CCTV, dan mengatur lampu dengan penalaran peluang.</p>
+        <p style="font-size:15.5px">Media pembelajaran interaktif Matematika Fase F, materi Peluang: Distribusi Peluang, Aturan Penjumlahan, dan Aturan Perkalian. Murid berperan sebagai operator magang di ruang kendali lalu lintas kota, membaca data CCTV, dan mengatur lampu dengan penalaran peluang.</p>
         <p style="font-size:14px;color:var(--pmuted);margin-top:10px">Versi 1.0 · November 2026 · Data rekaman CCTV bersifat rekaan untuk pembelajaran. Musik latar: "Fresh Start Bakery" dan "Quiet Study Focus".</p>
       </div>
       <div class="dk" style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px">
@@ -2967,7 +2967,7 @@ function openReport() {
   L.innerHTML = `<div class="pv-bar"><b>Pratinjau Laporan Progres (A4)</b><span style="font-size:12px;opacity:.75;margin-right:6px">Jika tombol cetak tidak merespons, buka berkas HTML hasil unduhan di peramban.</span><button class="btn sm go" id="pvPrint">${ICON.print} Cetak / Simpan PDF</button><button class="btn sm" id="pvClose">Tutup</button></div>
   <div class="a4">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:3mm">
-      <div><div style="font-size:9pt;letter-spacing:1.5px;text-transform:uppercase;color:#b45309;font-weight:700">Laporan Progres Belajar</div><h1>Simpang Kendali · Bab 7 Peluang</h1><div style="font-size:9.5pt">Matematika Fase E · Distribusi Peluang, Aturan Penjumlahan, Aturan Perkalian</div></div>
+      <div><div style="font-size:9pt;letter-spacing:1.5px;text-transform:uppercase;color:#b45309;font-weight:700">Laporan Progres Belajar</div><h1>Simpang Kendali · Peluang</h1><div style="font-size:9.5pt">Matematika Fase F · Distribusi Peluang, Aturan Penjumlahan, Aturan Perkalian</div></div>
       <div style="text-align:right;font-size:9.5pt">${tgl}<br>Progres keseluruhan: <b>${progressPct()}%</b></div>
     </div>
     <h3>Identitas</h3>

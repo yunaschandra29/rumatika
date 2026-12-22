@@ -193,7 +193,7 @@
    "id": "simpang-kendali",
    "judul": "Simpang Kendali",
    "jenis": "MPI",
-   "fase": "E",
+   "fase": "F",
    "siap": true
   },
   {
@@ -382,14 +382,14 @@
    "id": "misteri-transaksi",
    "judul": "Misteri Transaksi",
    "jenis": "Gim",
-   "fase": "E",
+   "fase": "F",
    "siap": true
   },
   {
    "id": "brankas-menara-pola",
    "judul": "Brankas Menara Pola",
    "jenis": "Gim",
-   "fase": "E",
+   "fase": "F",
    "siap": true
   },
   {
