@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "tiga-mercusuar",
+      "judul": "Tiga Mercusuar",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Identitas trigonometri, aturan sinus, dan aturan cosinus (Tingkat Lanjut): identitas dasar, jumlah dan selisih sudut, sudut rangkap, pembuktian identitas, segitiga sembarang, luas segitiga, serta navigasi",
+      "tujuan": "MPI berupa kepulauan 3D berkabut pada malam hari. GPS semua kapal mati, dan murid membantu Pak Tirta, Dara, dan Galih menuntun kapal pulang dengan cahaya dan sudut. Lima pulau dinyalakan berurutan: Pulau Lensa (identitas Pythagoras sebagai dua persegi), Pulau Derek (rumus jumlah, selisih, sudut rangkap, sudut paruh, dan perkalian ke penjumlahan), Pulau Dua Cahaya (menguji dan membuktikan identitas), Pulau Mercusuar (aturan sinus, aturan cosinus, dan kasus ambigu), serta Pulau Peta (luas segitiga, rumus Heron, jurusan tiga angka, dan arah kiblat). Setiap pulau memuat kartu materi yang bisa digeser, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 15 soal uji keterampilan, gim Pulang Sebelum Fajar 6 babak dengan soal acak, musik latar, serta Buku Log Penjaga, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "24 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "a/sin A = b/sin B = c/sin C",
+      "url": "karya/fase-f/tiga-mercusuar/",
+      "sampul": "assets/img/tiga-mercusuar.webp",
+      "ukuran": "3,7 MB",
+      "video": ""
+    },
+    {
       "id": "bianglala-tepi-laut",
       "judul": "Bianglala di Tepi Laut",
       "fase": "F",

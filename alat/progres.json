@@ -1,5 +1,15 @@
 [
  {
+  "id": "tiga-mercusuar",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Tiga Mercusuar",
+  "topik": "Identitas trigonometri, aturan sinus, dan aturan cosinus (Tingkat Lanjut): identitas dasar, jumlah dan selisih sudut, sudut rangkap, pembuktian identitas, segitiga sembarang, luas segitiga, serta navigasi",
+  "status": "Tayang",
+  "catatan": "3,7 MB"
+ },
+ {
   "id": "bianglala-tepi-laut",
   "fase": "F",
   "jenjang": "SMA",

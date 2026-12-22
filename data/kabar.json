@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "tiga-mercusuar",
+   "judul": "Tiga Mercusuar",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "bianglala-tepi-laut",
    "judul": "Bianglala di Tepi Laut",
    "jenis": "MPI",
