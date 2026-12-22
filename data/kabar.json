@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "struk-dari-masa-depan",
+   "judul": "Struk dari Masa Depan",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "lift-nenek-ke-bintang",
    "judul": "Lift Nenek ke Bintang",
    "jenis": "MPI",

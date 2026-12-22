@@ -1,5 +1,15 @@
 [
  {
+  "id": "struk-dari-masa-depan",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Struk dari Masa Depan",
+  "topik": "Matematika keuangan: bunga tunggal, bunga majemuk, inflasi dan penyusutan, anuitas, tabel angsuran, dan literasi pinjaman",
+  "status": "Tayang",
+  "catatan": "2,5 MB"
+ },
+ {
   "id": "lift-nenek-ke-bintang",
   "fase": "E",
   "jenjang": "SMA",

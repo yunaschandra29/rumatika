@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "struk-dari-masa-depan",
+      "judul": "Struk dari Masa Depan",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Matematika keuangan: bunga tunggal, bunga majemuk, inflasi dan penyusutan, anuitas, tabel angsuran, dan literasi pinjaman",
+      "tujuan": "MPI berbentuk mesin ATM yang mencetak struk dari tahun yang belum terjadi. Murid menggeser modal, bunga, dan waktu, lalu menemukan polanya dari baris-baris struk: selisih tetap berarti bunga tunggal (barisan aritmetika), rasio tetap berarti bunga majemuk (barisan geometri). Lima modul membahas Bunga Tunggal, Bunga Majemuk, Inflasi dan Penyusutan, Anuitas, serta Sebelum Tanda Tangan (tenor, bunga flat dan efektif, biaya tersembunyi, dan akad syariah). Dilengkapi 20 kartu interaktif, 15 latihan dengan tiga kesempatan (coba lagi, petunjuk, pembahasan), empat lab (Adu Struk, Mesin Waktu Belanja, Bengkel Angsuran, Pembanding Tenor), tiga kasus keputusan finansial, rangkuman, asesmen 15 soal yang angkanya berganti beserta pembahasan, musik latar, serta laporan belajar A4 yang bisa dicetak.",
+      "durasi": "10 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "Mₙ = M(1 + i)ⁿ",
+      "url": "karya/fase-f/struk-dari-masa-depan/",
+      "sampul": "assets/img/struk-dari-masa-depan.webp",
+      "ukuran": "2,5 MB",
+      "video": ""
+    },
+    {
       "id": "lift-nenek-ke-bintang",
       "judul": "Lift Nenek ke Bintang",
       "fase": "E",
