@@ -617,7 +617,7 @@
   /* ---------- jendela sambutan ----------
      Muncul sekali per pengunjung, hanya bila halaman pertama yang dibuka adalah beranda.
      Siswa yang datang lewat tautan karya tidak melihatnya. Ubah KUNCI_SAMBUTAN agar muncul lagi untuk semua. */
-  var KUNCI_SAMBUTAN = "rumatika-sambutan-1";
+  var KUNCI_SAMBUTAN = "rumatika-sambutan-2";
   var sambutan = $("#sambutan");
   function sudahDisambut() { try { return localStorage.getItem(KUNCI_SAMBUTAN) === "1"; } catch (e) { return false; } }
   function tandaiDisambut() { try { localStorage.setItem(KUNCI_SAMBUTAN, "1"); } catch (e) { /* abaikan */ } }
