@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "roti-jam-tiga-pagi",
+   "judul": "Roti Jam Tiga Pagi",
+   "jenis": "MPI",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "enam-malam-di-pantai-penyu",
    "judul": "Enam Malam di Pantai Penyu",
    "jenis": "MPI",

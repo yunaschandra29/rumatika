@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "roti-jam-tiga-pagi",
+      "judul": "Roti Jam Tiga Pagi",
+      "fase": "E",
+      "jenis": "MPI",
+      "topik": "Persamaan dan fungsi eksponensial: pola linear, kuadrat, dan eksponensial, ciri grafik dan asimtot, persamaan berbasis sama, pertumbuhan, peluruhan, dan bunga majemuk",
+      "tujuan": "MPI novel visual bergaya paper cutout: murid membantu Kakek di toko roti sejak pukul tiga pagi dan menghitung ragi, oven, pesanan, sampai kabar toko. Enam bab membahas beda pola linear, kuadrat, dan eksponensial (Loyang atau Ragi?), ciri grafik dan asimtot (Oven Tua), pengaruh nilai awal dan pengali (Dapur Hangat, Dapur Sejuk), persamaan eksponensial berbasis sama (Kapan Toplesnya Penuh?), penyusunan model pertumbuhan dan peluruhan (Kabar Roti Kakek), serta bunga majemuk dan penilaian janji uang berlipat (Uang Berlipat Dua). Setiap bab memuat dialog, eksplorasi interaktif, catatan konsep, dan tiga soal dengan tiga kesempatan (coba lagi, petunjuk, pembahasan). Dilengkapi menu jam dinding yang jarumnya bisa diputar, tiga lab (Toples Waktu, Peracik Kurva, Penyama Pangkat), terapan dan pengolahan data milik murid sendiri, rangkuman, asesmen 12 soal beserta pembahasan, penyusunan papan toko, refleksi, musik latar, serta laporan belajar A4 yang bisa dicetak.",
+      "durasi": "8 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "f(x) = a·bˣ",
+      "url": "karya/fase-e/roti-jam-tiga-pagi/",
+      "sampul": "assets/img/roti-jam-tiga-pagi.webp",
+      "ukuran": "4,1 MB",
+      "video": ""
+    },
+    {
       "id": "enam-malam-di-pantai-penyu",
       "judul": "Enam Malam di Pantai Penyu",
       "fase": "E",

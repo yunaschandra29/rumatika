@@ -52,7 +52,7 @@ input[type=range]{width:100%;margin:0;height:34px;accent-color:var(--red);cursor
 .dlg{position:absolute;left:60px;right:60px;bottom:24px;min-height:166px;background:var(--pp);border-radius:12px 22px 14px 24px;padding:30px 34px 34px;font-size:21px;line-height:1.5;cursor:pointer;box-shadow:0 10px 22px rgba(29,24,56,.45);z-index:3;border:0;text-align:left;width:1160px}
 .nm{position:absolute;top:-22px;left:28px;background:var(--red);color:#fff;font:700 20px/1 Grandstander,sans-serif;padding:12px 20px 8px;border-radius:8px 14px 9px 13px;box-shadow:0 4px 8px rgba(0,0,0,.25);transform:rotate(-1.2deg)}
 .nm.k{background:var(--blu)}.go{position:absolute;right:26px;bottom:12px;font-size:14px;font-weight:700;color:var(--mut)}
-.w{opacity:0;animation:in .22s forwards}.all .w{animation:none;opacity:1}
+.w{opacity:0;animation:in .22s forwards}@media (prefers-reduced-motion:reduce){.w{opacity:1}}.all .w{animation:none;opacity:1}
 .chs{position:absolute;left:290px;width:700px;top:190px;z-index:4}.chs .opt{background:var(--pp);border-color:transparent;font-size:19px;padding:12px 20px;margin:12px 0;box-shadow:0 7px 14px rgba(29,24,56,.4)}
 #fade{position:absolute;inset:0;background:#14102a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .45s;z-index:30}
 #fade.on{opacity:1;pointer-events:auto}#fade h1{font-size:46px}#fade p{font-size:21px;opacity:.85}
