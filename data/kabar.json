@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "enam-malam-di-pantai-penyu",
+   "judul": "Enam Malam di Pantai Penyu",
+   "jenis": "MPI",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "sehari-bersama-ayah",
    "judul": "Sehari Bersama Ayah",
    "jenis": "MPI",

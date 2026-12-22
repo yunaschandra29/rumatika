@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "enam-malam-di-pantai-penyu",
+      "judul": "Enam Malam di Pantai Penyu",
+      "fase": "E",
+      "jenis": "MPI",
+      "topik": "Analisis data: kuartil, jangkauan interkuartil, pencilan, box plot, histogram, dot plot, diagram pencar, dan evaluasi data di media",
+      "tujuan": "MPI novel visual bergaya paper cutout: murid menemani Ibu, seorang peneliti penyu, menjaga Pantai Karang Teduh selama enam malam dan membantu warga memahami catatan yang penuh angka. Enam malam membahas kuartil, jangkauan, dan JIK (Menghitung Telur), pencilan (Sarang yang Aneh), box plot (Utara atau Selatan?), histogram dan dot plot (Mengukur Penyu), diagram pencar dan tren (Pasir yang Hangat), serta tabel dua arah dan grafik yang menyesatkan (Berita Viral). Setiap malam memuat dialog, eksplorasi interaktif, catatan konsep, dan tiga soal dengan tiga kesempatan (coba lagi, petunjuk, pembahasan). Dilengkapi menu buku catatan, tiga lab (Perakit Box Plot, Pengatur Histogram, Pembongkar Grafik), terapan dan pengolahan data milik murid sendiri, rangkuman, asesmen 15 soal beserta pembahasan, penyusunan laporan jujur untuk warga, refleksi, musik latar, serta laporan belajar A4 siap cetak.",
+      "durasi": "8 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "JIK = Q3 − Q1",
+      "url": "karya/fase-e/enam-malam-di-pantai-penyu/",
+      "sampul": "assets/img/enam-malam-di-pantai-penyu.webp",
+      "ukuran": "4,1 MB",
+      "video": ""
+    },
+    {
       "id": "sehari-bersama-ayah",
       "judul": "Sehari Bersama Ayah",
       "fase": "E",
