@@ -243,7 +243,7 @@
     b = e.target.closest("[data-gulir]");
     if (b) {
       var target = document.getElementById(b.getAttribute("data-gulir"));
-      if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      if (target) target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: target.offsetHeight > innerHeight - 160 ? "start" : "center" });
     }
   });
   var cari = $("#cari-karya");
@@ -641,9 +641,95 @@
   }
   if (sambutan) {
     $("#sambutan-tutup").addEventListener("click", tutupSambutan);
-    $("#sambutan-mulai").addEventListener("click", tutupSambutan);
+    $("#sambutan-mulai").addEventListener("click", function () { tutupSambutan(); bukaTur(); });
     $("#sambutan-wa").addEventListener("click", tutupSambutan);
     sambutan.addEventListener("click", function (e) { if (e.target === sambutan) tutupSambutan(); });
+  }
+
+  /* ---------- tur pengenalan ----------
+     Lima slide yang bisa digeser. Gambar baru dimuat saat tur dibuka, diambil dari katalog. */
+  var tur = $("#tur"), turRel = $("#tur-rel"), turAktif = 0, turKunci = 0, turSiap = false;
+  var turSlide = tur ? $$(".tur-slide", tur) : [];
+
+  function gambarTur(k) { return k ? '<img src="' + esc(k.sampul) + '" alt="">' : ''; }
+  function siapkanTur() {
+    if (turSiap) return;
+    turSiap = true;
+    function contoh(jenis) {
+      return K.karya.filter(function (k) { return k.jenis === jenis && tersedia(k) && k.sampul; })[0];
+    }
+    $("#tur-kamar").innerHTML = ["MPI", "Gim", "Lab Maya"].map(function (j) {
+      return '<a href="#' + JENIS[j].rute + '" data-tutup-tur>' + gambarTur(contoh(j)) +
+        '<b>' + esc(JENIS[j].kamar) + '</b><span>' + esc(j) + '</span></a>';
+    }).join("");
+    var gim = contoh("Gim");
+    $("#tur-layar").innerHTML = gambarTur(gim);
+    $("#tur-hp").innerHTML = gambarTur(gim);
+    if (gim && typeof window.qrcode === "function") {
+      var qr = window.qrcode(0, "M");
+      qr.addData(alamatBagikan(gim));
+      qr.make();
+      $("#tur-qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    }
+    $("#tur-denah").innerHTML = K.fase.map(function (f) {
+      var n = K.karya.filter(function (k) { return k.fase === f.kode; }).length;
+      return '<a href="#fase-' + f.kode.toLowerCase() + '" data-tutup-tur><i>' + esc(f.kode) + '</i><b>' +
+        esc(f.jenjang) + ' <span class="tur-kelas">' + esc(f.kelas) + '</span></b><span>' + (n ? n + " karya" : "sedang ditata") + '</span></a>';
+    }).join("");
+    $("#tur-titik").innerHTML = turSlide.map(function (s, i) {
+      return '<button type="button" data-tur-ke="' + i + '" aria-label="Ke slide ' + (i + 1) + '"></button>';
+    }).join("");
+  }
+  function tandaiTur(i) {
+    turAktif = i;
+    turSlide.forEach(function (s, n) { s.inert = n !== i; s.classList.toggle("aktif", n === i); });
+    $$("#tur-titik button").forEach(function (b, n) {
+      if (n === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    $("#tur-langkah").textContent = (i + 1) + " dari " + turSlide.length;
+    $("#tur-kembali").style.visibility = i ? "" : "hidden";
+    $("#tur-lewati").style.visibility = i === turSlide.length - 1 ? "hidden" : "";
+    $("#tur-lanjut").textContent = i === turSlide.length - 1 ? "Selesai" : "Lanjut";
+  }
+  function keTur(i, langsung) {
+    i = Math.max(0, Math.min(turSlide.length - 1, i));
+    turKunci = Date.now() + (langsung ? 0 : 600);
+    var tenang = langsung || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    tandaiTur(i);
+    turRel.scrollTo({ left: i * turRel.clientWidth, behavior: tenang ? "auto" : "smooth" });
+  }
+  function bukaTur() {
+    if (!tur || tur.open) return;
+    siapkanTur();
+    if (tur.showModal) tur.showModal(); else tur.setAttribute("open", "");
+    keTur(0, true);
+    $("#tur-lanjut").focus();
+  }
+  function tutupTur() {
+    if (tur.open && tur.close) tur.close(); else tur.removeAttribute("open");
+  }
+  if (tur) {
+    $("#tur-lewati").addEventListener("click", tutupTur);
+    $("#tur-kembali").addEventListener("click", function () { keTur(turAktif - 1); });
+    $("#tur-lanjut").addEventListener("click", function () {
+      if (turAktif === turSlide.length - 1) tutupTur(); else keTur(turAktif + 1);
+    });
+    tur.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-tur-ke]");
+      if (t) keTur(+t.getAttribute("data-tur-ke"));
+      else if (e.target === tur || e.target.closest("[data-tutup-tur]")) tutupTur();
+    });
+    tur.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); keTur(turAktif + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); keTur(turAktif - 1); }
+    });
+    turRel.addEventListener("scroll", function () {
+      if (Date.now() < turKunci || !turRel.clientWidth) return;
+      var i = Math.round(turRel.scrollLeft / turRel.clientWidth);
+      if (i !== turAktif) tandaiTur(i);
+    }, { passive: true });
+    window.addEventListener("resize", function () { if (tur.open) keTur(turAktif, true); });
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-buka-tur]")) bukaTur(); });
   }
 
   /* ---------- intro motion graphic ----------

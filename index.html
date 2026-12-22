@@ -101,6 +101,7 @@
             <button class="tombol tombol-utama" type="button" data-gulir="denah">Masuk ke Ruang Fase</button>
             <a class="tombol tombol-garis" href="#teras-trik">Tonton Teras Trik</a>
           </div>
+          <p class="tur-ajakan">Baru pertama ke sini? <button class="tautan-tombol" type="button" data-buka-tur>Lihat cara menikmati Rumatika</button></p>
           <p class="ringkas" id="ringkas-angka"></p>
           <p class="statistik" id="statistik" hidden></p>
         </div>
@@ -298,6 +299,7 @@
         <p class="alis">Panduan Guru</p>
         <h1 class="judul-halaman">Memakai Rumatika di kelas</h1>
         <p class="lead">Empat langkah dari memilih karya sampai membagikannya ke siswa.</p>
+        <div class="aksi"><button class="tombol tombol-garis" type="button" data-buka-tur>Lihat tur singkat</button></div>
       </div>
     </div>
     <div class="wrap isi-halaman panduan">
@@ -483,6 +485,72 @@
     <div class="sambutan-aksi">
       <button type="button" class="tombol tombol-utama" id="sambutan-mulai">Mulai Jelajahi</button>
       <a class="tombol tombol-garis" id="sambutan-wa" href="#kontak" target="_blank" rel="noopener">Sapa via WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- Tur pengenalan: dibuka setelah sambutan ("Mulai Jelajahi") atau lewat tombol data-buka-tur. Isi gambar diisi assets/site.js dari katalog. -->
+<dialog class="tur" id="tur" aria-label="Tur singkat Rumatika">
+  <div class="tur-isi">
+    <div class="tur-kepala">
+      <p class="tur-langkah" id="tur-langkah" aria-live="polite">1 dari 5</p>
+      <button type="button" class="tautan-tombol tur-lewati" id="tur-lewati">Lewati</button>
+    </div>
+    <div class="tur-rel" id="tur-rel">
+      <section class="tur-slide" aria-labelledby="tur-j1">
+        <div class="tur-gambar"><div class="tur-kamar" id="tur-kamar"></div></div>
+        <div class="tur-teks">
+          <h2 id="tur-j1">Ada tiga kamar untuk dijelajahi</h2>
+          <p><b>Kamar Belajar</b> untuk memahami konsep, <b>Kamar Main</b> untuk gim, dan <b>Laboratorium</b> untuk bereksperimen. Semuanya gratis dan tanpa login.</p>
+        </div>
+      </section>
+      <section class="tur-slide" aria-labelledby="tur-j2">
+        <div class="tur-gambar" aria-hidden="true">
+          <div class="tur-proyektor">
+            <div class="tur-layar" id="tur-layar"></div>
+            <div class="tur-tombol"><span class="tombol tombol-utama">Mainkan</span><span class="tombol tombol-garis tur-sorot">Mode Proyektor</span></div>
+          </div>
+        </div>
+        <div class="tur-teks">
+          <h2 id="tur-j2">Tayangkan di depan kelas</h2>
+          <p>Buka satu karya, lalu klik <b>Mode Proyektor</b>. Karya tampil satu layar penuh. Tekan <kbd>Esc</kbd> untuk kembali.</p>
+        </div>
+      </section>
+      <section class="tur-slide" aria-labelledby="tur-j3">
+        <div class="tur-gambar" aria-hidden="true">
+          <div class="tur-bagikan"><div class="tur-qr" id="tur-qr"></div><div class="tur-hp"><div id="tur-hp"></div><span>Lanjutkan</span></div></div>
+        </div>
+        <div class="tur-teks">
+          <h2 id="tur-j3">Siswa ikut bermain di HP</h2>
+          <p>Klik <b>Tampilkan QR</b> untuk dipindai siswa, atau <b>Salin tautan</b> ke grup kelas. Progres tersimpan di HP masing-masing, jadi bisa dilanjutkan nanti.</p>
+        </div>
+      </section>
+      <section class="tur-slide" aria-labelledby="tur-j4">
+        <div class="tur-gambar">
+          <div class="tur-lain">
+            <a href="#teras-trik" data-tutup-tur><b>Teras Trik</b><span>Video trik 60–90 detik</span></a>
+            <a href="artikel/"><b>Pojok Baca</b><span>Bacaan guru dan siswa</span></a>
+            <a href="toko/"><b>Toko</b><span>Perangkat ajar untuk guru</span></a>
+            <button type="button" data-tutup-tur data-gulir="aplikasi"><b>Aplikasi</b><span>Pasang dan dapat kabar baru</span></button>
+          </div>
+        </div>
+        <div class="tur-teks">
+          <h2 id="tur-j4">Masih ada sudut lain</h2>
+          <p>Tonton trik singkat, baca artikel, atau cari perangkat ajar. Pasang Rumatika di HP atau laptop agar tahu setiap ada karya baru.</p>
+        </div>
+      </section>
+      <section class="tur-slide" aria-labelledby="tur-j5">
+        <div class="tur-gambar"><div class="tur-denah" id="tur-denah"></div></div>
+        <div class="tur-teks">
+          <h2 id="tur-j5">Anda mengajar kelas berapa?</h2>
+          <p>Pilih ruangnya dan langsung masuk. Belum yakin? <a href="#semua-karya" data-tutup-tur>Lihat semua karya</a>.</p>
+        </div>
+      </section>
+    </div>
+    <div class="tur-kaki">
+      <button type="button" class="tombol tombol-garis" id="tur-kembali">Kembali</button>
+      <div class="tur-titik" id="tur-titik"></div>
+      <button type="button" class="tombol tombol-utama" id="tur-lanjut">Lanjut</button>
     </div>
   </div>
 </dialog>

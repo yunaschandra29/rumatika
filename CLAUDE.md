@@ -38,6 +38,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Nuansa biru: biru utama, biru tua, biru muda; kuning stabilo hanya untuk sorotan kecil.
 - Huruf: Bricolage Grotesque (judul), Lexend (teks), IBM Plex Mono (label & angka).
 - Setiap perubahan dicek di lebar HP (±400 px) dan lebar proyektor (1280 × 720).
+- Urutan pembuka beranda: intro, sambutan Founder (sekali per pengunjung), lalu tur singkat 5 slide (`#tur`, diatur di `assets/site.js`) lewat tombol "Mulai Jelajahi". Tur bisa dibuka lagi dari tombol mana pun yang diberi atribut `data-buka-tur`. Jika nama tombol atau fitur berubah, perbarui juga isi slidenya.
 
 ## Rilis
 - Situs (https://rumatika.id; alamat lama https://rumatika.yunaschandra29.workers.dev tetap aktif) dirilis otomatis oleh Cloudflare Workers setiap kali ada push ke cabang `main`.
