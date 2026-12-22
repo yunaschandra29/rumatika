@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "sehari-bersama-ayah",
+   "judul": "Sehari Bersama Ayah",
+   "jenis": "MPI",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "detektif-sampel",
    "judul": "Detektif Sampel",
    "jenis": "Gim",

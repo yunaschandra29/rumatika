@@ -1,5 +1,15 @@
 [
  {
+  "id": "sehari-bersama-ayah",
+  "fase": "E",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Sehari Bersama Ayah",
+  "topik": "Perbandingan trigonometri: derajat dan radian, sin, cos, tan, csc, sec, cot, sudut istimewa, elevasi dan depresi, serta nilai di semua kuadran",
+  "status": "Tayang",
+  "catatan": "4,1 MB"
+ },
+ {
   "id": "detektif-sampel",
   "fase": "D",
   "jenjang": "SMP",

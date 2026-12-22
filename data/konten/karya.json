@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "sehari-bersama-ayah",
+      "judul": "Sehari Bersama Ayah",
+      "fase": "E",
+      "jenis": "MPI",
+      "topik": "Perbandingan trigonometri: derajat dan radian, sin, cos, tan, csc, sec, cot, sudut istimewa, elevasi dan depresi, serta nilai di semua kuadran",
+      "tujuan": "MPI novel visual bergaya paper cutout: murid menemani Ayah, seorang arsitek, berkeliling Kota Lembayung dari pagi sampai malam untuk mengisi buku sketsa lama yang ukurannya masih kosong. Enam perhentian membahas derajat dan radian (Jam Alun-Alun), nama sisi segitiga siku-siku (Jembatan Penyeberangan), enam perbandingan trigonometri dari kesebangunan (Lapangan Tiang Bendera), sudut istimewa dari ubin (Taman Ubin), sudut elevasi dan depresi (Menara Kota), serta nilai di semua kuadran (Bianglala Malam). Setiap perhentian memuat dialog, eksplorasi interaktif, catatan konsep, dan tiga soal dengan tiga kesempatan (coba lagi, petunjuk, pembahasan). Dilengkapi menu gulir, tiga lab (Putar Sudut, Klinometer Ayah, Bianglala Kuadran), terapan dan proyek mengukur benda nyata, buku sketsa sebagai rangkuman, asesmen 15 soal beserta pembahasan, surat dan refleksi, musik latar, serta laporan belajar A4 siap cetak.",
+      "durasi": "8 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "tan θ = de / sa",
+      "url": "karya/fase-e/sehari-bersama-ayah/",
+      "sampul": "assets/img/sehari-bersama-ayah.webp",
+      "ukuran": "4,1 MB",
+      "video": ""
+    },
+    {
       "id": "detektif-sampel",
       "judul": "Detektif Sampel",
       "fase": "D",
