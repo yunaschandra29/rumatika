@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "lift-nenek-ke-bintang",
+      "judul": "Lift Nenek ke Bintang",
+      "fase": "E",
+      "jenis": "MPI",
+      "topik": "Bilangan berpangkat dan bentuk akar: pangkat positif, nol, dan negatif, sifat-sifat pangkat, pangkat pecahan, menyederhanakan akar, merasionalkan penyebut, dan notasi ilmiah",
+      "tujuan": "MPI novel visual bergaya paper cutout: murid menemani Nenek pada malam terakhirnya menjaga lift di planetarium tua, dari dunia atom sampai jarak bintang. Nomor lantai menjadi pangkat: naik berarti dikali, turun berarti dibagi. Enam bab membahas pangkat positif, nol, dan negatif (Lantai Nol), perkalian dan pembagian pangkat (Naik dan Turun), pangkat dari pangkat, hasil kali, dan hasil bagi (Lompat Berulang), pangkat pecahan dan bentuk akar (Setengah Lantai), penyederhanaan akar dan bentuk pangkat serta merasionalkan penyebut (Merapikan Mesin), serta notasi ilmiah dan penerapannya (Lantai Bintang). Setiap bab memuat dialog, eksplorasi interaktif, catatan konsep, dan tiga soal dengan tiga kesempatan (coba lagi, petunjuk, pembahasan). Dilengkapi menu panel tombol lift, tiga lab (Lift Pangkat, Cari Setengah Lantai, Skala Semesta), terapan dan pengukuran benda milik murid sendiri, rangkuman, asesmen 12 soal beserta pembahasan, penyusunan papan petunjuk lift, refleksi, musik latar, serta laporan belajar A4 yang bisa dicetak.",
+      "durasi": "8 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "aᵐ · aⁿ = aᵐ⁺ⁿ",
+      "url": "karya/fase-e/lift-nenek-ke-bintang/",
+      "sampul": "assets/img/lift-nenek-ke-bintang.webp",
+      "ukuran": "3,6 MB",
+      "video": ""
+    },
+    {
       "id": "roti-jam-tiga-pagi",
       "judul": "Roti Jam Tiga Pagi",
       "fase": "E",

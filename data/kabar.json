@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "lift-nenek-ke-bintang",
+   "judul": "Lift Nenek ke Bintang",
+   "jenis": "MPI",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "roti-jam-tiga-pagi",
    "judul": "Roti Jam Tiga Pagi",
    "jenis": "MPI",
