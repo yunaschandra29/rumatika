@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "bianglala-tepi-laut",
+      "judul": "Bianglala di Tepi Laut",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Fungsi trigonometri (Tingkat Lanjut): derajat dan radian, busur dan juring, lingkaran satuan, sudut berelasi, grafik sinus, cosinus, dan tangen, serta pemodelan gejala periodik",
+      "tujuan": "MPI berupa taman hiburan 3D di tepi laut yang berubah dari sore ke malam seiring kemajuan murid. Empat wahana dipelajari berurutan: Roda Radian (radian, busur, juring, dan sudut koterminal di komidi putar), Bianglala (kabin sebagai titik di lingkaran satuan, tanda di empat kuadran, sudut berelasi, dan tangen lewat cahaya mercusuar), Pita Gelombang (putaran roda menggambar grafik sinus di atas laut; amplitudo, periode, dan pergeseran), serta Dermaga (model pasang surut, suhu, dan bunyi). Setiap wahana memuat kartu materi yang bisa digeser, lab 3D, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 15 soal uji keterampilan, gim Malam Pembukaan 6 babak yang menerbangkan layang-layang mengikuti persamaan murid, musik latar, serta Tiket Terusan, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "24 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "y = a sin b(x − c) + d",
+      "url": "karya/fase-f/bianglala-tepi-laut/",
+      "sampul": "assets/img/bianglala-tepi-laut.webp",
+      "ukuran": "3,1 MB",
+      "video": ""
+    },
+    {
       "id": "lorong-waktu",
       "judul": "Lorong Waktu",
       "fase": "F",

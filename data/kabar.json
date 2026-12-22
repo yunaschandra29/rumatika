@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "bianglala-tepi-laut",
+   "judul": "Bianglala di Tepi Laut",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "lorong-waktu",
    "judul": "Lorong Waktu",
    "jenis": "MPI",
