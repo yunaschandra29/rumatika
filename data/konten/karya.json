@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "lorong-waktu",
+      "judul": "Lorong Waktu",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Polinomial (Tingkat Lanjut): bentuk dan operasi, nilai dan skema Horner, pembagian, teorema sisa dan faktor, akar dan koefisien, identitas, serta penerapan",
+      "tujuan": "MPI berupa lorong 3D dengan tujuh pintu menuju tujuh zaman, dari Baghdad ±820 sampai Leiden 1637. Setiap pintu dibuka dengan Kunci Tahun: murid menghitung tahun tujuan dari nilai polinomial. Di dalamnya murid bertemu tokoh seperti al-Khawarizmi, al-Karaji, Qin Jiushao, Descartes, dan Omar Khayyam, memecahkan masalah zaman itu, menemukan ulang konsepnya lewat simulasi (Penerjemah Naskah, Tabel Luas, Papan Horner, Tabel al-Bahir, Uji Akar, Simbol Viète, Kotak Khayyam), membaca materi, lalu berlatih dengan tiga kesempatan. Dilengkapi tujuh artefak 3D yang bisa diputar, garis waktu, rangkuman, 15 soal uji keterampilan, gim Pulang ke 2026 dengan soal acak, musik latar, serta Paspor Waktu, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "24 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "P(x) = (x − k)·H(x) + P(k)",
+      "url": "karya/fase-f/lorong-waktu/",
+      "sampul": "assets/img/lorong-waktu.webp",
+      "ukuran": "5,9 MB",
+      "video": ""
+    },
+    {
       "id": "bungkus-lalu-buka",
       "judul": "Bungkus, Lalu Buka",
       "fase": "F",
