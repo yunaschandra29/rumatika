@@ -1,5 +1,15 @@
 [
  {
+  "id": "dalang-empat-angka",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "Gim",
+  "judul": "Dalang Empat Angka",
+  "topik": "Matriks dan transformasi geometri (Tingkat Lanjut): matriks transformasi, bayangan garis dan kurva, komposisi, determinan dan luas, serta sistem persamaan linear dengan invers dan aturan Cramer",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "satu-nilai-tiga-wajah",
   "fase": "C",
   "jenjang": "SD",

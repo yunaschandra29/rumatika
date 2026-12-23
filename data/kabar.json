@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "dalang-empat-angka",
+   "judul": "Dalang Empat Angka",
+   "jenis": "Gim",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "satu-nilai-tiga-wajah",
    "judul": "Satu Nilai Tiga Wajah",
    "jenis": "MPI",

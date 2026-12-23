@@ -145,6 +145,27 @@
    ]
   },
   {
+   "id": "dalang-empat-angka",
+   "judul": "Dalang Empat Angka",
+   "topik": "Matriks dan transformasi geometri",
+   "fase": "F",
+   "url": "karya/fase-f/dalang-empat-angka/",
+   "sampul": "assets/img/dalang-empat-angka.webp",
+   "kunci": [
+    "rumatika:dalang-empat-angka"
+   ],
+   "misi": [
+    "Empat Angka",
+    "Cermin dan Putar",
+    "Garis di Kelir",
+    "Dua Gerakan",
+    "Besar Bayangan",
+    "Cari Asalnya",
+    "Tiga Lampu",
+    "Pentas Malam"
+   ]
+  },
+  {
    "id": "lima-lapis-angin",
    "judul": "Lima Lapis Angin",
    "topik": "Vektor pada bidang datar",

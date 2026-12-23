@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "dalang-empat-angka",
+      "judul": "Dalang Empat Angka",
+      "fase": "F",
+      "jenis": "Gim",
+      "topik": "Matriks dan transformasi geometri (Tingkat Lanjut): matriks transformasi, bayangan garis dan kurva, komposisi, determinan dan luas, serta sistem persamaan linear dengan invers dan aturan Cramer",
+      "tujuan": "Gim di panggung wayang bayangan. Tangan Ki Sasmita terkilir, jadi murid bersama Jenar dan Gading memainkan lakon Kancil Menyalakan Bulan. Bayangan di kelir digerakkan matriks 2 × 2: murid mengisi angkanya, menekan Mainkan, lalu melihat apakah bayangan pas dengan siluetnya. Ada delapan babak: Empat Angka, Cermin dan Putar, Garis di Kelir, Dua Gerakan, Besar Bayangan, Cari Asalnya, Tiga Lampu, dan Pentas Malam. Tujuh babak pertama dimulai dengan latihan bebas, lalu adegan dengan tiga kesempatan dan petunjuk bertahap. Angkanya berganti setiap kali dimainkan. Dilengkapi rangkuman Buku Dalang, musik latar, dan laporan belajar A4 yang bisa dicetak. Pendamping MPI Juragan Stok.",
+      "durasi": 120,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "x = Dₓ : D",
+      "url": "karya/fase-f/dalang-empat-angka/",
+      "sampul": "assets/img/dalang-empat-angka.webp",
+      "video": ""
+    },
+    {
       "id": "satu-nilai-tiga-wajah",
       "judul": "Satu Nilai Tiga Wajah",
       "fase": "C",
