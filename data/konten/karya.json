@@ -1,6 +1,20 @@
 {
   "karya": [
     {
+      "id": "pelita-di-perut-gua",
+      "judul": "Pelita di Perut Gua",
+      "fase": "F",
+      "jenis": "Gim",
+      "topik": "Lingkaran dan elips (Tingkat Lanjut): kedudukan dan kuasa titik, ruas tali busur, garis kutub, garis singgung dari titik di luar lingkaran, serta garis singgung elips",
+      "tujuan": "Gim di dalam gua 3D yang gelap. Bersama Nilam, Satya, dan Pak Danu, murid membawa satu pelita melewati delapan ruang untuk mencari jalan keluar. Tiang dan ruangannya berupa lingkaran dan elips dengan koordinat menyala di lantai. Murid menghitung arah cahayanya, menekan Nyalakan, lalu melihat apakah sinarnya mengenai kristal. Ruangnya: Mulut Gua, Lorong Tiang, Dua Tali, Batas Terang, Sinar Serempet, Ruang Elips, Cermin Miring, dan Balai Bisik. Tujuh ruang pertama dimulai dengan latihan bebas, lalu tantangan dengan tiga kesempatan dan petunjuk bertahap. Angkanya berganti setiap kali dimainkan. Dilengkapi denah 2D, rangkuman Buku Denah, musik latar, dan laporan belajar A4 yang bisa dicetak. Pendamping MPI Jangka & Benang.",
+      "durasi": 120,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "K = d² − r²",
+      "url": "karya/fase-f/pelita-di-perut-gua/",
+      "sampul": "assets/img/pelita-di-perut-gua.webp",
+      "video": ""
+    },
+    {
       "id": "bengkel-kain-nenek-sum",
       "judul": "Bengkel Kain Nenek Sum",
       "fase": "C",

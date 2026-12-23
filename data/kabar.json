@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "pelita-di-perut-gua",
+   "judul": "Pelita di Perut Gua",
+   "jenis": "Gim",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "bengkel-kain-nenek-sum",
    "judul": "Bengkel Kain Nenek Sum",
    "jenis": "Lab Maya",

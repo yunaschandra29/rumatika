@@ -183,6 +183,27 @@
    ]
   },
   {
+   "id": "pelita-di-perut-gua",
+   "judul": "Pelita di Perut Gua",
+   "topik": "Lingkaran dan elips",
+   "fase": "F",
+   "url": "karya/fase-f/pelita-di-perut-gua/",
+   "sampul": "assets/img/pelita-di-perut-gua.webp",
+   "kunci": [
+    "rumatika:pelita-di-perut-gua"
+   ],
+   "misi": [
+    "Mulut Gua",
+    "Lorong Tiang",
+    "Dua Tali",
+    "Batas Terang",
+    "Sinar Serempet",
+    "Ruang Elips",
+    "Cermin Miring",
+    "Balai Bisik"
+   ]
+  },
+  {
    "id": "dalang-empat-angka",
    "judul": "Dalang Empat Angka",
    "topik": "Matriks dan transformasi geometri",
