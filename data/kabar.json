@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "lima-lapis-angin",
+   "judul": "Lima Lapis Angin",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "lab-regresi",
    "judul": "Lab Regresi",
    "jenis": "Lab Maya",

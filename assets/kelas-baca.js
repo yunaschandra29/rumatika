@@ -79,7 +79,7 @@ window.RBACA = (function () {
   function peta(n, f) { return function (s) { return urut(n, function (i) { return f(s, i); }); }; }
 
   return {
-    "langkah-penyusup": penyusup, "rel-terakhir-ke-puncak": wahana(5), "mekar-sampai-batas": wahana(6), "menara-kelereng": wahana(5), "tiga-mercusuar": wahana(5), "bianglala-tepi-laut": wahana(4),
+    "langkah-penyusup": penyusup, "lima-lapis-angin": wahana(5), "rel-terakhir-ke-puncak": wahana(5), "mekar-sampai-batas": wahana(6), "menara-kelereng": wahana(5), "tiga-mercusuar": wahana(5), "bianglala-tepi-laut": wahana(4),
     "lorong-waktu": peta(7, function (s, i) { var d = (s.doors || {})[i + 1], t = d && jumlah(d.stars || [], Number); return d && sederhana(d.done, ada(d.steps), t >= 7 ? 3 : t >= 4 ? 2 : 1); }),
     "bungkus-lalu-buka": modulKado, "satu-ketuk-lagi": modulKado, "struk-dari-masa-depan": modulKado,
     "lift-nenek-ke-bintang": novelKeluarga, "roti-jam-tiga-pagi": novelKeluarga, "enam-malam-di-pantai-penyu": novelKeluarga, "sehari-bersama-ayah": novelKeluarga,

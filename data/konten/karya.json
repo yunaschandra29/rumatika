@@ -1,6 +1,20 @@
 {
   "karya": [
     {
+      "id": "lima-lapis-angin",
+      "judul": "Lima Lapis Angin",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Vektor pada bidang datar (Tingkat Lanjut): komponen, panjang, operasi vektor, hasil kali skalar, sudut, proyeksi, pembuktian geometris, dan penerapan",
+      "tujuan": "MPI tentang balon udara yang tidak punya setir: pilotnya hanya bisa naik dan turun mencari angin yang tepat. Murid menggambar panah di peta 2D bergaya cukil kayu, lalu petanya terlipat menjadi lembah 3D dan balon terbang mengikuti hitungannya. Setelah mendarat, jejaknya tercetak kembali di peta untuk dicocokkan. Bersama Wening, Arga, dan Bu Rinjani, murid menuntaskan lima lapisan: Angin Pagi (komponen, panjang, vektor satuan), Angin Sambung (jumlah, selisih, kali skalar), Angin Bayangan (hasil kali skalar, sudut, proyeksi), Ladang Bukti (sejajar, tegak lurus, segaris, titik bagi), serta Angin Festival (gaya, kecepatan, perpindahan, usaha). Setiap lapisan memuat kartu materi dengan panah yang bisa digeser, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 15 soal uji keterampilan, gim Mendarat di Sasaran 7 babak, musik latar, serta Catatan Penerbangan, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "24 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "a · b = |a||b| cos θ",
+      "url": "karya/fase-f/lima-lapis-angin/",
+      "sampul": "assets/img/lima-lapis-angin.webp",
+      "video": ""
+    },
+    {
       "id": "lab-regresi",
       "judul": "Lab Regresi",
       "fase": "F",

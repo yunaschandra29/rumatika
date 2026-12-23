@@ -145,6 +145,24 @@
    ]
   },
   {
+   "id": "lima-lapis-angin",
+   "judul": "Lima Lapis Angin",
+   "topik": "Vektor pada bidang datar",
+   "fase": "F",
+   "url": "karya/fase-f/lima-lapis-angin/",
+   "sampul": "assets/img/lima-lapis-angin.webp",
+   "kunci": [
+    "rumatika:lima-lapis-angin"
+   ],
+   "misi": [
+    "Angin Pagi",
+    "Angin Sambung",
+    "Angin Bayangan",
+    "Ladang Bukti",
+    "Angin Festival"
+   ]
+  },
+  {
    "id": "rel-terakhir-ke-puncak",
    "judul": "Rel Terakhir ke Puncak",
    "topik": "Ragam fungsi dan pemodelan (Tingkat Lanjut)",
