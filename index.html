@@ -195,7 +195,7 @@
         <div class="ajakan-kelas-pintu">
           <a class="tombol tombol-utama" href="kelas/guru/">Masuk sebagai guru</a>
           <a class="tombol tombol-garis" href="kelas/">Murid: masuk dengan kode</a>
-          <p class="kecil">Guru masuk dengan akun Google. Murid cukup kode kelas, nomor absen, dan PIN.</p>
+          <p class="kecil">Guru masuk dengan akun Google. Murid cukup kode kelas, nomor absen, dan PIN. <a href="#panduan-guru">Baca panduannya</a></p>
         </div>
       </div>
     </div>
@@ -314,8 +314,8 @@
       <div class="wrap">
         <p class="alis">Panduan Guru</p>
         <h1 class="judul-halaman">Memakai Rumatika di kelas</h1>
-        <p class="lead">Empat langkah dari memilih karya sampai membagikannya ke siswa.</p>
-        <div class="aksi"><button class="tombol tombol-garis" type="button" data-buka-tur>Lihat tur singkat</button></div>
+        <p class="lead">Tayangkan di proyektor atau bagikan tautannya tanpa login. Kalau ingin melihat hasil belajar murid, pakai Mode Kelas.</p>
+        <div class="aksi"><button class="tombol tombol-utama" type="button" data-gulir="panduan-kelas">Cara memakai Mode Kelas</button><button class="tombol tombol-garis" type="button" data-buka-tur>Lihat tur singkat</button></div>
       </div>
     </div>
     <div class="wrap isi-halaman panduan">
@@ -334,7 +334,7 @@
         </li>
         <li>
           <h3>Bagikan ke siswa</h3>
-          <p>Klik <strong>Salin tautan</strong> di halaman karya, lalu kirim ke grup kelas. Siswa membukanya langsung di HP, tanpa akun.</p>
+          <p>Klik <strong>Salin tautan</strong> di halaman karya, lalu kirim ke grup kelas. Siswa membukanya langsung di HP, tanpa akun. Cara ini tidak mengirim hasil ke Anda.</p>
         </li>
       </ol>
       <aside class="catatan">
@@ -345,6 +345,56 @@
           <li><strong>Gim di HP:</strong> minta siswa memutar layar ke posisi mendatar.</li>
         </ul>
       </aside>
+    </div>
+
+    <div class="pita pita-putih" id="panduan-kelas">
+      <div class="wrap bagian">
+        <div class="bagian-kepala">
+          <div>
+            <p class="alis">Mode Kelas <span class="tanda-uji">Uji coba</span></p>
+            <h2>Memantau hasil belajar murid</h2>
+          </div>
+          <a class="tombol tombol-utama" href="kelas/guru/">Masuk sebagai guru</a>
+        </div>
+        <div class="panduan">
+          <ol class="langkah">
+            <li>
+              <h3>Masuk dengan akun Google</h3>
+              <p>Pakai akun belajar.id atau Gmail, lalu lengkapi biodata sekali saja. Murid tidak perlu akun.</p>
+            </li>
+            <li>
+              <h3>Buat kelas dan pilih cara bermain</h3>
+              <p><strong>Berkelompok</strong> memakai satu gawai per kelompok, <strong>Sendiri</strong> memakai satu gawai per murid. Hanya ada satu proyektor? Pilih Berkelompok, lalu jadikan satu layar sekelas. Pastikan sekolah sudah meminta izin orang tua.</p>
+            </li>
+            <li>
+              <h3>Beri tugas</h3>
+              <p>Cari karya menurut fase atau topik, lalu klik <strong>Tugaskan</strong>. Karya bertanda <strong>Lengkap</strong> dilengkapi saran mengajar, tes awal, dan tes akhir.</p>
+            </li>
+            <li>
+              <h3>Bagikan kode kelas</h3>
+              <p>Klik <strong>Tampilkan di layar kelas</strong>. Murid memindai QR atau membuka <a href="kelas/">rumatika.id/kelas</a>, memilih kelompok atau menulis nomor absennya, lalu membuat PIN 4 angka.</p>
+            </li>
+            <li>
+              <h3>Pantau dan bantu</h3>
+              <p>Tab <strong>Pantau</strong> memperlihatkan bagian yang sudah tuntas. Kotak kuning berarti murid banyak keliru atau dibantu kunci. Ketuk satu baris untuk melihat rinciannya dan mengirim pesan.</p>
+            </li>
+            <li>
+              <h3>Tindak lanjuti</h3>
+              <p>Bahas <strong>Bagian tersulit</strong> di awal pertemuan berikutnya, lalu klik <strong>Unduh Excel</strong> untuk memindahkan hasilnya ke daftar nilai.</p>
+            </li>
+          </ol>
+          <aside class="catatan">
+            <h3>Yang sering ditanyakan</h3>
+            <ul>
+              <li><strong>Murid lupa PIN:</strong> buka tab Murid atau Kelompok, lalu pilih Atur ulang PIN.</li>
+              <li><strong>Waktunya berdiskusi:</strong> klik Jeda semua gawai. Layar murid akan meminta mereka meletakkan gawai.</li>
+              <li><strong>Sinyal hilang:</strong> hasil disimpan di gawai murid dan dikirim saat tersambung lagi.</li>
+              <li><strong>Ketuntasan bukan nilai:</strong> persen ketuntasan hanya menunjukkan bagian yang selesai. Skor tes di mode kelompok adalah milik kelompok.</li>
+              <li><strong>Data murid:</strong> Rumatika tidak meminta nama, NISN, atau nomor HP murid. Baca <a href="privasi/">Kebijakan Privasi</a>.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -511,7 +561,7 @@
 <dialog class="tur" id="tur" aria-label="Tur singkat Rumatika">
   <div class="tur-isi">
     <div class="tur-kepala">
-      <p class="tur-langkah" id="tur-langkah" aria-live="polite">1 dari 5</p>
+      <p class="tur-langkah" id="tur-langkah" aria-live="polite">1 dari 6</p>
       <button type="button" class="tautan-tombol tur-lewati" id="tur-lewati">Lewati</button>
     </div>
     <div class="tur-rel" id="tur-rel">
@@ -544,6 +594,22 @@
         </div>
       </section>
       <section class="tur-slide" aria-labelledby="tur-j4">
+        <div class="tur-gambar" aria-hidden="true">
+          <div class="tur-pantau">
+            <div><b>Kelompok</b><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+            <div><b>Kel. 1</b><u>0</u><u>1</u><u>0</u><u>2</u><u>0</u></div>
+            <div><b>Kel. 2</b><u>1</u><u>0</u><u class="tur-bantu">6</u><u>1</u><s>…</s></div>
+            <div><b>Kel. 3</b><u>0</u><u>1</u><u class="tur-bantu">5</u><s>…</s><s>–</s></div>
+            <div><b>Kel. 4</b><u>0</u><u>0</u><u>1</u><u>0</u><s>…</s></div>
+            <p><span class="tur-bantu"></span>bagian yang perlu dibantu</p>
+          </div>
+        </div>
+        <div class="tur-teks">
+          <h2 id="tur-j4">Pantau hasilnya lewat Mode Kelas</h2>
+          <p>Buat kode kelas dan beri tugas. Anda langsung melihat bagian mana yang membuat murid keliru, walau satu gawai dipakai sekelompok. Hanya guru yang perlu login. <a href="kelas/guru/">Coba Mode Kelas</a></p>
+        </div>
+      </section>
+      <section class="tur-slide" aria-labelledby="tur-j5">
         <div class="tur-gambar">
           <div class="tur-lain">
             <a href="#teras-trik" data-tutup-tur><b>Teras Trik</b><span>Video trik 60–90 detik</span></a>
@@ -553,14 +619,14 @@
           </div>
         </div>
         <div class="tur-teks">
-          <h2 id="tur-j4">Masih ada sudut lain</h2>
+          <h2 id="tur-j5">Masih ada sudut lain</h2>
           <p>Tonton trik singkat, baca artikel, atau cari perangkat ajar. Pasang Rumatika di HP atau laptop agar tahu setiap ada karya baru.</p>
         </div>
       </section>
-      <section class="tur-slide" aria-labelledby="tur-j5">
+      <section class="tur-slide" aria-labelledby="tur-j6">
         <div class="tur-gambar"><div class="tur-denah" id="tur-denah"></div></div>
         <div class="tur-teks">
-          <h2 id="tur-j5">Anda mengajar kelas berapa?</h2>
+          <h2 id="tur-j6">Anda mengajar kelas berapa?</h2>
           <p>Pilih ruangnya dan langsung masuk. Belum yakin? <a href="#semua-karya" data-tutup-tur>Lihat semua karya</a>.</p>
         </div>
       </section>

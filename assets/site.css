@@ -1333,3 +1333,20 @@ a.fase-toko:hover { border-color: var(--biru); transform: translateY(-2px); }
 .ajakan-kelas-pintu .tombol { justify-content: center; text-align: center; }
 .ajakan-kelas-pintu p { margin: 0; }
 @media (max-width: 820px) { .ajakan-kelas { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+
+/* slide Mode Kelas di tur: contoh tabel pantauan guru */
+.tur-pantau { display: grid; gap: 7px; width: min(100%, 420px); margin-inline: auto; padding: 16px; border-radius: 12px; background: var(--permukaan); border: 1.5px solid var(--garis); }
+.tur-pantau div { display: grid; grid-template-columns: 82px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.tur-pantau b { font-size: .84rem; white-space: nowrap; }
+.tur-pantau i, .tur-pantau u, .tur-pantau s { display: grid; place-items: center; height: 36px; border-radius: 7px; font: 500 .9rem var(--f-ukur); text-decoration: none; color: var(--tinta-2); }
+.tur-pantau i { height: 20px; }
+.tur-pantau s { background: var(--biru-muda); }
+.tur-pantau u { background: #A9C1F8; color: #0F1E45; }
+.tur-pantau .tur-bantu { background: #FFD240; }
+.tur-pantau p { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: .82rem; color: var(--tinta-2); }
+.tur-pantau p span { width: 14px; height: 14px; border-radius: 4px; }
+@media (max-width: 720px) { .tur-pantau { gap: 5px; padding: 12px; } .tur-pantau div { grid-template-columns: 70px repeat(5, minmax(0, 1fr)); } .tur-pantau u, .tur-pantau s { height: 34px; } }
+@media (max-width: 720px) and (max-height: 700px) { .tur-pantau { gap: 4px; padding: 8px 10px; } .tur-pantau u, .tur-pantau s { height: 25px; } .tur-pantau i { height: 16px; } .tur-pantau p { margin: 0; } }
+#panduan-kelas { scroll-margin-top: 60px; }
+.tur-isi { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 380px) { .tur-kaki { gap: 6px; } .tur-kaki .tombol { padding-inline: 13px; } .tur-titik button { padding-inline: 3px; } }
