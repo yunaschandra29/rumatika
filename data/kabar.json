@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "satu-nilai-tiga-wajah",
+   "judul": "Satu Nilai Tiga Wajah",
+   "jenis": "MPI",
+   "fase": "C",
+   "siap": true
+  },
+  {
    "id": "lima-lapis-angin",
    "judul": "Lima Lapis Angin",
    "jenis": "MPI",

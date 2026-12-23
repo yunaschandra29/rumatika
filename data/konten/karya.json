@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "satu-nilai-tiga-wajah",
+      "judul": "Satu Nilai Tiga Wajah",
+      "fase": "C",
+      "jenis": "MPI",
+      "topik": "Hubungan pecahan, desimal, dan persen: mengubah bentuk, membandingkan, mengurutkan, dan soal cerita",
+      "tujuan": "Menonton penari topeng Nusantara yang berganti wajah: pecahan, desimal, dan persen, tetapi nilainya tetap satu. Apersepsi menebak poster tiket yang paling murah, lalu lima babak: menyalakan 100 lampu panggung untuk memahami persen, kolom dan petak untuk persepuluhan dan perseratusan, memotong ulang pecahan menjadi 100 bagian, menaruh dan mengurutkan nilai di garis bilangan, serta memilih bentuk yang paling memudahkan dalam soal cerita. Kekeliruan umum seperti 0,5 = 5% dan 0,25 lebih besar daripada 0,3 dibahas langsung dengan papan lampu. Ditutup 10 soal dengan enam jenis interaksi, rapor per topik, dan refleksi. Diiringi musik bernuansa gamelan.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "¾ = 0,75 = 75%",
+      "url": "karya/fase-c/satu-nilai-tiga-wajah/",
+      "sampul": "assets/img/satu-nilai-tiga-wajah.webp",
+      "ukuran": "0,6 MB",
+      "video": ""
+    },
+    {
       "id": "lima-lapis-angin",
       "judul": "Lima Lapis Angin",
       "fase": "F",
