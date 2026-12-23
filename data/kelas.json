@@ -1,6 +1,25 @@
 {
  "karya": [
   {
+   "id": "bengkel-kain-nenek-sum",
+   "judul": "Bengkel Kain Nenek Sum",
+   "topik": "Luas jajargenjang, segitiga, trapesium, layang-layang, dan bangun gabungan",
+   "fase": "C",
+   "url": "karya/fase-c/bengkel-kain-nenek-sum/",
+   "sampul": "assets/img/bengkel-kain-nenek-sum.webp",
+   "kunci": [
+    "rumatika:bengkel-kain-nenek-sum"
+   ],
+   "misi": [
+    "Jajargenjang",
+    "Segitiga",
+    "Trapesium",
+    "Layang-layang dan belah ketupat",
+    "Bangun gabungan",
+    "10 pesanan"
+   ]
+  },
+  {
    "id": "titik-temu",
    "judul": "Titik Temu: Misi Ketua Panitia",
    "topik": "SPLDV",

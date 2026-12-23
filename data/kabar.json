@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "bengkel-kain-nenek-sum",
+   "judul": "Bengkel Kain Nenek Sum",
+   "jenis": "Lab Maya",
+   "fase": "C",
+   "siap": true
+  },
+  {
    "id": "lekuk-guci",
    "judul": "Lekuk Guci",
    "jenis": "MPI",

@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "bengkel-kain-nenek-sum",
+      "judul": "Bengkel Kain Nenek Sum",
+      "fase": "C",
+      "jenis": "Lab Maya",
+      "topik": "Luas jajargenjang, segitiga, trapesium, layang-layang, belah ketupat, dan bangun gabungan",
+      "tujuan": "Menjadi asisten Nenek Sum di bengkel jahit 3D. Murid menggunting, menggeser, memutar, dan membalik kain bermotif sampai menjadi persegi panjang atau jajargenjang, lalu menemukan sendiri rumus luasnya. Ada lima kain: Jajargenjang, Segitiga, Trapesium, Layang-layang dan Belah Ketupat, serta Bangun Gabungan yang garis potongnya ditarik sendiri. Murid juga memiringkan kain untuk melihat bahwa luas tetap sama walaupun kelilingnya bertambah. Meja Bebas menyediakan kain yang ukurannya bisa diatur untuk demonstrasi di depan kelas. Ditutup 10 pesanan dengan angka bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per bangun.",
+      "durasi": 80,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "L = ½ × a × t",
+      "url": "karya/fase-c/bengkel-kain-nenek-sum/",
+      "sampul": "assets/img/bengkel-kain-nenek-sum.webp",
+      "ukuran": "1,1 MB",
+      "video": ""
+    },
+    {
       "id": "lekuk-guci",
       "judul": "Lekuk Guci",
       "fase": "F",
