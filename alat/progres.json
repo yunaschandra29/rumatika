@@ -1,5 +1,15 @@
 [
  {
+  "id": "langkah-penyusup",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "Gim",
+  "judul": "Langkah Penyusup",
+  "topik": "Eksponen dan logaritma (Tingkat Lanjut): sifat eksponen, pangkat pecahan, arti dan sifat logaritma, persamaan, pertidaksamaan, serta pertumbuhan dan peluruhan",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "rel-terakhir-ke-puncak",
   "fase": "F",
   "jenjang": "SMA",
@@ -708,16 +718,6 @@
   "topik": "Aritmetika sosial",
   "status": "Tayang",
   "catatan": "7 MB"
- },
- {
-  "id": "langkah-penyusup",
-  "fase": "E",
-  "jenjang": "SMA",
-  "jenis": "Gim",
-  "judul": "Langkah Penyusup",
-  "topik": "Eksponen dan logaritma",
-  "status": "Segera hadir",
-  "catatan": "Kartu sudah ada, berkas belum dikirim"
  },
  {
   "id": "lab-regresi",

@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "langkah-penyusup",
+   "judul": "Langkah Penyusup",
+   "jenis": "Gim",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "rel-terakhir-ke-puncak",
    "judul": "Rel Terakhir ke Puncak",
    "jenis": "MPI",
@@ -496,13 +503,6 @@
    "jenis": "Gim",
    "fase": "D",
    "siap": true
-  },
-  {
-   "id": "langkah-penyusup",
-   "judul": "Langkah Penyusup",
-   "jenis": "Gim",
-   "fase": "E",
-   "siap": false
   },
   {
    "id": "lab-regresi",

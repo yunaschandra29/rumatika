@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "langkah-penyusup",
+      "judul": "Langkah Penyusup",
+      "fase": "F",
+      "jenis": "Gim",
+      "topik": "Eksponen dan logaritma (Tingkat Lanjut): sifat eksponen, pangkat pecahan, arti dan sifat logaritma, persamaan, pertidaksamaan, serta pertumbuhan dan peluruhan",
+      "tujuan": "Gim deduksi di stasiun luar angkasa 3D. Satu robot memakai aturan palsu yang pada angka tertentu tetap memberi jawaban benar. Murid memilih sendiri angka ujinya, menuduh dengan bukti, menebak aturan palsunya, memperbaikinya, lalu melihat efek dominonya. Ada 6 dek dan 11 babak, dengan penyusup dan aturan yang diacak setiap main. Mode Mandiri memberi tiga kesempatan dengan petunjuk bertahap. Di Mode Kelas, setiap regu membuka kartu rahasia dan satu regu diam-diam menjadi penyusup. Dilengkapi posko materi dan laporan A4 yang bisa dicetak.",
+      "durasi": 60,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "²log 8 = 3",
+      "url": "karya/fase-f/langkah-penyusup/",
+      "sampul": "assets/img/langkah-penyusup.webp",
+      "video": "pangkat-nol"
+    },
+    {
       "id": "rel-terakhir-ke-puncak",
       "judul": "Rel Terakhir ke Puncak",
       "fase": "F",
@@ -1151,19 +1165,6 @@ window.RUMATIKA_KATALOG = {
       "sampul": "assets/img/bendahara-baru.webp",
       "ukuran": "7 MB",
       "video": ""
-    },
-    {
-      "id": "langkah-penyusup",
-      "judul": "Langkah Penyusup",
-      "fase": "E",
-      "jenis": "Gim",
-      "topik": "Eksponen dan logaritma",
-      "tujuan": "Melacak satu langkah keliru di antara langkah penyelesaian soal eksponen dan logaritma.",
-      "durasi": 30,
-      "perangkat": "Proyektor dan HP",
-      "simbol": "²log 8 = 3",
-      "url": "",
-      "video": "pangkat-nol"
     },
     {
       "id": "lab-regresi",

@@ -106,6 +106,25 @@
    "fase": "D"
   },
   {
+   "id": "langkah-penyusup",
+   "judul": "Langkah Penyusup",
+   "topik": "Eksponen dan logaritma (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/langkah-penyusup/",
+   "sampul": "assets/img/langkah-penyusup.webp",
+   "kunci": [
+    "rumatika:langkah-penyusup"
+   ],
+   "misi": [
+    "Dek Mesin",
+    "Dek Observasi",
+    "Dek Sinyal",
+    "Dek Logistik",
+    "Dek Medis",
+    "Anjungan"
+   ]
+  },
+  {
    "id": "rel-terakhir-ke-puncak",
    "judul": "Rel Terakhir ke Puncak",
    "topik": "Ragam fungsi dan pemodelan (Tingkat Lanjut)",

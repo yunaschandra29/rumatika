@@ -31,6 +31,14 @@ window.RBACA = (function () {
 
   /* ---------- keluarga karya dengan mesin yang sama ---------- */
   function wahana(n) { return function (s) { return urut(n, function (i) { var w = (s.w || {})[i + 1], t = w && jumlah(w.lat || [], Number); return w && sederhana(w.done, w.buka || (w.k || []).length, t >= 7 ? 3 : t >= 4 ? 2 : 1); }); }; }
+  function penyusup(s) {
+    return urut(6, function (i) {
+      var b = (s.dek || {})[i] || [];
+      if (b.length < (i === 5 ? 1 : 2)) return b.length || (s.R && s.mode === "mandiri" && s.R.d === i) ? { sentuh: true } : null;
+      var im = b.reduce(function (a, x) { return a.concat(x.imp || []); }, []), p = jumlah(b, function (x) { return x.pts; }) / jumlah(b, function (x) { return x.max; });
+      return selesai({ keliru: jumlah(im, function (x) { return Math.min(3, x.tu - 1) + Math.min(3, x.at - 1) + Math.min(3, x.ba - 1); }), bintang: p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1, dibantu: im.some(function (x) { return x.tu > 3 || x.at > 3 || x.ba > 3; }) });
+    });
+  }
   function modulKado(s) {
     return urut(5, function (m) {
       var r = perId(s.dr, [m + "-0", m + "-1", m + "-2"], function (x) { return { beres: x.done, keliru: (x.n || 0) - (x.ok ? 1 : 0), kunci: !x.ok }; });
@@ -61,7 +69,7 @@ window.RBACA = (function () {
   function peta(n, f) { return function (s) { return urut(n, function (i) { return f(s, i); }); }; }
 
   return {
-    "rel-terakhir-ke-puncak": wahana(5), "mekar-sampai-batas": wahana(6), "menara-kelereng": wahana(5), "tiga-mercusuar": wahana(5), "bianglala-tepi-laut": wahana(4),
+    "langkah-penyusup": penyusup, "rel-terakhir-ke-puncak": wahana(5), "mekar-sampai-batas": wahana(6), "menara-kelereng": wahana(5), "tiga-mercusuar": wahana(5), "bianglala-tepi-laut": wahana(4),
     "lorong-waktu": peta(7, function (s, i) { var d = (s.doors || {})[i + 1], t = d && jumlah(d.stars || [], Number); return d && sederhana(d.done, ada(d.steps), t >= 7 ? 3 : t >= 4 ? 2 : 1); }),
     "bungkus-lalu-buka": modulKado, "satu-ketuk-lagi": modulKado, "struk-dari-masa-depan": modulKado,
     "lift-nenek-ke-bintang": novelKeluarga, "roti-jam-tiga-pagi": novelKeluarga, "enam-malam-di-pantai-penyu": novelKeluarga, "sehari-bersama-ayah": novelKeluarga,
