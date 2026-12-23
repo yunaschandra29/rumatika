@@ -129,14 +129,14 @@
   function kartu(t) {
     var k = K[t.karya]; if (!k) return "";
     var beres = {}; D.hasil.forEach(function (h) { if (h.karya === k.id && h.selesai) beres[h.misi] = 1; });
-    var n = Object.keys(beres).length, awal = skor(k.id, "awal"), akhir = skor(k.id, "akhir"), aksi, info = n + " dari " + k.misi.length + " misi tuntas";
+    var n = Object.keys(beres).length, awal = skor(k.id, "awal"), akhir = skor(k.id, "akhir"), aksi, info = n + " dari " + k.misi.length + " bagian tuntas";
     if (t.tes && awal === null) { aksi = ["tes:awal", "Mulai dari tes awal"]; info = "5 soal singkat sebelum bermain. Kerjakan semampumu."; }
-    else if (n < k.misi.length) aksi = ["main", n ? "Lanjutkan misi" : "Mainkan"];
+    else if (n < k.misi.length) aksi = ["main", n ? "Lanjutkan" : "Mainkan"];
     else if (t.tes && akhir === null) { aksi = ["tes:akhir", "Kerjakan tes akhir"]; info = "Semua misi tuntas. Tinggal 5 soal lagi."; }
     else { aksi = ["main", "Main lagi"]; if (t.tes) info = "Selesai. Tes awal " + awal + ", tes akhir " + akhir + "."; }
     return '<article class="k-kartu"><img src="/' + esc(k.sampul) + '" alt="" loading="lazy"><div><div><p class="alis">' + esc(k.topik) + "</p><h3>" + esc(k.judul) + "</h3></div>" +
       '<div class="k-maju" aria-hidden="true">' + k.misi.map(function (_, i) { return '<i class="' + (beres[i + 1] ? "k-ya" : "") + '"></i>'; }).join("") + "</div>" +
-      '<p class="kecil">' + info + '</p><button type="button" class="tombol tombol-utama" data-aksi="' + aksi[0] + '" data-id="' + k.id + '">' + aksi[1] + "</button></div></article>";
+      '<p class="kecil">' + info + '</p>' + (k.manual && !n && D.hasil.some(function (h) { return h.karya === k.id; }) ? '<button type="button" class="tombol k-kuning" data-aksi="beres" data-id="' + k.id + '">Sudah selesai</button>' : "") + '<button type="button" class="tombol tombol-utama" data-aksi="' + aksi[0] + '" data-id="' + k.id + '">' + aksi[1] + "</button></div></article>";
   }
   function rumah() {
     akar.innerHTML = '<div class="k-tumpuk"><div class="k-papan"><h1>Halo, ' + (D.kelompok ? "Kelompok " + D.kelompok.nomor : "nomor " + D.nomor) + "</h1><p>" + esc(D.kelas.nama) + "</p>" + (D.kelompok ? '<div class="k-baris" style="justify-content:space-between"><p>Ikut hari ini: absen ' + D.kelompok.hadir.join(", ") + '</p><button type="button" class="tombol tombol-garis" id="ubah-hadir">Ubah</button></div>' : "") + "</div>" +
@@ -153,14 +153,44 @@
     };
   }
 
+  /* ---------- karya yang hasilnya dibaca dari progresnya sendiri (kelas-baca.js) ---------- */
+  function bacaKarya(id) {
+    var f = RBACA[id], isi; if (!f) return [];
+    try { isi = JSON.parse(localStorage.getItem(K[id].kunci[0]) || "null"); return isi && typeof isi === "object" ? f(isi).slice(0, K[id].misi.length) : []; } catch (e) { return []; }
+  }
+  function kirimBacaan(id) {
+    var s = sesi(); if (!s || !RBACA[id]) return;
+    var kunci = KUNCI + ":terkirim:" + s.id + ":" + id, lama, baru = false;
+    try { lama = JSON.parse(localStorage.getItem(kunci) || "[]"); } catch (e) { lama = []; }
+    bacaKarya(id).forEach(function (x, i) {
+      if (!x || (lama[i] && !x.selesai)) return;
+      var isi = { misi: i + 1 };
+      if (x.selesai) { isi.selesai = true; ["keliru", "bintang"].forEach(function (n) { if (isFinite(x[n]) && x[n] !== null) isi[n] = Math.round(x[n]); }); isi.dibantu = !!x.dibantu; }
+      var tanda = JSON.stringify(isi); if (lama[i] === tanda) return;
+      var pertama = x.selesai && !(lama[i] && JSON.parse(lama[i]).selesai);
+      lama[i] = tanda; baru = true; RKELAS.antre(isi, id);
+      if (pertama && $(".k-main") && i + 1 < K[id].misi.length) tampilPeran(i + 2);
+    });
+    if (baru) localStorage.setItem(kunci, JSON.stringify(lama));
+  }
+
   function main(id) {
-    var k = K[id], el = document.createElement("div");
+    var k = K[id], el = document.createElement("div"), pantau;
     el.className = "k-main";
     el.innerHTML = '<header><button type="button">← Kembali ke tugas</button><span>' + esc(k.judul) + '</span></header><iframe src="/' + esc(k.url) + '" title="' + esc(k.judul) + '" allow="fullscreen; autoplay"></iframe>';
     document.body.appendChild(el); document.documentElement.style.overflow = "hidden";
     history.pushState({ main: 1 }, "");
     $("button", el).onclick = function () { history.back(); };
-    addEventListener("popstate", function () { el.remove(); document.documentElement.style.overflow = ""; setTimeout(muat, 700); }, { once: true });
+    if (RBACA[id]) {
+      pantau = setInterval(function () { kirimBacaan(id); }, 4000);
+      var belum = bacaKarya(id).findIndex(function (x) { return !x || !x.selesai; });
+      tampilPeran(belum < 0 ? 1 : belum + 1);
+    } else if (k.manual) { RKELAS.antre({ misi: 1 }, id); tampilPeran(1); }
+    addEventListener("popstate", function () {
+      clearInterval(pantau); el.remove(); document.documentElement.style.overflow = "";
+      /* karya menyimpan sekali lagi saat bingkainya ditutup */
+      setTimeout(function () { kirimBacaan(id); setTimeout(muat, 900); }, 150);
+    }, { once: true });
   }
 
   function tes(id, jenis) {
@@ -189,7 +219,8 @@
   akar.addEventListener("click", function (e) {
     var b = e.target.closest("[data-aksi]"); if (!b) return;
     var a = b.dataset.aksi.split(":");
-    if (a[0] === "main") main(b.dataset.id); else tes(b.dataset.id, a[1]);
+    if (a[0] === "beres") { b.disabled = true; RKELAS.antre({ misi: 1, selesai: true }, b.dataset.id); setTimeout(muat, 1200); }
+    else if (a[0] === "main") main(b.dataset.id); else tes(b.dataset.id, a[1]);
   });
 
   RK.karya().then(function (d) {

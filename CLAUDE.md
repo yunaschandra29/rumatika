@@ -60,7 +60,9 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Jangan pernah meminta atau menyimpan nama, NISN, email, atau nomor HP murid. Setiap data baru yang disimpan wajib dicantumkan juga di `privasi/index.html`.
 - Setiap alamat API guru wajib memeriksa kepemilikan lewat `kelasMilik` atau `muridMilik`.
 - `GOOGLE_CLIENT_ID` ada di `wrangler.jsonc`. `FOUNDER_EMAIL` dipasang pemilik sebagai Secret di dasbor Cloudflare; jangan ditulis di repo ini karena repo bersifat publik.
-- Menambah karya ke Mode Kelas: (1) entri di `data/kelas.json` (misi, kekeliruan umum, dan saran sama banyaknya; `kunci` = nama localStorage progres karya itu), (2) 5 soal tes awal dan 5 soal tes akhir di `worker/kelas-soal.js`, (3) `<script src="/assets/kelas-lapor.js" data-karya="...">` di karya dan panggilan `RKELAS.mulai/salah/lapor` (contoh: `karya/fase-d/titik-temu/`).
+- Setiap karya baru wajib masuk Mode Kelas: entri di `data/kelas.json` (`misi` = nama bagian, `kunci` = nama localStorage progresnya, yang utama paling depan) dan pembaca progres di `assets/kelas-baca.js`. Karya tanpa progres yang bisa dibaca memakai `"manual": true` (murid menandai selesai sendiri).
+- Dukungan lengkap (kekeliruan umum, saran, tes awal dan akhir) memerlukan: kolom `keliru` dan `saran` di `data/kelas.json`, soal di `worker/kelas-soal.js`, dan panggilan `RKELAS.mulai/salah/lapor` dari karya (contoh: `karya/fase-d/titik-temu/`). Karya seperti ini tidak memakai `kelas-baca.js`.
+- Jika bentuk simpanan sebuah karya berubah, perbarui pembacanya di `assets/kelas-baca.js`.
 - Mode kelompok: satu gawai per kelompok, disimpan sebagai baris `k_murid` bernomor 101 ke atas dengan kolom `anggota`. Peran anggota bergilir tiap misi (`peran` di `assets/kelas-murid.js`), dipicu `RKELAS.mulai`. Guru bisa menjeda semua gawai.
 - Mode Kelas gratis dan tidak memuat promosi Toko.
 - `data/wilayah/` berasal dari idn-area-data 4.0.1 (ODbL); keterangan sumbernya jangan dihapus.

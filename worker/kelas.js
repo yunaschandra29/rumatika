@@ -355,7 +355,8 @@ async function guruApi(metode, jalur, request, env, url) {
     if (metode === "POST" && b === "tugas") {
       const d = await isi(request);
       if (!KARYA.has(d.karya)) tolak(400, "Karya ini belum mendukung Mode Kelas.");
-      await db.prepare("INSERT INTO k_tugas (kelas, karya, tes, dibuat) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kelas, karya) DO UPDATE SET tes = excluded.tes").bind(k.id, d.karya, d.tes ? 1 : 0, Date.now()).run();
+      const tes = d.tes && SOAL[d.karya] ? 1 : 0;
+      await db.prepare("INSERT INTO k_tugas (kelas, karya, tes, dibuat) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(kelas, karya) DO UPDATE SET tes = excluded.tes").bind(k.id, d.karya, tes, Date.now()).run();
       return json({ ok: true });
     }
     if (metode === "DELETE" && b === "tugas" && c) {
@@ -486,8 +487,10 @@ async function muridApi(metode, jalur, request, env, url) {
       await db.batch([db.prepare("INSERT INTO k_hasil (murid, karya, misi, waktu) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(murid, karya, misi) DO NOTHING").bind(m.id, k.id, misi, kini), ...(await catatAktif(db, kls, m))]);
       return json({ ok: true });
     }
-    const keliru = bulat(d.keliru, 0, 500) ?? tolak(400, "Data hasil tidak lengkap.");
-    const bintang = bulat(d.bintang, 1, 3) ?? tolak(400, "Data hasil tidak lengkap.");
+    // karya yang dibaca lewat assets/kelas-baca.js tidak selalu punya hitungan keliru atau bintang
+    const wajib = (v, min, maks) => (v == null && !k.saran ? null : bulat(v, min, maks) ?? tolak(400, "Data hasil tidak lengkap."));
+    const keliru = wajib(d.keliru, 0, 500);
+    const bintang = wajib(d.bintang, 1, 3);
     const catatan = (Array.isArray(d.catatan) ? d.catatan : []).slice(0, 6).map((x) => teks(x, 160)).filter(Boolean);
     await db.batch([
       db.prepare("INSERT INTO k_hasil (murid, karya, misi, selesai, awal, keliru, bintang, dibantu, kali, catatan, waktu, oleh) VALUES (?1, ?2, ?3, 1, ?4, ?4, ?5, ?6, 1, ?7, ?8, ?9) ON CONFLICT(murid, karya, misi) DO UPDATE SET selesai = 1, awal = COALESCE(awal, excluded.awal), keliru = excluded.keliru, bintang = excluded.bintang, dibantu = excluded.dibantu, kali = kali + 1, catatan = excluded.catatan, waktu = excluded.waktu, oleh = excluded.oleh")

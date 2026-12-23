@@ -4,7 +4,6 @@
    "id": "titik-temu",
    "judul": "Titik Temu: Misi Ketua Panitia",
    "topik": "SPLDV",
-   "jenjang": "SMP",
    "kunci": [
     "rumatika:titik-temu"
    ],
@@ -30,48 +29,13 @@
     "Beri label di setiap persamaan: “banyak kendaraan” dan “banyak kursi”."
    ],
    "url": "karya/fase-d/titik-temu/",
-   "sampul": "assets/img/titik-temu.webp"
-  },
-  {
-   "id": "misi-perkemahan",
-   "judul": "Misi Perkemahan: Jejak Bilangan Bulat",
-   "topik": "Bilangan bulat",
-   "jenjang": "SMP",
-   "kunci": [
-    "rumatika:misi-perkemahan"
-   ],
-   "misi": [
-    "Termometer Pos",
-    "Jalur Naik-Turun",
-    "Warung Bu Ratih",
-    "Buku Kas Regu",
-    "Lomba Cerdas Cermat",
-    "Laporan Pembina"
-   ],
-   "keliru": [
-    "Melewatkan sebagian kenaikan atau penurunan suhu",
-    "Menjumlahkan tanjakan saja dan mengabaikan turunan",
-    "Pengali hanya dikenakan pada bilangan pertama di dalam kurung",
-    "Mengira pengurangan boleh ditukar urutannya",
-    "Menganggap jawaban salah menambah skor atau tidak berpengaruh",
-    "Salah tanda pada perkalian dua bilangan negatif"
-   ],
-   "saran": [
-    "Pakai garis bilangan tegak seperti termometer, dan beri tanda setiap kartu yang sudah dihitung.",
-    "Pasangkan dulu bilangan yang berlawanan, lalu lihat kartu yang tersisa.",
-    "Hitung 6 × 19.000 dengan dua cara, lalu bandingkan hasilnya dengan 6 × 20.000 − 6 × 1.000.",
-    "Bandingkan 230.000 − 150.000 dan 150.000 − 230.000 dengan cerita uang kas.",
-    "Buat tabel tiga baris: benar, salah, dan tidak dijawab, lalu jumlahkan poinnya.",
-    "Susun pola 3 × (−2), 2 × (−2), 1 × (−2), 0 × (−2), lalu minta murid melanjutkan ke (−1) × (−2)."
-   ],
-   "url": "karya/fase-d/misi-perkemahan/",
-   "sampul": "assets/img/misi-perkemahan.webp"
+   "sampul": "assets/img/titik-temu.webp",
+   "fase": "D"
   },
   {
    "id": "operasi-sigap",
    "judul": "Operasi SIGAP",
    "topik": "Teorema Pythagoras",
-   "jenjang": "SMP",
    "kunci": [
     "operasiSigap_vn_v1"
    ],
@@ -103,7 +67,1282 @@
     "Minta murid menulis rencana dua langkah sebelum menghitung."
    ],
    "url": "karya/fase-d/operasi-sigap/",
-   "sampul": "assets/img/operasi-sigap.webp"
+   "sampul": "assets/img/operasi-sigap.webp",
+   "fase": "D"
+  },
+  {
+   "id": "misi-perkemahan",
+   "judul": "Misi Perkemahan: Jejak Bilangan Bulat",
+   "topik": "Bilangan bulat",
+   "kunci": [
+    "rumatika:misi-perkemahan"
+   ],
+   "misi": [
+    "Termometer Pos",
+    "Jalur Naik-Turun",
+    "Warung Bu Ratih",
+    "Buku Kas Regu",
+    "Lomba Cerdas Cermat",
+    "Laporan Pembina"
+   ],
+   "keliru": [
+    "Melewatkan sebagian kenaikan atau penurunan suhu",
+    "Menjumlahkan tanjakan saja dan mengabaikan turunan",
+    "Pengali hanya dikenakan pada bilangan pertama di dalam kurung",
+    "Mengira pengurangan boleh ditukar urutannya",
+    "Menganggap jawaban salah menambah skor atau tidak berpengaruh",
+    "Salah tanda pada perkalian dua bilangan negatif"
+   ],
+   "saran": [
+    "Pakai garis bilangan tegak seperti termometer, dan beri tanda setiap kartu yang sudah dihitung.",
+    "Pasangkan dulu bilangan yang berlawanan, lalu lihat kartu yang tersisa.",
+    "Hitung 6 × 19.000 dengan dua cara, lalu bandingkan hasilnya dengan 6 × 20.000 − 6 × 1.000.",
+    "Bandingkan 230.000 − 150.000 dan 150.000 − 230.000 dengan cerita uang kas.",
+    "Buat tabel tiga baris: benar, salah, dan tidak dijawab, lalu jumlahkan poinnya.",
+    "Susun pola 3 × (−2), 2 × (−2), 1 × (−2), 0 × (−2), lalu minta murid melanjutkan ke (−1) × (−2)."
+   ],
+   "url": "karya/fase-d/misi-perkemahan/",
+   "sampul": "assets/img/misi-perkemahan.webp",
+   "fase": "D"
+  },
+  {
+   "id": "menara-kelereng",
+   "judul": "Menara Kelereng",
+   "topik": "Distribusi binomial dan normal (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/menara-kelereng/",
+   "sampul": "assets/img/menara-kelereng.webp",
+   "kunci": [
+    "rumatika:menara-kelereng"
+   ],
+   "misi": [
+    "Ruang Corong",
+    "Dinding Paku",
+    "Ruang Pasir",
+    "Balai Lonceng",
+    "Ruang Mutu"
+   ]
+  },
+  {
+   "id": "tiga-mercusuar",
+   "judul": "Tiga Mercusuar",
+   "topik": "Identitas trigonometri, aturan sinus dan cosinus",
+   "fase": "F",
+   "url": "karya/fase-f/tiga-mercusuar/",
+   "sampul": "assets/img/tiga-mercusuar.webp",
+   "kunci": [
+    "rumatika:tiga-mercusuar"
+   ],
+   "misi": [
+    "Pulau Lensa",
+    "Pulau Derek",
+    "Pulau Dua Cahaya",
+    "Pulau Mercusuar",
+    "Pulau Peta"
+   ]
+  },
+  {
+   "id": "bianglala-tepi-laut",
+   "judul": "Bianglala di Tepi Laut",
+   "topik": "Fungsi trigonometri (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/bianglala-tepi-laut/",
+   "sampul": "assets/img/bianglala-tepi-laut.webp",
+   "kunci": [
+    "rumatika:bianglala-tepi-laut"
+   ],
+   "misi": [
+    "Roda Radian",
+    "Bianglala",
+    "Pita Gelombang",
+    "Dermaga"
+   ]
+  },
+  {
+   "id": "lorong-waktu",
+   "judul": "Lorong Waktu",
+   "topik": "Polinomial (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/lorong-waktu/",
+   "sampul": "assets/img/lorong-waktu.webp",
+   "kunci": [
+    "rumatika:lorong-waktu"
+   ],
+   "misi": [
+    "Penerjemah Naskah",
+    "Tabel Luas",
+    "Papan Horner",
+    "Tabel al-Bahir",
+    "Uji Akar",
+    "Simbol Viète",
+    "Kotak Khayyam"
+   ]
+  },
+  {
+   "id": "bungkus-lalu-buka",
+   "judul": "Bungkus, Lalu Buka",
+   "topik": "Komposisi fungsi dan fungsi invers",
+   "fase": "F",
+   "url": "karya/fase-f/bungkus-lalu-buka/",
+   "sampul": "assets/img/bungkus-lalu-buka.webp",
+   "kunci": [
+    "rumatika:bungkus-lalu-buka"
+   ],
+   "misi": [
+    "Kado dan Nama",
+    "Dua Nota",
+    "Lapis demi Lapis",
+    "Buka dari Luar",
+    "Hari Pengiriman"
+   ]
+  },
+  {
+   "id": "satu-ketuk-lagi",
+   "judul": "Satu Ketuk Lagi",
+   "topik": "Barisan dan deret",
+   "fase": "F",
+   "url": "karya/fase-f/satu-ketuk-lagi/",
+   "sampul": "assets/img/satu-ketuk-lagi.webp",
+   "kunci": [
+    "rumatika:satu-ketuk-lagi"
+   ],
+   "misi": [
+    "Tangkap Polanya",
+    "Naik Setangga",
+    "Lipat Ganda",
+    "Gema",
+    "Panggung"
+   ]
+  },
+  {
+   "id": "struk-dari-masa-depan",
+   "judul": "Struk dari Masa Depan",
+   "topik": "Matematika keuangan",
+   "fase": "F",
+   "url": "karya/fase-f/struk-dari-masa-depan/",
+   "sampul": "assets/img/struk-dari-masa-depan.webp",
+   "kunci": [
+    "rumatika:struk-dari-masa-depan"
+   ],
+   "misi": [
+    "Bunga Tunggal",
+    "Bunga Majemuk",
+    "Inflasi dan Penyusutan",
+    "Anuitas",
+    "Sebelum Tanda Tangan"
+   ]
+  },
+  {
+   "id": "lift-nenek-ke-bintang",
+   "judul": "Lift Nenek ke Bintang",
+   "topik": "Bilangan berpangkat dan bentuk akar",
+   "fase": "E",
+   "url": "karya/fase-e/lift-nenek-ke-bintang/",
+   "sampul": "assets/img/lift-nenek-ke-bintang.webp",
+   "kunci": [
+    "rumatika:lift-nenek-ke-bintang"
+   ],
+   "misi": [
+    "Lantai Nol",
+    "Naik dan Turun",
+    "Lompat Berulang",
+    "Setengah Lantai",
+    "Merapikan Mesin",
+    "Lantai Bintang"
+   ]
+  },
+  {
+   "id": "roti-jam-tiga-pagi",
+   "judul": "Roti Jam Tiga Pagi",
+   "topik": "Persamaan dan fungsi eksponensial",
+   "fase": "E",
+   "url": "karya/fase-e/roti-jam-tiga-pagi/",
+   "sampul": "assets/img/roti-jam-tiga-pagi.webp",
+   "kunci": [
+    "rumatika:roti-jam-tiga-pagi"
+   ],
+   "misi": [
+    "Loyang atau Ragi?",
+    "Oven Tua",
+    "Dapur Hangat, Dapur Sejuk",
+    "Kapan Toplesnya Penuh?",
+    "Kabar Roti Kakek",
+    "Uang Berlipat Dua"
+   ]
+  },
+  {
+   "id": "enam-malam-di-pantai-penyu",
+   "judul": "Enam Malam di Pantai Penyu",
+   "topik": "Analisis data",
+   "fase": "E",
+   "url": "karya/fase-e/enam-malam-di-pantai-penyu/",
+   "sampul": "assets/img/enam-malam-di-pantai-penyu.webp",
+   "kunci": [
+    "rumatika:enam-malam-di-pantai-penyu"
+   ],
+   "misi": [
+    "Menghitung Telur",
+    "Sarang yang Aneh",
+    "Utara atau Selatan?",
+    "Mengukur Penyu",
+    "Pasir yang Hangat",
+    "Berita Viral"
+   ]
+  },
+  {
+   "id": "sehari-bersama-ayah",
+   "judul": "Sehari Bersama Ayah",
+   "topik": "Perbandingan trigonometri",
+   "fase": "E",
+   "url": "karya/fase-e/sehari-bersama-ayah/",
+   "sampul": "assets/img/sehari-bersama-ayah.webp",
+   "kunci": [
+    "rumatika:sehari-bersama-ayah"
+   ],
+   "misi": [
+    "Jam Alun-Alun",
+    "Jembatan Penyeberangan",
+    "Lapangan Tiang Bendera",
+    "Taman Ubin",
+    "Menara Kota",
+    "Bianglala Malam"
+   ]
+  },
+  {
+   "id": "detektif-sampel",
+   "judul": "Detektif Sampel",
+   "topik": "Penentuan sampel dan populasi",
+   "fase": "D",
+   "url": "karya/fase-d/detektif-sampel/",
+   "sampul": "assets/img/detektif-sampel.webp",
+   "kunci": [
+    "rumatika:detektif-sampel"
+   ],
+   "misi": [
+    "Ruang Arsip",
+    "Bakso Juara",
+    "Polling Taman",
+    "Pabrik Kerupuk",
+    "Parkiran Sepeda",
+    "Sidang Jalur Bus Kota"
+   ]
+  },
+  {
+   "id": "juru-data-pasar",
+   "judul": "Juru Data Pasar",
+   "topik": "Penyajian data",
+   "fase": "D",
+   "url": "karya/fase-d/juru-data-pasar/",
+   "sampul": "assets/img/juru-data-pasar.webp",
+   "kunci": [
+    "rumatika:juru-data-pasar"
+   ],
+   "misi": [
+    "Pelatihan Juru Data",
+    "Es Buah Mbak Rina",
+    "Warung Sembako Pak Darman",
+    "Lapak Sayur Bu Tini",
+    "Toko Kue Koh Alim",
+    "Rapat Paguyuban"
+   ]
+  },
+  {
+   "id": "biro-kemungkinan",
+   "judul": "Biro Kemungkinan",
+   "topik": "Peluang",
+   "fase": "D",
+   "url": "karya/fase-d/biro-kemungkinan/",
+   "sampul": "assets/img/biro-kemungkinan.webp",
+   "kunci": [
+    "rumatika:biro-kemungkinan"
+   ],
+   "misi": [
+    "Ruang Sampel",
+    "Nilai Peluang",
+    "Lab Stik: Teoretis vs Empiris",
+    "Frekuensi Harapan",
+    "Undian Pensi",
+    "Roda Putar Pasar Malam",
+    "Cuaca Perkemahan",
+    "Bibit Kebun Sekolah",
+    "Siaga Flu UKS",
+    "Siaran Radio Kota"
+   ]
+  },
+  {
+   "id": "kode-gerak",
+   "judul": "Kode Gerak: Robot di Arena Neon",
+   "topik": "Transformasi geometri tunggal",
+   "fase": "D",
+   "url": "karya/fase-d/kode-gerak/",
+   "sampul": "assets/img/kode-gerak.webp",
+   "kunci": [
+    "rumatika:kode-gerak"
+   ],
+   "misi": [
+    "Translasi",
+    "Refleksi",
+    "Rotasi",
+    "Dilatasi",
+    "Penerapan"
+   ]
+  },
+  {
+   "id": "lingkar-taman",
+   "judul": "Lingkar Taman: Perancang Muda Taman Bundar",
+   "topik": "Lingkaran",
+   "fase": "D",
+   "url": "karya/fase-d/lingkar-taman/",
+   "sampul": "assets/img/lingkar-taman.webp",
+   "kunci": [
+    "rumatika:lingkar-taman"
+   ],
+   "misi": [
+    "Gerbang Tapak",
+    "Kolam Air Mancur",
+    "Hamparan Rumput",
+    "Jam Bunga",
+    "Petak Bunga Juring",
+    "Panggung dan Lintasan"
+   ]
+  },
+  {
+   "id": "sudut-angin",
+   "judul": "Sudut Angin: Bengkel Layang-layang Kakek Darto",
+   "topik": "Hubungan antarsudut",
+   "fase": "D",
+   "url": "karya/fase-d/sudut-angin/",
+   "sampul": "assets/img/sudut-angin.webp",
+   "kunci": [
+    "rumatika:sudut-angin"
+   ],
+   "misi": [
+    "Kincir Bambu",
+    "Busur Kakek",
+    "Tali Kama",
+    "Rangka Silang",
+    "Layangan Kotak",
+    "Final Festival"
+   ]
+  },
+  {
+   "id": "sama-persis-sama-bentuk",
+   "judul": "Sama Persis, Sama Bentuk: Kekongruenan dan Kesebangunan",
+   "topik": "Kekongruenan dan kesebangunan",
+   "fase": "D",
+   "url": "karya/fase-d/sama-persis-sama-bentuk/",
+   "sampul": "assets/img/sama-persis-sama-bentuk.webp",
+   "kunci": [
+    "rumatika:sama-persis-sama-bentuk"
+   ],
+   "misi": [
+    "Kepingan Kembar",
+    "Rangka Jembatan",
+    "Panel Pembesar",
+    "Atap Bertingkat",
+    "Hari Pameran"
+   ]
+  },
+  {
+   "id": "cetak-biru-ayah",
+   "judul": "Cetak Biru Ayah: Studio Garis Lurus",
+   "topik": "Persamaan garis lurus",
+   "fase": "D",
+   "url": "karya/fase-d/cetak-biru-ayah/",
+   "sampul": "assets/img/cetak-biru-ayah.webp",
+   "kunci": [
+    "rumatika:cetak-biru-ayah"
+   ],
+   "misi": [
+    "Patok Pagar Lurus",
+    "Ramp untuk Nenek",
+    "Atap dan Talang",
+    "Tandon ke Dapur",
+    "Denah Kompleks Baru",
+    "Taman Ramah Semua"
+   ]
+  },
+  {
+   "id": "grafik-bicara",
+   "judul": "Grafik Bicara: Fungsi Linear dan Non Linear",
+   "topik": "Fungsi linear dan nonlinear",
+   "fase": "D",
+   "url": "karya/fase-d/grafik-bicara/",
+   "sampul": "assets/img/grafik-bicara.webp",
+   "kunci": [
+    "rumatika:grafik-bicara"
+   ],
+   "misi": [
+    "Garis yang Jujur",
+    "Saat Garis Melengkung",
+    "Tiga Wajah Fungsi",
+    "Membaca Cerita Grafik"
+   ]
+  },
+  {
+   "id": "satu-alamat",
+   "judul": "Satu Alamat: Relasi dan Fungsi",
+   "topik": "Relasi dan fungsi",
+   "fase": "D",
+   "url": "karya/fase-d/satu-alamat/",
+   "sampul": "assets/img/satu-alamat.webp",
+   "kunci": [
+    "rumatika:satu-alamat",
+    "satuAlamat_RF_v1"
+   ],
+   "misi": [
+    "Relasi",
+    "Fungsi",
+    "Penyajian Fungsi, Domain, Kodomain, Range",
+    "Pemodelan Fungsi"
+   ]
+  },
+  {
+   "id": "jejak-pola",
+   "judul": "Jejak Pola: Akhir Pekan Bersama Ayah",
+   "topik": "Pola bilangan",
+   "fase": "D",
+   "url": "karya/fase-d/jejak-pola/",
+   "sampul": "assets/img/jejak-pola.webp",
+   "kunci": [
+    "rumatika:jejak-pola"
+   ],
+   "misi": [
+    "Episode 1",
+    "Episode 2",
+    "Episode 3",
+    "Episode 4",
+    "Episode 5"
+   ]
+  },
+  {
+   "id": "dapur-seimbang",
+   "judul": "Dapur Seimbang",
+   "topik": "Persamaan dan pertidaksamaan linear satu variabel",
+   "fase": "D",
+   "url": "karya/fase-d/dapur-seimbang/",
+   "sampul": "assets/img/dapur-seimbang.webp",
+   "kunci": [
+    "rumatika:dapur-seimbang",
+    "dapurSeimbang_v1"
+   ],
+   "misi": [
+    "Kalimat Terbuka",
+    "Timbangan Seimbang",
+    "Dua Sisi & Pecahan",
+    "Timbangan Miring",
+    "Hari Bazar"
+   ]
+  },
+  {
+   "id": "origami-pangkat",
+   "judul": "Origami Pangkat",
+   "topik": "Bilangan berpangkat dan bentuk akar",
+   "fase": "D",
+   "url": "karya/fase-d/origami-pangkat/",
+   "sampul": "assets/img/origami-pangkat.webp",
+   "kunci": [
+    "rumatika:origami-pangkat",
+    "origamiPangkat"
+   ],
+   "misi": [
+    "Lipatan Pertama",
+    "Jebakan Tanda Kurung",
+    "Tiga Aturan Lipat",
+    "Potong Setengah",
+    "Pangkat Pecahan & Akar",
+    "Bengkel Akar",
+    "Rasionalkan Penyebut",
+    "Dari Virus ke Matahari"
+   ]
+  },
+  {
+   "id": "akademi-sigap",
+   "judul": "Akademi SIGAP",
+   "topik": "Teorema Pythagoras",
+   "fase": "D",
+   "url": "karya/fase-d/akademi-sigap/",
+   "sampul": "assets/img/akademi-sigap.webp",
+   "kunci": [
+    "rumatika:akademi-sigap",
+    "akademiSigap_v1"
+   ],
+   "misi": [
+    "Kuadrat dan Akar",
+    "Menemukan Teorema",
+    "Sisi Miring dan Sisi Siku-siku",
+    "Tripel Pythagoras",
+    "Jenis Segitiga",
+    "Pythagoras di Bidang dan Ruang"
+   ]
+  },
+  {
+   "id": "piksel-tak-hingga",
+   "judul": "Piksel Tak Hingga",
+   "topik": "Integral",
+   "fase": "F",
+   "url": "karya/fase-f/piksel-tak-hingga/",
+   "sampul": "assets/img/piksel-tak-hingga.webp",
+   "kunci": [
+    "rumatika:piksel-tak-hingga"
+   ],
+   "misi": [
+    "Integral Tak Tentu",
+    "Jumlahan Riemann & Integral Tentu",
+    "Sifat Integral Tentu & TDK",
+    "Penerapan Integral"
+   ]
+  },
+  {
+   "id": "lapis-lereng",
+   "judul": "Lapis Lereng",
+   "topik": "Turunan Fungsi",
+   "fase": "F",
+   "url": "karya/fase-f/lapis-lereng/",
+   "sampul": "assets/img/lapis-lereng.webp",
+   "kunci": [
+    "lapisLereng_v1"
+   ],
+   "misi": [
+    "Dari Garis Potong ke Garis Singgung",
+    "Stempel Turunan",
+    "Membaca Lekuk",
+    "Turunan Lintas Ilmu"
+   ]
+  },
+  {
+   "id": "lab-anuitas",
+   "judul": "Lab Anuitas",
+   "topik": "Anuitas, tabel angsuran, dan kredit sehat",
+   "fase": "F",
+   "url": "karya/fase-f/lab-anuitas/",
+   "sampul": "assets/img/lab-anuitas.webp",
+   "kunci": [
+    "rumatika:lab-anuitas"
+   ],
+   "misi": [
+    "Nadia",
+    "Pak Bayu",
+    "Ardi & Lia"
+   ]
+  },
+  {
+   "id": "kapten-ubin",
+   "judul": "Kapten Ubin: Misi Lantai Kota Garis",
+   "topik": "Luas Daerah Bangun Datar",
+   "fase": "B",
+   "url": "karya/fase-b/kapten-ubin/",
+   "sampul": "assets/img/kapten-ubin.webp",
+   "kunci": [
+    "kapten-ubin"
+   ],
+   "misi": [
+    "Apa Itu Luas?",
+    "Persegi & Persegi Panjang",
+    "Luas Segitiga",
+    "Bangun Gabungan",
+    "Keliling vs Luas"
+   ]
+  },
+  {
+   "id": "kapten-keliling",
+   "judul": "Kapten Keliling: Patroli Kota Garis",
+   "topik": "Keliling Bangun Datar",
+   "fase": "B",
+   "url": "karya/fase-b/kapten-keliling/",
+   "sampul": "assets/img/kapten-keliling.webp",
+   "kunci": [
+    "kapten-keliling"
+   ],
+   "misi": [
+    "Apa Itu Keliling?",
+    "Keliling Segitiga",
+    "Keliling Segi Empat",
+    "Keliling Segi Banyak",
+    "Keliling Bangun Gabungan"
+   ]
+  },
+  {
+   "id": "kalkir-cermin",
+   "judul": "Kalkir & Cermin",
+   "topik": "Transformasi Fungsi",
+   "fase": "F",
+   "url": "karya/fase-f/kalkir-cermin/",
+   "sampul": "assets/img/kalkir-cermin.webp",
+   "kunci": [
+    "rumatika:kalkir-cermin"
+   ],
+   "misi": [
+    "Pergeseran",
+    "Pencerminan",
+    "Peregangan & Pemampatan",
+    "Pemodelan"
+   ]
+  },
+  {
+   "id": "jangka-benang",
+   "judul": "Jangka & Benang",
+   "topik": "Lingkaran, Elips, dan Garis Singgung Lingkaran (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/jangka-benang/",
+   "sampul": "assets/img/jangka-benang.webp",
+   "kunci": [
+    "rumatika:jangka-benang"
+   ],
+   "misi": [
+    "Lingkaran",
+    "Elips",
+    "Kedudukan Titik & Garis",
+    "Garis Singgung Lingkaran"
+   ]
+  },
+  {
+   "id": "lab-pecahan-senilai",
+   "judul": "Lab Maya Pecahan",
+   "topik": "Pecahan dengan model batang",
+   "fase": "B",
+   "url": "karya/fase-b/lab-pecahan-senilai/",
+   "sampul": "assets/img/lab-pecahan-senilai.webp",
+   "kunci": [
+    "rumatika:lab-pecahan-senilai"
+   ],
+   "misi": [
+    "Praktik lab"
+   ],
+   "manual": true
+  },
+  {
+   "id": "bengkel-kemas",
+   "judul": "Bengkel Kemas",
+   "topik": "Polinomial (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/bengkel-kemas/",
+   "sampul": "assets/img/bengkel-kemas.webp",
+   "kunci": [
+    "bengkelKemas_v1"
+   ],
+   "misi": [
+    "Meja Ukur",
+    "Mesin Horner",
+    "Potong Lembar",
+    "Uji Sisa",
+    "Cari Faktor",
+    "Cetak Presisi",
+    "Pesanan Besar"
+   ]
+  },
+  {
+   "id": "simpang-kendali",
+   "judul": "Simpang Kendali",
+   "topik": "Peluang",
+   "fase": "F",
+   "url": "karya/fase-f/simpang-kendali/",
+   "sampul": "assets/img/simpang-kendali.webp",
+   "kunci": [
+    "simpangKendali.v1"
+   ],
+   "misi": [
+    "Distribusi Peluang",
+    "Aturan Penjumlahan",
+    "Aturan Perkalian"
+   ]
+  },
+  {
+   "id": "pabrik-kemasan",
+   "judul": "Pabrik Kemasan",
+   "topik": "Bangun ruang dan jaring-jaringnya",
+   "fase": "C",
+   "url": "karya/fase-c/pabrik-kemasan/",
+   "sampul": "assets/img/pabrik-kemasan.webp",
+   "kunci": [
+    "pk-bangunruang"
+   ],
+   "misi": [
+    "Album 11 jaring-jaring kubus",
+    "Tantangan akhir"
+   ]
+  },
+  {
+   "id": "juragan-stok",
+   "judul": "Juragan Stok",
+   "topik": "Matriks (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/juragan-stok/",
+   "sampul": "assets/img/juragan-stok.webp",
+   "kunci": [
+    "juragan-stok-v1"
+   ],
+   "misi": [
+    "Modul 1",
+    "Modul 2",
+    "Modul 3",
+    "Modul 4",
+    "Modul 5"
+   ]
+  },
+  {
+   "id": "rata-rata-belum-tentu-adil",
+   "judul": "Rata-rata Belum Tentu Adil",
+   "topik": "Statistika",
+   "fase": "D",
+   "url": "karya/fase-d/rata-rata-belum-tentu-adil/",
+   "sampul": "assets/img/rata-rata-belum-tentu-adil.webp",
+   "kunci": [
+    "rbta_v1"
+   ],
+   "misi": [
+    "Mean: Membagi Rata",
+    "Median: Nilai Tengah",
+    "Modus: Yang Paling Sering",
+    "Jangkauan & Memilih Ukuran"
+   ]
+  },
+  {
+   "id": "panah-kendali",
+   "judul": "Panah Kendali: Misi Drone Siaga",
+   "topik": "Vektor pada bidang datar (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/panah-kendali/",
+   "sampul": "assets/img/panah-kendali.webp",
+   "kunci": [
+    "panahKendali.v1"
+   ],
+   "misi": [
+    "Kalibrasi Titik",
+    "Rakit Rute",
+    "Tuas Daya",
+    "Sudut Kamera",
+    "Bayang Landasan",
+    "Titik Estafet",
+    "Angin Kencang"
+   ]
+  },
+  {
+   "id": "biro-skala",
+   "judul": "Konsultan Muda: Biro Skala",
+   "topik": "Rasio",
+   "fase": "D",
+   "url": "karya/fase-d/biro-skala/",
+   "sampul": "assets/img/biro-skala.webp",
+   "kunci": [
+    "biroSkala.v1",
+    "biroSkala.foto.v1"
+   ],
+   "misi": [
+    "Pelatihan Konsultan",
+    "Kelas Impian",
+    "Jalur Evakuasi",
+    "Miniatur Warisan"
+   ]
+  },
+  {
+   "id": "detektif-label-jajanan",
+   "judul": "Detektif Label Jajanan",
+   "topik": "Aritmetika sosial",
+   "fase": "D",
+   "url": "karya/fase-d/detektif-label-jajanan/",
+   "sampul": "assets/img/detektif-label-jajanan.webp",
+   "kunci": [
+    "detektifLabel_v1"
+   ],
+   "misi": [
+    "Membaca Label: Pecahan, Desimal, Persen",
+    "Gula Sekemasan & Jatah Gula Harian",
+    "Pengawet & Pewarna: Batas Aman Harian"
+   ]
+  },
+  {
+   "id": "kota-seribu-cara",
+   "judul": "Kota Seribu Cara",
+   "topik": "Kaidah pencacahan",
+   "fase": "F",
+   "url": "karya/fase-f/kota-seribu-cara/",
+   "sampul": "assets/img/kota-seribu-cara.webp",
+   "kunci": [
+    "ksc_v1"
+   ],
+   "misi": [
+    "Atau, atau Dan?",
+    "Podium Delapan Pembalap",
+    "Urutannya Ngaruh, Nggak?",
+    "Huruf Kembar",
+    "Tak Ada Kursi Pertama",
+    "Minimal Satu Putri",
+    "Rombongan dari Selatan",
+    "Tujuh Destinasi",
+    "Brosur 840 Petualangan",
+    "Jamuan Meja Bundar",
+    "Rapat Panitia",
+    "Kode Tiket",
+    "Susunan Penampil",
+    "Garis Start",
+    "Biji dan Topping",
+    "Poster 336 Racikan",
+    "Rak Display",
+    "Jadwal Sif Malam"
+   ]
+  },
+  {
+   "id": "dapur-kue-nusantara",
+   "judul": "Dapur Kue Nusantara",
+   "topik": "Penjumlahan dan pengurangan pecahan",
+   "fase": "C",
+   "url": "karya/fase-c/dapur-kue-nusantara/",
+   "sampul": "assets/img/dapur-kue-nusantara.webp",
+   "kunci": [
+    "rumatika:dapur-kue-nusantara",
+    "dkn-siswa"
+   ],
+   "misi": [
+    "Meja Timbang",
+    "Meja Antre",
+    "Gabung & Cicip",
+    "Meja Ukur",
+    "Samakan Loyang",
+    "Meja Pesanan",
+    "Uji Rasa (latihan akhir)"
+   ]
+  },
+  {
+   "id": "pasar-malam-bilangan",
+   "judul": "Pasar Malam Bilangan",
+   "topik": "Faktor, kelipatan, KPK, dan FPB",
+   "fase": "C",
+   "url": "karya/fase-c/pasar-malam-bilangan/",
+   "sampul": "assets/img/pasar-malam-bilangan.webp",
+   "kunci": [
+    "rumatika:pasar-malam-bilangan",
+    "pmb-siswa"
+   ],
+   "misi": [
+    "Lampu Berkedip",
+    "Pohon Lampion",
+    "Komidi & Bianglala",
+    "Stan Parsel",
+    "Dua Petugas",
+    "Arena Tiket (latihan akhir)"
+   ]
+  },
+  {
+   "id": "resep-rahasia-x",
+   "judul": "Resep Rahasia x",
+   "topik": "Unsur dan operasi aljabar",
+   "fase": "D",
+   "url": "karya/fase-d/resep-rahasia-x/",
+   "sampul": "assets/img/resep-rahasia-x.webp",
+   "kunci": [
+    "rrx_v1"
+   ],
+   "misi": [
+    "Mengenal Variabel",
+    "Unsur Bentuk Aljabar",
+    "Penjumlahan & Pengurangan",
+    "Perkalian Bentuk Aljabar",
+    "Pembagian & Substitusi"
+   ]
+  },
+  {
+   "id": "maket-taman-kota",
+   "judul": "Maket Taman Kota",
+   "topik": "Luas permukaan dan volume bangun ruang",
+   "fase": "D",
+   "url": "karya/fase-d/maket-taman-kota/",
+   "sampul": "assets/img/maket-taman-kota.webp",
+   "kunci": [
+    "mpi_maket_taman_kota_v1"
+   ],
+   "misi": [
+    "Unsur & Jaring-jaring",
+    "Luas Permukaan Sisi Datar",
+    "Luas Permukaan Sisi Lengkung",
+    "Volume Prisma & Tabung",
+    "Volume Limas & Kerucut",
+    "Bola, Gabungan & Skala"
+   ]
+  },
+  {
+   "id": "titik-puncak",
+   "judul": "Titik Puncak",
+   "topik": "Persamaan dan fungsi kuadrat",
+   "fase": "E",
+   "url": "karya/fase-e/titik-puncak/",
+   "sampul": "assets/img/titik-puncak.webp",
+   "kunci": [
+    "titik-puncak-v1"
+   ],
+   "misi": [
+    "Mencari Akar",
+    "Ambang Diskriminan",
+    "Membaca Lengkung",
+    "Merancang Lengkung",
+    "Lengkung Pertama",
+    "Titik Pendaratan",
+    "Ambang Sasaran",
+    "Puncak Aman",
+    "Menyusun dari Jejak",
+    "Gapura Terakhir"
+   ]
+  },
+  {
+   "id": "escape-room-statistik",
+   "judul": "Escape Room Statistik",
+   "topik": "Ukuran pemusatan data berkelompok",
+   "fase": "E",
+   "url": "karya/fase-e/escape-room-statistik/",
+   "sampul": "assets/img/escape-room-statistik.webp",
+   "kunci": [
+    "rumatika:escape-room-statistik"
+   ],
+   "misi": [
+    "Aktivasi Tabel",
+    "Brankas Mean",
+    "Lorong Median",
+    "Menara Modus",
+    "Gerbang Akhir"
+   ]
+  },
+  {
+   "id": "meja-redaksi",
+   "judul": "Meja Redaksi",
+   "topik": "Literasi data",
+   "fase": "F",
+   "url": "karya/fase-f/meja-redaksi/",
+   "sampul": "assets/img/meja-redaksi.webp",
+   "kunci": [
+    "rumatika:meja-redaksi"
+   ],
+   "misi": [
+    "Kantin Sehat",
+    "Tidur dan Nilai",
+    "Ekskul Paling Rajin",
+    "Ramalan Uang Saku",
+    "Satu Pelari yang Mengubah Segalanya",
+    "Janji Dua Puluh Poin",
+    "Es Teh dan Cuaca",
+    "Angket yang Terbuka untuk Siapa Saja"
+   ]
+  },
+  {
+   "id": "konsultan-muda",
+   "judul": "Konsultan Muda: Klinik Usaha",
+   "topik": "Sistem pertidaksamaan linear dua variabel",
+   "fase": "E",
+   "url": "karya/fase-e/konsultan-muda/",
+   "sampul": "assets/img/konsultan-muda.webp",
+   "kunci": [
+    "konsultan_muda_v2"
+   ],
+   "misi": [
+    "Modal Rp48.000",
+    "Bukan Pas 20",
+    "Dua-duanya Habis",
+    "Arsiran yang Membangkang",
+    "Uang Lelah",
+    "Takaran Diam-diam",
+    "Pesanan yang Mustahil",
+    "Rp900.000 Milik Raka",
+    "Modal Baru",
+    "Dua Kali Panggang",
+    "Kain 72 Meter"
+   ]
+  },
+  {
+   "id": "pulau-senja",
+   "judul": "Misi Pulau Senja",
+   "topik": "Fungsi eksponensial",
+   "fase": "E",
+   "url": "karya/fase-e/pulau-senja/",
+   "sampul": "assets/img/pulau-senja.webp",
+   "kunci": [
+    "pulau_senja_v2"
+   ],
+   "misi": [
+    "Dermaga",
+    "Tenda Riset",
+    "Tepi Laguna",
+    "Menara Awas",
+    "Ambang Laguna",
+    "Gudang Dingin",
+    "Lemari Serum",
+    "Menara Suar",
+    "Titik Berangkat"
+   ]
+  },
+  {
+   "id": "ragam-susun",
+   "judul": "Ragam Susun",
+   "topik": "Kaidah pencacahan (permutasi dan kombinasi)",
+   "fase": "F",
+   "url": "karya/fase-f/ragam-susun/",
+   "sampul": "assets/img/ragam-susun.webp",
+   "kunci": [
+    "ragam-susun-v1"
+   ],
+   "misi": [
+    "Aturan Pengisian Tempat",
+    "Permutasi",
+    "Kombinasi",
+    "Penerapan"
+   ]
+  },
+  {
+   "id": "lab-trigonometri",
+   "judul": "Lab Trigonometri",
+   "topik": "Perbandingan trigonometri",
+   "fase": "E",
+   "url": "karya/fase-e/lab-trigonometri/",
+   "sampul": "assets/img/lab-trigonometri.webp",
+   "kunci": [
+    "rumatika-lab-trigonometri-v1"
+   ],
+   "misi": [
+    "Rasio Sisi",
+    "Sudut Istimewa",
+    "Ukur Tinggi",
+    "Uji Diri"
+   ]
+  },
+  {
+   "id": "sonar-teluk",
+   "judul": "Sonar Teluk",
+   "topik": "Persamaan dan fungsi kuadrat",
+   "fase": "E",
+   "url": "karya/fase-e/sonar-teluk/",
+   "sampul": "assets/img/sonar-teluk.webp",
+   "kunci": [
+    "sonarTeluk.v1"
+   ],
+   "misi": [
+    "Dermaga Lama",
+    "Radio Pantai",
+    "Selat Karang",
+    "Palung Kabut",
+    "Keramba & Tur",
+    "Ekspedisi Akhir"
+   ]
+  },
+  {
+   "id": "jadwal-kereta",
+   "judul": "Jadwal Kereta",
+   "topik": "Menghitung durasi waktu",
+   "fase": "C",
+   "url": "karya/fase-c/jadwal-kereta/",
+   "sampul": "assets/img/jadwal-kereta.webp",
+   "kunci": [
+    "jadwalKereta_v1"
+   ],
+   "misi": [
+    "Satuan waktu",
+    "Lompat garis waktu",
+    "Cara bersusun",
+    "Lintas malam & waktu tiba",
+    "Latihan"
+   ]
+  },
+  {
+   "id": "jam-ajaib",
+   "judul": "Jam Ajaib",
+   "topik": "Membaca jam dan menit",
+   "fase": "B",
+   "url": "karya/fase-b/jam-ajaib/",
+   "sampul": "assets/img/jam-ajaib.webp",
+   "kunci": [
+    "jamAjaib_v1"
+   ],
+   "misi": [
+    "Bagian-bagian jam",
+    "Jam tepat",
+    "Setengah & seperempat",
+    "Membaca menit",
+    "Latihan"
+   ]
+  },
+  {
+   "id": "jaring-andal",
+   "judul": "Jaring Andal",
+   "topik": "Peluang kejadian majemuk dan bersyarat",
+   "fase": "F",
+   "url": "karya/fase-f/jaring-andal/",
+   "sampul": "assets/img/jaring-andal.webp",
+   "kunci": [
+    "jaringAndal_v1"
+   ],
+   "misi": [
+    "Genset Tunggal",
+    "Dua Pompa",
+    "Sumber Gangguan",
+    "Jalur Bersama",
+    "Minimal 3 Menyala",
+    "Panel Mana yang Rusak?",
+    "Proyek Pekan Asesmen"
+   ]
+  },
+  {
+   "id": "potong-pas",
+   "judul": "Potong Pas",
+   "topik": "Lingkaran",
+   "fase": "F",
+   "url": "karya/fase-f/potong-pas/",
+   "sampul": "assets/img/potong-pas.webp",
+   "kunci": [
+    "rumatika:potong-pas:v1"
+   ],
+   "misi": [
+    "Pelat Roda Utama",
+    "Kamera Pagar Bundar",
+    "Rangka Jendela Bundar",
+    "Daun Kincir",
+    "Kawat Penahan",
+    "Sabuk Transmisi",
+    "Sabuk Motor Utama"
+   ]
+  },
+  {
+   "id": "power-core",
+   "judul": "POWER CORE: Krisis Eksponen",
+   "topik": "Bilangan berpangkat dan eksponen",
+   "fase": "E",
+   "url": "karya/fase-e/power-core/",
+   "sampul": "assets/img/power-core.webp",
+   "kunci": [
+    "powercore_krisiseksponen_v1"
+   ],
+   "misi": [
+    "Kebangkitan Daya",
+    "Transfer Energi",
+    "Penguat Inti",
+    "Energi Gelap",
+    "Kunci Inti",
+    "Lonjakan Kota",
+    "Beban Kritis"
+   ]
+  },
+  {
+   "id": "delapan-sudut-kota",
+   "judul": "Delapan Sudut Kota",
+   "topik": "Trigonometri",
+   "fase": "E",
+   "url": "karya/fase-e/delapan-sudut-kota/",
+   "sampul": "assets/img/delapan-sudut-kota.webp",
+   "kunci": [
+    "rumatika:delapan-sudut-kota"
+   ],
+   "misi": [
+    "Landai yang terlalu curam",
+    "Tali kanopi yang putus",
+    "Atap aula yang bocor",
+    "Menara yang tingginya tidak ada yang tahu",
+    "Latihan tangga hidrolik",
+    "Genangan padahal tidak hujan",
+    "Sensor yang cuma memberi separuh jawaban",
+    "Sidang menara pantau banjir"
+   ]
+  },
+  {
+   "id": "misteri-transaksi",
+   "judul": "Misteri Transaksi",
+   "topik": "Barisan, deret, dan bunga",
+   "fase": "F",
+   "url": "karya/fase-f/misteri-transaksi/",
+   "sampul": "assets/img/misteri-transaksi.webp",
+   "kunci": [
+    "rumatika:misteri-transaksi"
+   ],
+   "misi": [
+    "Kantin Sekolah",
+    "Koperasi Siswa",
+    "Ruang OSIS",
+    "Perpustakaan",
+    "Aula Bazar",
+    "Ruang Kelas XI-1",
+    "Bank Mini Sekolah",
+    "Ruang Sidang"
+   ]
+  },
+  {
+   "id": "brankas-menara-pola",
+   "judul": "Brankas Menara Pola",
+   "topik": "Barisan dan deret aritmetika",
+   "fase": "F",
+   "url": "karya/fase-f/brankas-menara-pola/",
+   "sampul": "assets/img/brankas-menara-pola.webp",
+   "kunci": [
+    "rumatika:brankas-menara-pola"
+   ],
+   "misi": [
+    "Lantai 1",
+    "Lantai 2",
+    "Lantai 3",
+    "Lantai 4",
+    "Lantai 5"
+   ]
+  },
+  {
+   "id": "arena-juara",
+   "judul": "Arena Juara",
+   "topik": "Kuis antarlegiun 14 bab Fase E",
+   "fase": "E",
+   "url": "karya/fase-e/arena-juara/",
+   "sampul": "assets/img/arena-juara.webp",
+   "kunci": [
+    "rumatika:arena-juara"
+   ],
+   "misi": [
+    "Pertandingan"
+   ],
+   "manual": true
+  },
+  {
+   "id": "porsenika",
+   "judul": "PORSENIKA",
+   "topik": "Pembuka kelas bertema lomba 17-an",
+   "fase": "D",
+   "url": "karya/fase-d/porsenika/",
+   "sampul": "assets/img/porsenika.webp",
+   "kunci": [
+    "rumatika:porsenika"
+   ],
+   "misi": [
+    "Pertandingan"
+   ],
+   "manual": true
+  },
+  {
+   "id": "warisan-cicilan",
+   "judul": "Warisan Cicilan",
+   "topik": "Anuitas dan rencana angsuran",
+   "fase": "F",
+   "url": "karya/fase-f/warisan-cicilan/",
+   "sampul": "assets/img/warisan-cicilan.webp",
+   "kunci": [
+    "ttp_v2"
+   ],
+   "misi": [
+    "Materi",
+    "Episode 1",
+    "Episode 2",
+    "Episode 3"
+   ]
+  },
+  {
+   "id": "bendahara-baru",
+   "judul": "Bendahara Baru",
+   "topik": "Aritmetika sosial",
+   "fase": "D",
+   "url": "karya/fase-d/bendahara-baru/",
+   "sampul": "assets/img/bendahara-baru.webp",
+   "kunci": [
+    "bendahara_baru_v1"
+   ],
+   "misi": [
+    "Harga Beli, Harga Jual, Untung, Rugi",
+    "Persentase Untung dan Rugi",
+    "Diskon",
+    "Bruto, Neto, dan Tara",
+    "Bunga Tunggal dan Pajak",
+    "Awal Semester",
+    "Bazar Akhir Semester"
+   ]
   }
  ]
 }

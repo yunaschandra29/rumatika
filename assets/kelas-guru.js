@@ -104,7 +104,7 @@
   function sel(h) {
     if (!h) return '<i aria-label="belum">–</i>';
     if (!h.selesai) return '<i class="k-sedang" aria-label="sedang dikerjakan">…</i>';
-    return '<i class="' + (sulit(h) ? "k-sulit" : "k-ok") + '" aria-label="tuntas, ' + h.keliru + ' jawaban keliru">' + h.keliru + "</i>";
+    return '<i class="' + (sulit(h) ? "k-sulit" : "k-ok") + '" aria-label="tuntas' + (h.keliru === null ? "" : ", " + h.keliru + " jawaban keliru") + '">' + (h.keliru === null ? "✓" : h.keliru) + "</i>";
   }
   /* mode kelompok: satu baris = satu kelompok (nomor 101 = kelompok 1) */
   function kel() { return C.kelas.mode === "kelompok"; }
@@ -128,13 +128,13 @@
       return { nama: nama, i: i, d: d.length, s: s, p: d.length ? s / d.length : 0 };
     }).filter(function (x) { return x.s; }).sort(function (a, b) { return b.p - a.p || b.s - a.s; }).slice(0, 3);
     return '<label class="k-label" for="pl">Tugas yang dipantau</label><select class="k-pilih" id="pl">' + C.tugas.map(function (t) { return '<option value="' + t.karya + '"' + (t.karya === lihat ? " selected" : "") + ">" + esc(K[t.karya].judul) + "</option>"; }).join("") + "</select>" +
-      '<div class="k-angka"><div><b>' + tuntas + "/" + V.length + "</b><span>" + unit() + " tuntas semua misi</span></div><div><b>" + (mulaiN - tuntas) + "</b><span>masih mengerjakan</span></div><div><b>" + bantu + "</b><span>perlu dibantu di satu misi atau lebih</span></div></div>" +
+      '<div class="k-angka"><div><b>' + tuntas + "/" + V.length + "</b><span>" + unit() + " tuntas semua bagian</span></div><div><b>" + (mulaiN - tuntas) + "</b><span>masih mengerjakan</span></div><div><b>" + bantu + "</b><span>perlu dibantu di satu bagian atau lebih</span></div></div>" +
       '<div class="k-peta" style="--n:' + n + '"><div class="k-r k-kepala"><b class="kecil">' + (kel() ? "Kel." : "Absen") + "</b>" + k.misi.map(function (x, i) { return '<i title="' + esc(x) + '">' + (i + 1) + "</i>"; }).join("") + "</div>" +
       baris().map(function (m, j) { return '<button type="button" class="k-r" data-a="murid:' + m.id + '"><b>' + (kel() ? "Kel. " + (m.nomor - 100) : "No. " + m.nomor) + "</b>" + k.misi.map(function (_, i) { return sel(V[j][i + 1]); }).join("") + "</button>"; }).join("") +
       '<div class="k-ket"><span style="--w:#A9C1F8">tuntas dengan lancar</span><span style="--w:#FFD240">tuntas, tetapi banyak keliru atau dibantu kunci</span><span style="--w:var(--garis)">… sedang, – belum</span></div></div>' +
-      '<p class="kecil" style="margin-top:8px">Kolom adalah nomor misi. Angka di kotak adalah banyak jawaban keliru. Ketuk satu baris untuk rinciannya.</p>' +
-      (H.length ? '<section class="k-seksi"><h2>Misi tersulit: ' + esc(H[0].nama) + '</h2><div class="k-batang" style="--w:#FFD240">' + H.map(function (x) { return '<div><div class="k-jd"><span>' + (x.i + 1) + ". " + esc(x.nama) + "</span><b>" + x.s + " dari " + x.d + " " + unit() + '</b></div><div class="k-g"><u style="width:' + x.p * 100 + '%"></u></div></div>'; }).join("") + "</div>" +
-        '<div class="k-saran"><h3>Bahas di awal pertemuan berikutnya</h3><p><b>Kekeliruan yang umum di misi ini:</b> ' + esc(kecil1(k.keliru[H[0].i])) + ".</p><p>" + esc(k.saran[H[0].i]) + "</p></div></section>" : "") + tesKelas();
+      '<p class="kecil" style="margin-top:8px">Kolom adalah nomor bagian. Angka di kotak adalah banyak jawaban keliru; tanda ✓ berarti tuntas dan karya ini tidak menghitung kekeliruan. Ketuk satu baris untuk rinciannya.</p>' +
+      (H.length ? '<section class="k-seksi"><h2>Bagian tersulit: ' + esc(H[0].nama) + '</h2><div class="k-batang" style="--w:#FFD240">' + H.map(function (x) { return '<div><div class="k-jd"><span>' + (x.i + 1) + ". " + esc(x.nama) + "</span><b>" + x.s + " dari " + x.d + " " + unit() + '</b></div><div class="k-g"><u style="width:' + x.p * 100 + '%"></u></div></div>'; }).join("") + "</div>" +
+        (k.saran ? '<div class="k-saran"><h3>Bahas di awal pertemuan berikutnya</h3><p><b>Kekeliruan yang umum di bagian ini:</b> ' + esc(kecil1(k.keliru[H[0].i])) + ".</p><p>" + esc(k.saran[H[0].i]) + "</p></div>" : '<p class="kecil">Tanyakan pada murid langkah mana yang membuat mereka ragu di bagian ini.</p>') + "</section>" : "") + tesKelas();
   }
   function tesKelas() {
     var t = C.tugas.find(function (x) { return x.karya === lihat; });
@@ -151,7 +151,7 @@
     if (!C.tugas.length) return kosongTugas;
     return '<div class="k-baris" style="justify-content:space-between"><h2>Tugas kelas</h2><button type="button" class="tombol tombol-utama" data-a="tambah">Tambah tugas</button></div>' + C.tugas.map(function (t) {
       var k = K[t.karya], d = baris().filter(function (m) { var h = hasil(m, t.karya); return k.misi.every(function (_, i) { return h[i + 1] && h[i + 1].selesai; }); }).length;
-      return '<div class="k-tugas"><img src="/' + esc(k.sampul) + '" alt=""><div><h3>' + esc(k.judul) + '</h3><p class="kecil">' + esc(k.topik) + " · " + k.misi.length + " misi · " + d + " dari " + baris().length + " " + unit() + ' tuntas</p><label class="k-cek"><input type="checkbox" data-tes="' + k.id + '"' + (t.tes ? " checked" : "") + "><span>Tes awal dan tes akhir</span></label>" +
+      return '<div class="k-tugas"><img src="/' + esc(k.sampul) + '" alt=""><div><h3>' + esc(k.judul) + '</h3><p class="kecil">' + esc(k.topik) + " · " + k.misi.length + " bagian · " + d + " dari " + baris().length + " " + unit() + ' tuntas</p>' + (k.saran ? '<label class="k-cek"><input type="checkbox" data-tes="' + k.id + '"' + (t.tes ? " checked" : "") + "><span>Tes awal dan tes akhir</span></label>" : "") +
         '<div class="k-baris"><button type="button" class="tombol tombol-garis" data-a="pantaukan:' + k.id + '">Pantau</button><button type="button" class="tombol tombol-garis k-bahaya" data-a="hapustugas:' + k.id + '">Hapus</button></div></div></div>';
     }).join("");
   }
@@ -209,10 +209,22 @@
       $("form", d).onsubmit = function (e) { e.preventDefault(); RK.api("PATCH", kls(), { nama: $("#nk", d).value }).then(function () { d.close(); return muatDaftar(); }).catch(galat); };
     },
     tambah: function () {
-      var s = Object.keys(K).filter(function (id) { return !C.tugas.some(function (t) { return t.karya === id; }); });
-      RK.dialog("<h2>Tambah tugas</h2>" + (s.length ? '<label class="k-cek"><input type="checkbox" id="pakai-tes" checked><span>Sertakan tes awal dan tes akhir, masing-masing 5 soal</span></label>' : "<p>Semua karya yang mendukung Mode Kelas sudah ditugaskan.</p>") + s.map(function (id) { var k = K[id]; return '<div class="k-tugas"><img src="/' + esc(k.sampul) + '" alt=""><div><h3>' + esc(k.judul) + '</h3><p class="kecil">' + esc(k.topik) + " · " + k.misi.length + ' misi</p><div><button type="button" class="tombol tombol-utama" data-a="beri:' + id + '">Tugaskan</button></div></div></div>'; }).join("") + '<button type="button" class="tombol tombol-garis" data-tutup>Tutup</button>');
+      var fase = { SD: "B", SMP: "D", "SMA/SMK": "E" }[G.jenjang] || "D";
+      var d = RK.dialog('<h2>Tambah tugas</h2><div class="k-kisi k-isian" style="grid-template-columns:1fr 1fr"><div><label for="tf">Ruang Fase</label><select id="tf">' + ["B", "C", "D", "E", "F"].map(function (f) { return '<option value="' + f + '"' + (f === fase ? " selected" : "") + ">Fase " + f + "</option>"; }).join("") + '</select></div><div><label for="tc">Cari topik</label><input id="tc" autocomplete="off" placeholder="Pythagoras"></div></div><div id="td"></div><button type="button" class="tombol tombol-garis" data-tutup>Tutup</button>');
+      function isi() {
+        var f = $("#tf", d).value, c = $("#tc", d).value.trim().toLowerCase();
+        /* pencarian menjangkau semua fase */
+        var L = Object.keys(K).map(function (id) { return K[id]; }).filter(function (k) { return c ? (k.judul + " " + k.topik).toLowerCase().indexOf(c) >= 0 : k.fase === f; });
+        $("#td", d).innerHTML = L.map(function (k) {
+          var ada = C.tugas.some(function (t) { return t.karya === k.id; });
+          return '<div class="k-tugas"><img src="/' + esc(k.sampul) + '" alt="" loading="lazy"><div><h3>' + esc(k.judul) + '</h3><p class="kecil">Fase ' + k.fase + " · " + esc(k.topik) + (k.manual ? "" : " · " + k.misi.length + " bagian") + "</p>" +
+            (k.saran ? '<p class="kecil"><b>Lengkap:</b> saran mengajar, tes awal, dan tes akhir.</p>' : k.manual ? '<p class="kecil">Murid menandai sendiri kalau sudah selesai.</p>' : "") +
+            "<div>" + (ada ? '<span class="kecil">Sudah ditugaskan</span>' : '<button type="button" class="tombol tombol-utama" data-a="beri:' + k.id + '">Tugaskan</button>') + "</div></div></div>";
+        }).join("") || '<p class="kecil">Tidak ada karya yang cocok.</p>';
+      }
+      $("#tf", d).onchange = function () { $("#tc", d).value = ""; isi(); }; $("#tc", d).oninput = isi; isi();
     },
-    beri: function (id) { RK.api("POST", kls("/tugas"), { karya: id, tes: $("#pakai-tes").checked }).then(function () { var d = $("dialog[open]"); if (d) d.close(); lihat = id; return muatKelas(); }).then(function () { RK.kabar("Tugas langsung muncul di halaman murid."); }).catch(galat); },
+    beri: function (id) { RK.api("POST", kls("/tugas"), { karya: id, tes: !!K[id].saran }).then(function () { var d = $("dialog[open]"); if (d) d.close(); lihat = id; return muatKelas(); }).then(function () { RK.kabar("Tugas langsung muncul di halaman murid."); }).catch(galat); },
     hapustugas: function (id) { RK.yakin("Hapus tugas ini?", "Semua hasil murid untuk " + K[id].judul + " di kelas ini ikut terhapus.", "Ya, hapus", function () { return RK.api("DELETE", kls("/tugas/" + id)).then(muatKelas); }); },
     murid: function (id) {
       var m = cariMurid(id), k = K[lihat], h = hasil(m, lihat), S = k.misi.map(function (_, i) { return i + 1; }).filter(function (i) { return sulit(h[i]); });
@@ -220,9 +232,9 @@
       var ada = k.misi.some(function (_, i) { return h[i + 1] && h[i + 1].catatan.length; });
       var d = RK.dialog("<div><h2>" + sebut(m) + '</h2><p class="kecil">' + esc(k.judul) + (m.anggota ? "<br>Absen " + m.anggota.join(", ") : "") + "</p></div>" +
         (T.length ? "<p>" + T.map(function (t) { return "Tes " + t.jenis + ": <b>" + t.skor + "</b>"; }).join(" · ") + "</p>" : "") +
-        "<div>" + k.misi.map(function (n, i) { var x = h[i + 1]; return '<div class="k-baris-data"><span>' + (i + 1) + ". " + esc(n) + '</span><span class="kecil">' + (!x ? "Belum" : !x.selesai ? "Sedang dikerjakan" : (x.kali > 1 ? "Pertama " + x.awal + " keliru, sekarang " + x.keliru : x.keliru ? x.keliru + " keliru" : "Tanpa keliru") + (x.dibantu ? "<br>dibantu kunci" : "") + (x.oleh ? "<br>oleh absen " + x.oleh.join(", ") : "")) + "</span></div>"; }).join("") + "</div>" +
+        "<div>" + k.misi.map(function (n, i) { var x = h[i + 1]; return '<div class="k-baris-data"><span>' + (i + 1) + ". " + esc(n) + '</span><span class="kecil">' + (!x ? "Belum" : !x.selesai ? "Sedang dikerjakan" : (x.keliru === null ? "Tuntas" : x.kali > 1 && x.awal !== null && x.awal !== x.keliru ? "Pertama " + x.awal + " keliru, sekarang " + x.keliru : x.keliru ? x.keliru + " keliru" : "Tanpa keliru") + (x.dibantu ? "<br>dibantu kunci" : "") + (x.oleh ? "<br>oleh absen " + x.oleh.join(", ") : "")) + "</span></div>"; }).join("") + "</div>" +
         (ada ? '<div class="k-tumpuk"><h3>Yang keliru terakhir kali</h3>' + k.misi.map(function (n, i) { var x = h[i + 1]; return x && x.catatan.length ? "<div><b>" + esc(n) + '</b><ul style="margin:4px 0 0;padding-left:1.2em">' + x.catatan.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul></div>" : ""; }).join("") + "</div>" : "") +
-        '<form class="k-tumpuk k-isian"><div><label for="ps">Pesan untuk ' + unit() + ' ini</label><input id="ps" maxlength="200" autocomplete="off" value="' + esc(m.pesan || (S.length ? "Coba ulangi misi " + S.join(", ") + ", ya." : "")) + '"></div><div class="k-baris"><button type="submit" class="tombol tombol-utama">Kirim pesan</button><button type="button" class="tombol tombol-garis" data-tutup>Tutup</button><button type="button" class="tombol tombol-garis k-bahaya" data-hapus>Hapus ' + unit() + '</button></div></form>');
+        '<form class="k-tumpuk k-isian"><div><label for="ps">Pesan untuk ' + unit() + ' ini</label><input id="ps" maxlength="200" autocomplete="off" value="' + esc(m.pesan || (S.length ? "Coba ulangi bagian " + S.join(", ") + ", ya." : "")) + '"></div><div class="k-baris"><button type="submit" class="tombol tombol-utama">Kirim pesan</button><button type="button" class="tombol tombol-garis" data-tutup>Tutup</button><button type="button" class="tombol tombol-garis k-bahaya" data-hapus>Hapus ' + unit() + '</button></div></form>');
       /* jangan langsung memunculkan papan ketik di HP */
       d.tabIndex = -1; d.style.outline = "none"; d.focus(); d.scrollTop = 0;
       $("form", d).onsubmit = function (e) { e.preventDefault(); var p = $("#ps", d).value; RK.api("POST", "murid/" + id + "/pesan", { pesan: p }).then(function () { m.pesan = p; d.close(); RK.kabar("Pesan muncul saat murid membuka halaman kelas."); }, galat); };

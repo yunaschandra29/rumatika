@@ -46,8 +46,8 @@
 .k-papan .k-angka b { font-size: 2.7rem; color: #FFD240; }
 .k-papan .k-angka span { color: #fff; }
 
-.k-peta { background: var(--permukaan); border: 1px solid var(--garis); border-radius: 16px; padding: 12px; }
-.k-r { display: grid; grid-template-columns: 62px repeat(var(--n), minmax(0, 1fr)); gap: 4px; align-items: center; width: 100%; padding: 3px 0; border: 0; border-radius: 8px; background: none; color: inherit; text-align: left; font: 500 .95rem var(--f-teks); }
+.k-peta { overflow-x: auto; background: var(--permukaan); border: 1px solid var(--garis); border-radius: 16px; padding: 12px; }
+.k-r { display: grid; grid-template-columns: 62px repeat(var(--n), minmax(0, 1fr)); gap: 4px; align-items: center; width: 100%; min-width: calc(62px + var(--n) * 34px); padding: 3px 0; border: 0; border-radius: 8px; background: none; color: inherit; text-align: left; font: 500 .95rem var(--f-teks); }
 button.k-r { cursor: pointer; }
 button.k-r:hover { background: var(--biru-muda); }
 .k-r i { font-style: normal; font-weight: 600; min-height: 38px; border-radius: 7px; display: grid; place-items: center; background: var(--kertas); color: var(--tinta-2); }

@@ -6,6 +6,7 @@
     RKELAS.mulai(misi)            misi dibuka (nomor mulai dari 1)
     RKELAS.salah(teks)            satu jawaban keliru; teksnya tampil di rincian guru
     RKELAS.lapor(misi, {keliru, bintang: 1..3, dibantu})   misi tuntas
+  Halaman murid juga memuat berkas ini untuk mengirim hasil karya yang dibaca lewat kelas-baca.js.
   Tidak melakukan apa pun jika murid tidak sedang masuk ke sebuah kelas.
   Hasil yang gagal terkirim disimpan di perangkat dan dikirim lagi nanti.
 */
@@ -61,11 +62,12 @@
       }
     });
   }
-  function antre(isi) {
+  function antre(isi, karya) {
     var s = baca(SESI);
-    if (!s || !s.token || !KARYA) return;
+    karya = karya || KARYA;
+    if (!s || !s.token || !karya) return;
     var a = baca(ANTRE) || [];
-    isi.karya = KARYA;
+    isi.karya = karya;
     a.push({ no: Date.now() + "-" + Math.random().toString(36).slice(2), murid: s.id, isi: isi });
     tulis(ANTRE, a.slice(-60));
     kirim();
@@ -76,6 +78,7 @@
 
   window.RKELAS = {
     kirim: kirim,
+    antre: antre,
     mulai: function (misi) { catatan = []; antre({ misi: misi }); induk("mulai", misi); },
     salah: function (t) { t = bersih(t); if (t && catatan.length < 6 && catatan.indexOf(t) < 0) catatan.push(t); },
     lapor: function (misi, h) {
