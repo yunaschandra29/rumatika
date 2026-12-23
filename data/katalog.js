@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "menara-kelereng",
+      "judul": "Menara Kelereng",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Distribusi binomial dan normal (Tingkat Lanjut): variabel acak, nilai harapan, varians, peluang binomial, fungsi kepadatan, kurva normal, nilai z, dan hampiran normal",
+      "tujuan": "MPI berupa pabrik kelereng 3D yang terancam tutup. Murid magang bersama Kinan, Damar, dan robot Pilah untuk membuktikan kepada pembeli bahwa keacakan bisa diramalkan. Lima lantai menara dituntaskan berurutan: Ruang Corong (distribusi peluang dan nilai harapan sebagai titik seimbang), Dinding Paku (seribu kelereng membentuk distribusi binomial), Ruang Pasir (variabel acak kontinu dan peluang sebagai luas), Balai Lonceng (kurva normal, nilai z, dan tabel normal baku), serta Ruang Mutu (memilih model, hampiran normal, pengendalian mutu, dan risiko). Setiap lantai memuat kartu materi yang bisa digeser, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 15 soal uji keterampilan, gim Seribu Kelereng 6 babak dengan soal acak, musik latar, serta Sertifikat Mutu, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "24 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "P(X = k) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ",
+      "url": "karya/fase-f/menara-kelereng/",
+      "sampul": "assets/img/menara-kelereng.webp",
+      "video": ""
+    },
+    {
       "id": "tiga-mercusuar",
       "judul": "Tiga Mercusuar",
       "fase": "F",

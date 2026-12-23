@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "menara-kelereng",
+   "judul": "Menara Kelereng",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "tiga-mercusuar",
    "judul": "Tiga Mercusuar",
    "jenis": "MPI",

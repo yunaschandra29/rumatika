@@ -1,5 +1,15 @@
 [
  {
+  "id": "menara-kelereng",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Menara Kelereng",
+  "topik": "Distribusi binomial dan normal (Tingkat Lanjut): variabel acak, nilai harapan, varians, peluang binomial, fungsi kepadatan, kurva normal, nilai z, dan hampiran normal",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "tiga-mercusuar",
   "fase": "F",
   "jenjang": "SMA",
