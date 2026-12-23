@@ -106,6 +106,24 @@
    "fase": "D"
   },
   {
+   "id": "rel-terakhir-ke-puncak",
+   "judul": "Rel Terakhir ke Puncak",
+   "topik": "Ragam fungsi dan pemodelan (Tingkat Lanjut)",
+   "fase": "F",
+   "url": "karya/fase-f/rel-terakhir-ke-puncak/",
+   "sampul": "assets/img/rel-terakhir-ke-puncak.webp",
+   "kunci": [
+    "rumatika:rel-terakhir-ke-puncak"
+   ],
+   "misi": [
+    "Tebing Batas",
+    "Lembah Gema",
+    "Jembatan V",
+    "Peron Bertingkat",
+    "Puncak"
+   ]
+  },
+  {
    "id": "menara-kelereng",
    "judul": "Menara Kelereng",
    "topik": "Distribusi binomial dan normal (Tingkat Lanjut)",

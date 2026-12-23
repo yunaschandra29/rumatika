@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "rel-terakhir-ke-puncak",
+   "judul": "Rel Terakhir ke Puncak",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "mekar-sampai-batas",
    "judul": "Mekar Sampai Batas",
    "jenis": "MPI",

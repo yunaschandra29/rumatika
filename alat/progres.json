@@ -1,5 +1,15 @@
 [
  {
+  "id": "rel-terakhir-ke-puncak",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Rel Terakhir ke Puncak",
+  "topik": "Ragam fungsi dan pemodelan (Tingkat Lanjut): fungsi rasional, akar, eksponensial, logaritma, nilai mutlak, tangga, piecewise, dan pemilihan model",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "mekar-sampai-batas",
   "fase": "E",
   "jenjang": "SMA",

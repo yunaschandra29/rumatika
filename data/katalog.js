@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "rel-terakhir-ke-puncak",
+      "judul": "Rel Terakhir ke Puncak",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Ragam fungsi dan pemodelan (Tingkat Lanjut): fungsi rasional, akar, eksponensial, logaritma, nilai mutlak, tangga, piecewise, dan pemilihan model",
+      "tujuan": "MPI berupa jalur kereta gunung 3D yang enam puluh tahun terbengkalai. Setiap jenis fungsi menjadi satu jenis rel: ketinggian rel mengikuti grafiknya, dan kereta berhenti kalau relnya putus atau terlalu tegak. Bersama Sekar, Bima, dan Mbah Joyo, murid menuntaskan lima stasiun: Tebing Batas (fungsi rasional, akar, dan asimtot), Lembah Gema (eksponensial, logaritma, dan skala desibel), Jembatan V (nilai mutlak dan toleransi), Peron Bertingkat (fungsi tangga, piecewise, dan tarif), serta Puncak (memilih model dari data). Setiap stasiun memuat kartu materi yang bisa digeser, ramalan sebelum kereta dijalankan, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 12 soal uji keterampilan, gim Kereta Malam 7 babak, musik latar, serta Karcis Perjalanan, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "20 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "y = a/(x − h) + k",
+      "url": "karya/fase-f/rel-terakhir-ke-puncak/",
+      "sampul": "assets/img/rel-terakhir-ke-puncak.webp",
+      "video": ""
+    },
+    {
       "id": "mekar-sampai-batas",
       "judul": "Mekar Sampai Batas",
       "fase": "E",
