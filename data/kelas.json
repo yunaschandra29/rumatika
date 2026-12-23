@@ -124,6 +124,25 @@
    ]
   },
   {
+   "id": "mekar-sampai-batas",
+   "judul": "Mekar Sampai Batas",
+   "topik": "Sistem pertidaksamaan linear dua variabel",
+   "fase": "E",
+   "url": "karya/fase-e/mekar-sampai-batas/",
+   "sampul": "assets/img/mekar-sampai-batas.webp",
+   "kunci": [
+    "rumatika:mekar-sampai-batas"
+   ],
+   "misi": [
+    "Satu Titik, Satu Rencana",
+    "Pagar dan Tali",
+    "Uji Satu Bunga",
+    "Dua Batas Bertemu",
+    "Titik Pojok",
+    "Musim Tanam"
+   ]
+  },
+  {
    "id": "menara-kelereng",
    "judul": "Menara Kelereng",
    "topik": "Distribusi binomial dan normal (Tingkat Lanjut)",
