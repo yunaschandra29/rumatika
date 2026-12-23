@@ -166,6 +166,24 @@
    ]
   },
   {
+   "id": "museum-terkunci",
+   "judul": "Museum Terkunci",
+   "topik": "Analisis data (statistika)",
+   "fase": "E",
+   "url": "karya/fase-e/museum-terkunci/",
+   "sampul": "assets/img/museum-terkunci.webp",
+   "kunci": [
+    "rumatika:museum-terkunci"
+   ],
+   "misi": [
+    "Ruang Fosil",
+    "Ruang Jembatan",
+    "Ruang Lampu",
+    "Ruang Bintang",
+    "Ruang Berita"
+   ]
+  },
+  {
    "id": "lima-lapis-angin",
    "judul": "Lima Lapis Angin",
    "topik": "Vektor pada bidang datar",

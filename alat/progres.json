@@ -1,5 +1,15 @@
 [
  {
+  "id": "museum-terkunci",
+  "fase": "E",
+  "jenjang": "SMA",
+  "jenis": "Gim",
+  "judul": "Museum Terkunci",
+  "topik": "Analisis data (statistika): kuartil, jangkauan interkuartil, pencilan, box plot, histogram, dot plot, diagram pencar, dan grafik yang menyesatkan",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "dalang-empat-angka",
   "fase": "F",
   "jenjang": "SMA",

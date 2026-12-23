@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "museum-terkunci",
+   "judul": "Museum Terkunci",
+   "jenis": "Gim",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "dalang-empat-angka",
    "judul": "Dalang Empat Angka",
    "jenis": "Gim",

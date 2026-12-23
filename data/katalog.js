@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "museum-terkunci",
+      "judul": "Museum Terkunci",
+      "fase": "E",
+      "jenis": "Gim",
+      "topik": "Analisis data (statistika): kuartil, jangkauan interkuartil, pencilan, box plot, histogram, dot plot, diagram pencar, dan grafik yang menyesatkan",
+      "tujuan": "Gim escape room 3D untuk kelompok 2 sampai 4 orang. Murid terkunci di museum karena sistem ARGUS memoles datanya. Setiap HP memegang petunjuk berbeda yang ditemukan dengan memutar benda pameran, jadi pintu hanya terbuka kalau semua anggota saling membacakan petunjuk. Ada lima ruang: Ruang Fosil (kuartil dan pencilan), Ruang Jembatan (box plot), Ruang Lampu (histogram), Ruang Bintang (diagram pencar), dan Ruang Berita (grafik menyesatkan). Setiap ruang dibuka dengan bekal materi dan satu soal cek, lalu tiga sampai empat kunci dengan petunjuk bertahap. Ruang guru menampilkan peta balapan kelompok, batas waktu, alarm tantangan kilat, dan kartu petunjuk cetak untuk kelas tanpa HP. Bisa juga dimainkan sendiri di satu layar. Dilengkapi pembahasan dan laporan belajar A4 yang bisa dicetak.",
+      "durasi": 90,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "Q₃ + 1,5 × JIK",
+      "url": "karya/fase-e/museum-terkunci/",
+      "sampul": "assets/img/museum-terkunci.webp",
+      "video": ""
+    },
+    {
       "id": "dalang-empat-angka",
       "judul": "Dalang Empat Angka",
       "fase": "F",
