@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "pasar-diskon",
+      "judul": "Pasar Diskon",
+      "fase": "C",
+      "jenis": "Gim",
+      "topik": "Persen dalam belanja: diskon, potongan dan harga bayar, membandingkan lapak, diskon ganda, dan anggaran",
+      "tujuan": "Menemani Raka dan Sari belanja kebutuhan pentas seni di pasar 3D yang bisa dijelajahi. Di setiap lapak, murid menaksir harga, menggunting pita harga sebesar diskonnya, mengisi nota, dan membayar dengan uang mainan. Lima lapak dibuka berurutan: Lapak Kain (10%, 25%, 50%), Lapak Alat Tulis (membedakan potongan dan harga bayar), Dua Lapak (diskon terbesar belum tentu termurah), Lapak Kostum (diskon ganda), dan Belanja Besar dengan anggaran Rp200.000. Petunjuk mengikuti jenis kekeliruan murid, dan nota akhir merangkum koin, bintang, serta hal yang masih sering tertukar. Tersedia Mode Tim untuk 2 sampai 4 kelompok dalam satu layar: enam ronde adu hemat dengan jawaban yang dibuka bersamaan.",
+      "durasi": 60,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "50% + 20% ≠ 70%",
+      "url": "karya/fase-c/pasar-diskon/",
+      "sampul": "assets/img/pasar-diskon.webp",
+      "ukuran": "1,6 MB",
+      "video": ""
+    },
+    {
       "id": "museum-terkunci",
       "judul": "Museum Terkunci",
       "fase": "E",

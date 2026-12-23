@@ -1,5 +1,15 @@
 [
  {
+  "id": "pasar-diskon",
+  "fase": "C",
+  "jenjang": "SD",
+  "jenis": "Gim",
+  "judul": "Pasar Diskon",
+  "topik": "Persen dalam belanja: diskon, potongan dan harga bayar, membandingkan lapak, diskon ganda, dan anggaran",
+  "status": "Tayang",
+  "catatan": "1,6 MB"
+ },
+ {
   "id": "museum-terkunci",
   "fase": "E",
   "jenjang": "SMA",

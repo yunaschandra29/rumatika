@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "pasar-diskon",
+   "judul": "Pasar Diskon",
+   "jenis": "Gim",
+   "fase": "C",
+   "siap": true
+  },
+  {
    "id": "museum-terkunci",
    "judul": "Museum Terkunci",
    "jenis": "Gim",

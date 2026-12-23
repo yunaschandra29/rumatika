@@ -1016,6 +1016,24 @@
    ]
   },
   {
+   "id": "pasar-diskon",
+   "judul": "Pasar Diskon",
+   "topik": "Persen dalam belanja: diskon dan harga bayar",
+   "fase": "C",
+   "url": "karya/fase-c/pasar-diskon/",
+   "sampul": "assets/img/pasar-diskon.webp",
+   "kunci": [
+    "rumatika:pasar-diskon"
+   ],
+   "misi": [
+    "Lapak Kain",
+    "Lapak Alat Tulis",
+    "Dua Lapak",
+    "Lapak Kostum (diskon ganda)",
+    "Belanja Besar"
+   ]
+  },
+  {
    "id": "satu-nilai-tiga-wajah",
    "judul": "Satu Nilai Tiga Wajah",
    "topik": "Hubungan pecahan, desimal, dan persen",
