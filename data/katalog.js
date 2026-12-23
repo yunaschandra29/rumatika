@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "lekuk-guci",
+      "judul": "Lekuk Guci",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Aplikasi turunan (Tingkat Lanjut): garis singgung dan normal, fungsi naik dan turun, titik stasioner, kecekungan, titik belok, sketsa kurva, kecepatan dan percepatan, serta optimasi",
+      "tujuan": "MPI di sebuah sanggar gerabah yang cetakan guci pesanannya pecah. Yang tersisa hanya catatan tentang lekuknya: di mana melebar, menyempit, dan berganti arah lengkung. Murid membaca turunan di kertas sketsa 2D, lalu kurvanya berdiri di meja putar dan berputar menjadi guci 3D. Bersama Raras, Banyu, dan Bu Warsih, murid menuntaskan enam tahap: Sudip di Dinding (garis singgung dan garis normal), Perut dan Leher (naik, turun, titik stasioner), Arah Lengkung (kecekungan dan titik belok), Sketsa Dulu (menggambar kurva dari informasi turunan), Api Tungku (kecepatan, percepatan, dan laju perubahan), serta Hemat Tanah Liat (optimasi). Setiap tahap memuat kartu materi yang bisa digeser, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 15 soal uji keterampilan, gim Guci Kembar 7 babak, musik latar, serta Catatan Sanggar, laporan belajar A4 yang bisa dicetak.",
+      "durasi": "20 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "f′(x) = 0",
+      "url": "karya/fase-f/lekuk-guci/",
+      "sampul": "assets/img/lekuk-guci.webp",
+      "video": ""
+    },
+    {
       "id": "pasar-diskon",
       "judul": "Pasar Diskon",
       "fase": "C",

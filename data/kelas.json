@@ -145,6 +145,25 @@
    ]
   },
   {
+   "id": "lekuk-guci",
+   "judul": "Lekuk Guci",
+   "topik": "Aplikasi turunan",
+   "fase": "F",
+   "url": "karya/fase-f/lekuk-guci/",
+   "sampul": "assets/img/lekuk-guci.webp",
+   "kunci": [
+    "rumatika:lekuk-guci"
+   ],
+   "misi": [
+    "Sudip di Dinding",
+    "Perut dan Leher",
+    "Arah Lengkung",
+    "Sketsa Dulu",
+    "Api Tungku",
+    "Hemat Tanah Liat"
+   ]
+  },
+  {
    "id": "dalang-empat-angka",
    "judul": "Dalang Empat Angka",
    "topik": "Matriks dan transformasi geometri",

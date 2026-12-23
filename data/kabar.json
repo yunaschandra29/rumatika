@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "lekuk-guci",
+   "judul": "Lekuk Guci",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "pasar-diskon",
    "judul": "Pasar Diskon",
    "jenis": "Gim",

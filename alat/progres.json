@@ -1,5 +1,15 @@
 [
  {
+  "id": "lekuk-guci",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Lekuk Guci",
+  "topik": "Aplikasi turunan (Tingkat Lanjut): garis singgung dan normal, fungsi naik dan turun, titik stasioner, kecekungan, titik belok, sketsa kurva, kecepatan dan percepatan, serta optimasi",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "pasar-diskon",
   "fase": "C",
   "jenjang": "SD",
