@@ -55,6 +55,15 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Domain resmi sejak Desember 2026: `rumatika.id` (dibeli di Hostinger, DNS di Cloudflare, dipasang sebagai Custom Domain di `wrangler.jsonc`). Progres siswa (localStorage), aplikasi terpasang, dan langganan notifikasi terikat pada alamat; pengguna lama di alamat workers.dev perlu memasang ulang aplikasi dan menyalakan ulang notifikasi di rumatika.id. `SITUS` ada di `alat/bagikan.py` dan `worker/kabar.js`.
 - Alamat lama workers.dev dan www.rumatika.id dialihkan ke rumatika.id oleh `worker/pindah.js` (`run_worker_first: true` di `wrangler.jsonc`). Halaman di alamat lama membawa isi localStorage ke `pindah/index.html` di rumatika.id (tanpa menimpa progres yang sudah ada; hanya diterima dari alamat lama). `/api/*` dan `/sw.js` di alamat lama tetap dilayani. Jangan hapus `pindah/`.
 
+## Mode Kelas
+- Guru masuk dengan Google di `/kelas/guru/`, murid masuk dengan kode kelas + nomor absen + PIN di `/kelas/`, rekap pemakai di `/kelas/founder/`. Server ada di `worker/kelas.js` (tabel D1 berawalan `k_`), tampilan di `assets/kelas-*.js` dan `assets/kelas.css`.
+- Jangan pernah meminta atau menyimpan nama, NISN, email, atau nomor HP murid. Setiap data baru yang disimpan wajib dicantumkan juga di `privasi/index.html`.
+- Setiap alamat API guru wajib memeriksa kepemilikan lewat `kelasMilik` atau `muridMilik`.
+- `GOOGLE_CLIENT_ID` ada di `wrangler.jsonc`. `FOUNDER_EMAIL` dipasang pemilik sebagai Secret di dasbor Cloudflare; jangan ditulis di repo ini karena repo bersifat publik.
+- Menambah karya ke Mode Kelas: (1) entri di `data/kelas.json` (misi, kekeliruan umum, dan saran sama banyaknya; `kunci` = nama localStorage progres karya itu), (2) 5 soal tes awal dan 5 soal tes akhir di `worker/kelas-soal.js`, (3) `<script src="/assets/kelas-lapor.js" data-karya="...">` di karya dan panggilan `RKELAS.mulai/salah/lapor` (contoh: `karya/fase-d/titik-temu/`).
+- Mode Kelas gratis dan tidak memuat promosi Toko.
+- `data/wilayah/` berasal dari idn-area-data 4.0.1 (ODbL); keterangan sumbernya jangan dihapus.
+
 ## Dasbor progres (wajib setiap push)
 - Rekap progres per fase ada di dasbor claude.ai "Progres Rumatika": https://claude.ai/artifact/5VDCku5v3tcXuLK2wY4u8c
 - Karya yang sudah dibuat atau direncanakan tetapi belum masuk katalog dicatat di `alat/rencana.json`. Hapus entrinya begitu karya itu masuk `data/konten/karya.json`; isi `judulAsli` jika kartu katalog masih memakai nama sementara.

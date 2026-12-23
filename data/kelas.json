@@ -1,0 +1,109 @@
+{
+ "karya": [
+  {
+   "id": "titik-temu",
+   "judul": "Titik Temu: Misi Ketua Panitia",
+   "topik": "SPLDV",
+   "jenjang": "SMP",
+   "kunci": [
+    "rumatika:titik-temu"
+   ],
+   "misi": [
+    "Dua Nota Tanpa Harga",
+    "Titik Temu Rute",
+    "Tukar Kupon",
+    "Nota Kembar",
+    "Rapat Anggaran"
+   ],
+   "keliru": [
+    "Mengira variabel mewakili bendanya, bukan harga satuannya",
+    "Mengira garis yang berimpit tidak punya titik bersama",
+    "Mengalikan sebagian suku saja saat mengganti nasi kotak dengan botol + 8.000",
+    "Mengalikan koefisien saja, bukan semua suku di kedua ruas",
+    "Menukar persamaan banyak kendaraan dengan persamaan banyak kursi"
+   ],
+   "saran": [
+    "Minta murid menulis dulu: x = harga satu pensil, y = harga satu buku. Baru setelah itu menulis persamaannya.",
+    "Bagi 2x + 2y = 14 dengan 2, lalu gambar kedua garisnya. Murid akan melihat bahwa semua titiknya sama.",
+    "Tulis 3(y + 8.000) sebagai tiga kurung yang dijumlahkan, lalu hitung bersama berapa kali 8.000 muncul.",
+    "Tempel tiga nota yang sama berdampingan. Kalau notanya tiga, total harganya juga harus tiga kali.",
+    "Beri label di setiap persamaan: “banyak kendaraan” dan “banyak kursi”."
+   ],
+   "url": "karya/fase-d/titik-temu/",
+   "sampul": "assets/img/titik-temu.webp"
+  },
+  {
+   "id": "misi-perkemahan",
+   "judul": "Misi Perkemahan: Jejak Bilangan Bulat",
+   "topik": "Bilangan bulat",
+   "jenjang": "SMP",
+   "kunci": [
+    "rumatika:misi-perkemahan"
+   ],
+   "misi": [
+    "Termometer Pos",
+    "Jalur Naik-Turun",
+    "Warung Bu Ratih",
+    "Buku Kas Regu",
+    "Lomba Cerdas Cermat",
+    "Laporan Pembina"
+   ],
+   "keliru": [
+    "Melewatkan sebagian kenaikan atau penurunan suhu",
+    "Menjumlahkan tanjakan saja dan mengabaikan turunan",
+    "Pengali hanya dikenakan pada bilangan pertama di dalam kurung",
+    "Mengira pengurangan boleh ditukar urutannya",
+    "Menganggap jawaban salah menambah skor atau tidak berpengaruh",
+    "Salah tanda pada perkalian dua bilangan negatif"
+   ],
+   "saran": [
+    "Pakai garis bilangan tegak seperti termometer, dan beri tanda setiap kartu yang sudah dihitung.",
+    "Pasangkan dulu bilangan yang berlawanan, lalu lihat kartu yang tersisa.",
+    "Hitung 6 × 19.000 dengan dua cara, lalu bandingkan hasilnya dengan 6 × 20.000 − 6 × 1.000.",
+    "Bandingkan 230.000 − 150.000 dan 150.000 − 230.000 dengan cerita uang kas.",
+    "Buat tabel tiga baris: benar, salah, dan tidak dijawab, lalu jumlahkan poinnya.",
+    "Susun pola 3 × (−2), 2 × (−2), 1 × (−2), 0 × (−2), lalu minta murid melanjutkan ke (−1) × (−2)."
+   ],
+   "url": "karya/fase-d/misi-perkemahan/",
+   "sampul": "assets/img/misi-perkemahan.webp"
+  },
+  {
+   "id": "operasi-sigap",
+   "judul": "Operasi SIGAP",
+   "topik": "Teorema Pythagoras",
+   "jenjang": "SMP",
+   "kunci": [
+    "operasiSigap_vn_v1"
+   ],
+   "misi": [
+    "Persegi di Tiga Sisi",
+    "Kucing di Atap",
+    "Tali Tenda Pengungsian",
+    "Simpul Tali 3-4-5",
+    "Tiang yang Miring?",
+    "Rute Drone Logistik",
+    "Jembatan Darurat"
+   ],
+   "keliru": [
+    "Menjumlahkan panjang kedua sisi untuk mendapat sisi miring",
+    "Salah menentukan sisi mana yang miring",
+    "Menjumlahkan kuadrat, padahal yang dicari sisi siku-siku",
+    "Mengira tiga bilangan berurutan atau berpola pasti tripel Pythagoras",
+    "Tidak membandingkan kuadrat sisi terpanjang dengan jumlah kuadrat dua sisi lainnya",
+    "Menjumlahkan jarak mendatar dan tegak sebagai jarak lurus",
+    "Berhenti setelah satu ruas, padahal soalnya dua langkah"
+   ],
+   "saran": [
+    "Gambar persegi di ketiga sisi segitiga 3-4-5 dan hitung kotaknya bersama.",
+    "Minta murid menandai sudut siku-siku dulu. Sisi miring selalu berada di depannya.",
+    "Tanyakan sebelum menghitung: yang dicari lebih panjang atau lebih pendek daripada sisi yang diketahui?",
+    "Uji 9, 12, 16 bersama: 81 + 144 = 225, sedangkan 16 × 16 = 256.",
+    "Bandingkan 81 dengan 36 + 49 untuk sisi 6, 7, 9, lalu simpulkan jenis segitiganya.",
+    "Gambar segitiga siku-siku di antara dua titik pada kertas berpetak.",
+    "Minta murid menulis rencana dua langkah sebelum menghitung."
+   ],
+   "url": "karya/fase-d/operasi-sigap/",
+   "sampul": "assets/img/operasi-sigap.webp"
+  }
+ ]
+}

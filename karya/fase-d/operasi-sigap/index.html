@@ -227,6 +227,7 @@ svg text{font-family:"Nunito","Trebuchet MS",sans-serif;font-weight:800}
  #lembarCetak .ttd div{width:45%;text-align:center}
 }
 </style>
+<script src="/assets/kelas-lapor.js" data-karya="operasi-sigap"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -1047,6 +1048,7 @@ function tampilHasil() {
   const pernah = epSelesai(n), lama = S.ep[n] || {};
   S.ep[n] = {selesai: true, bintang: Math.max(lama.bintang || 0, h.bintang), salah: h.salah, dibantu: h.dibantu, kali: (lama.kali || 0) + 1, tgl: new Date().toLocaleDateString('id-ID')};
   simpan();
+  if (window.RKELAS && VN.hasilT && !S.guru) RKELAS.lapor(n, {keliru: h.salah, bintang: h.bintang, dibantu: h.dibantu});
   const ov = $('#hasil'); latarCSS(ov, URLS['h' + n] ? 'h' + n : EPISODE[n - 1].latar);
   ov.querySelector('.tim').innerHTML = URLS['h' + n] ? '' : ['ratna', 'sinta', 'rafi', 'tika'].map((id, i) => `<img src="${spr(id, 'senang')}" style="left:${15 + i * 23}%;animation-delay:${i * .12}s" alt="">`).join('');
   const ket = h.dibantu ? 'Kunci jawaban dibuka setelah tiga percobaan. Coba lagi lain kali untuk bintang penuh!' : h.salah === 0 ? 'Benar pada percobaan pertama. Luar biasa!' : `Benar pada percobaan ke-${h.salah + 1}.`;
@@ -1096,6 +1098,7 @@ function animasi(dur, f, lalu) { const t0 = performance.now(); (function lp(t) {
 
 let TS = null; // status tantangan aktif
 function mulaiTantangan(n, selesai) {
+  if (window.RKELAS && !S.guru) RKELAS.mulai(n);
   const T = TANTANGAN[n], area = $('#areaSvg'), jawab = $('#jawabT'), umpan = $('#umpanT');
   $('#tantangan').classList.add('aktif'); SFX.kertas();
   $('#judulT').textContent = T.judul; area.innerHTML = ''; jawab.innerHTML = ''; $('#kesempatan').innerHTML = '';
@@ -1142,6 +1145,7 @@ function mulaiTantangan(n, selesai) {
         akhir({bintang: 3 - salah, salah, dibantu: false}); return;
       }
       salah++; titik(); SFX.salah();
+      if (window.RKELAS) RKELAS.salah(r.pesan || (H.tipe === 'angka' ? 'Menjawab ' + v : 'Jawaban belum tepat'));
       if (salah === 1) api.info(r.pesan || 'Belum tepat. Periksa lagi langkahmu, lalu coba sekali lagi.', 'no');
       else if (salah === 2) api.info((r.pesan ? r.pesan + '<br>' : '') + '<b>Petunjuk Bu Ratna:</b> ' + md(H.petunjuk), 'info');
       else {

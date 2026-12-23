@@ -7,10 +7,12 @@
   POST /api/main  {"id": ...}  tambah 1 permainan untuk karya tersebut
   GET  /api/statistik          baca semua angka
   /api/kabar/*                 notifikasi konten baru, lihat worker/kabar.js
+  /api/kelas/*                 Mode Kelas, lihat worker/kelas.js
 */
 
 import { tanganiKabar, periksaKontenBaru } from "./kabar.js";
 import { alihkan } from "./pindah.js";
+import { tanganiKelas, bersihkanKelas } from "./kelas.js";
 
 const SKEMA = "CREATE TABLE IF NOT EXISTS hitungan (kunci TEXT PRIMARY KEY, jumlah INTEGER NOT NULL DEFAULT 0)";
 const TAMBAH = "INSERT INTO hitungan (kunci, jumlah) VALUES (?1, 1) ON CONFLICT(kunci) DO UPDATE SET jumlah = jumlah + 1";
@@ -83,6 +85,8 @@ export default {
     if (pengalihan) return pengalihan;
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
+    if (url.pathname.startsWith("/api/kelas/")) return tanganiKelas(request, env, url);
+
     if (url.pathname.startsWith("/api/kabar/")) {
       try {
         return await tanganiKabar(request, env, url);
@@ -125,5 +129,8 @@ export default {
   /* Cron Trigger (lihat wrangler.jsonc): periksa konten baru dan kirim notifikasi. */
   async scheduled(event, env, ctx) {
     ctx.waitUntil(periksaKontenBaru(env).then((h) => console.log("kabar", JSON.stringify(h))));
+    // sekali sehari (02.00 WIB): hapus sesi kedaluwarsa dan kelas yang tidak aktif 12 bulan
+    const w = new Date(event.scheduledTime);
+    if (w.getUTCHours() === 19 && w.getUTCMinutes() < 10) ctx.waitUntil(bersihkanKelas(env));
   }
 };

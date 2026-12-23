@@ -651,6 +651,7 @@ body{
 .kg-teks{font-family:var(--f-naskah);font-size:calc(var(--u)*1.85);line-height:1.35;color:#DCE9EA;margin-top:calc(var(--u)*.3)}
 .modal.kg{max-width:calc(var(--w)*90)}
 </style>
+<script src="/assets/kelas-lapor.js" data-karya="misi-perkemahan"></script>
 </head>
 <body>
 
@@ -1941,7 +1942,17 @@ var JEJAK = [
   "M74,72 C80,79 85,46 88,30"
 ];
 
-function tandaiSelesai(k){ if (S.selesai.indexOf(k) < 0) { S.selesai.push(k); S.baruUsai = k; } }
+function tandaiSelesai(k){
+  if (S.selesai.indexOf(k) < 0) { S.selesai.push(k); S.baruUsai = k; }
+  if (window.RKELAS){ var w = (S.kelasKeliru || {})[k] || 0; RKELAS.lapor(k, { keliru: w, bintang: w === 0 ? 3 : w <= 2 ? 2 : 1 }); }
+}
+/* Mode Kelas: hitungan keliru per pos ikut tersimpan bersama progres */
+function catatKeliru(babak, teks){
+  var k = +String(babak).replace(/\D/g, "");
+  if (!k) return;
+  S.kelasKeliru = S.kelasKeliru || {}; S.kelasKeliru[k] = (S.kelasKeliru[k] || 0) + 1;
+  if (window.RKELAS) RKELAS.salah(teks);
+}
 function posTerbuka(n){
   return S.semuaTerbuka || n === 1 || S.selesai.indexOf(n - 1) >= 0 || S.selesai.indexOf(n) >= 0;
 }
@@ -2100,7 +2111,7 @@ function pergiInti(id, langsungPilihan){
       ]},
       function(){ pergi("b4b"); },
       function(jejak, nilaiMinus, ulangi){
-        S.salah++;
+        S.salah++; catatKeliru("Babak 4", "Urutan kas " + jejak + " membuat saldo minus");
         akibatModal({
           judul: "Buku Kas Diperiksa",
           teks: "Urutan " + jejak + " membuat saldo turun sampai " + Arp(nilaiMinus) +
@@ -2170,7 +2181,7 @@ function pilih(n, p){
     setTimeout(function(){ pergi(p.next); }, 380);
   } else {
     Bunyi.salah();
-    S.salah++;
+    S.salah++; catatKeliru(n.babak, "Memilih: " + teksBersih + (p.detail ? " (" + p.detail + ")" : ""));
     akibatModal(p.akibat, function(){ pergi(S.simpul, true); }, "Kembali dan hitung ulang");
   }
 }
@@ -2299,6 +2310,8 @@ function gambarPeta(){
       t.addEventListener("click", function(){
         Bunyi.gerbang();
         Catatan.tulis("Peta", "peta", "membuka Pos " + o.n, o.nama);
+        if (S.kelasKeliru) S.kelasKeliru[o.n] = 0;
+        if (window.RKELAS) RKELAS.mulai(o.n);
         pergi(o.mulai);
       });
     } else {

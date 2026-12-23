@@ -27,6 +27,15 @@
     { "pattern": "rumatika.id", "custom_domain": true },
     { "pattern": "www.rumatika.id", "custom_domain": true }
   ],
+  // Mode Kelas (worker/kelas.js). Client ID Google memang bersifat publik; Client Secret tidak dipakai.
+  // FOUNDER_EMAIL (pembuka Dasbor Founder) dipasang sebagai Secret di dasbor Cloudflare, tidak ditulis di repo publik ini.
+  "vars": {
+    "GOOGLE_CLIENT_ID": "161584858780-nant2crpe8rg8tb119g578igerobrhra.apps.googleusercontent.com"
+  },
+  // Batas percobaan masuk murid per alamat jaringan; longgar karena satu sekolah bisa berbagi satu alamat.
+  "ratelimits": [
+    { "name": "BATAS_MASUK", "namespace_id": "4701", "simple": { "limit": 150, "period": 60 } }
+  ],
   "triggers": { "crons": ["*/10 * * * *"] },
   "observability": { "enabled": true }
 }

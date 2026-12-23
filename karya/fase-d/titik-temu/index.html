@@ -192,6 +192,7 @@ table.rk th{color:var(--kuning)}
  #cetak small{font-size:8pt;color:#555}
 }
 </style>
+<script src="/assets/kelas-lapor.js" data-karya="titik-temu"></script>
 </head>
 <body>
 <div id="rotasi">Putar perangkatmu ke posisi mendatar untuk bermain 🔄</div>
@@ -461,6 +462,7 @@ let RUN = null, ITEM = null;
 function mulaiEp(i){
   RUN = { i, step:0, tries:0, wrong:0, keys:0, t0:Date.now() };
   st.ep[i].sesi++; simpan();
+  if (window.RKELAS) RKELAS.mulai(i + 1);
   $('#transTks').textContent = 'Menuju: ' + EP[i].tempat + '…';
   ke('transisi'); AU.sfx('kapur');
   setTimeout(() => adegan(EP[i].bg, EP[i].intro, () => bukaKerja(i)), 1500);
@@ -491,6 +493,7 @@ function cek(benar, o){
     return;
   }
   ITEM.w++; RUN.wrong++; AU.sfx('salah'); pose('N2', 'D1');
+  if (window.RKELAS) RKELAS.salah('Langkah ' + RUN.step + ': ' + (o.salah || 'jawaban belum tepat'));
   if (ITEM.w === 1) umpan('D2', 'salah', `<b>Hmm, belum tepat.</b>${o.salah || 'Periksa lagi langkahmu, lalu coba sekali lagi.'}`, [['Coba lagi', tutupUmpan]]);
   else if (ITEM.w === 2) umpan('H2', 'salah', `<b>Petunjuk Pak Hadi</b>${o.petunjuk}`, [['Coba lagi', tutupUmpan]]);
   else { RUN.keys++; ITEM.kunci = true; umpan('H1', 'salah', `<b>Kunci jawaban</b>${o.kunci}`, [['Mengerti, lanjut ▶', () => { o.tampilKunci && o.tampilKunci(); (o.lanjutKunci || o.lanjut || langkahBerikut)(); }]]); }
@@ -803,6 +806,7 @@ function bintangDari(w){ return w <= 1 ? 3 : w <= 3 ? 2 : 1; }
 function selesaiEp(){
   const i = RUN.i, e = st.ep[i], b = bintangDari(RUN.wrong), pertama = !e.done;
   st.pos = null; e.done = true; e.stars = Math.max(e.stars, b); e.tries = RUN.tries; e.wrong = RUN.wrong; e.keys = RUN.keys; e.t = Date.now(); simpan();
+  if (window.RKELAS) RKELAS.lapor(i + 1, { keliru:RUN.wrong, bintang:b, dibantu:RUN.keys > 0 });
   adegan(EP[i].bg, EP[i].outro, () => {
     AU.sfx('fanfare');
     $('#slBg').src = ASET[EP[i].bg];
