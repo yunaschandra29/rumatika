@@ -11,7 +11,7 @@
     k_guru   identitas Google dan biodata, dibuat hanya setelah guru menyetujui Kebijakan Privasi
     k_sesi   sidik (SHA-256) token sesi, bukan tokennya
     k_kelas, k_tugas, k_murid, k_hasil, k_tes
-    k_balon, k_balon_jawab   gim pembuka Balon Kelas, lihat worker/balon.js
+    k_balon, k_balon_jawab   gim pembuka Balap Kelas, lihat worker/balon.js
     k_aktif  bulan + sidik murid, tanpa identitas; dipakai untuk hitungan pemakai dan tetap ada
              setelah kelas dihapus (garam sidiknya ikut terhapus bersama kelas)
 
@@ -22,7 +22,7 @@
 */
 import KELAS from "../data/kelas.json";
 import { SOAL } from "./kelas-soal.js";
-import { SKEMA_BALON, balonAktif, balonGuru, balonMurid, hapusBalonKelas } from "./balon.js";
+import { SKEMA_BALON, balonAktif, balonUntuk, balonGuru, balonMurid, hapusBalonKelas } from "./balon.js";
 
 const KARYA = new Map(KELAS.karya.map((k) => [k.id, k]));
 const VERSI_PRIVASI = "2026-12-23";
@@ -421,6 +421,9 @@ async function muridApi(metode, jalur, request, env, url) {
     const kode = teks(d.kode, 20).toUpperCase().replace(/\s*-\s*|\s+/g, "-");
     const k = await db.prepare("SELECT id, nama, kode, terbuka, mode, garam FROM k_kelas WHERE kode = ?1").bind(kode).first();
     if (!k) tolak(404, "Kode kelas itu tidak ditemukan. Periksa lagi hurufnya.");
+    // selama gim pembuka berjalan, cara masuk mengikuti pilihan guru untuk gim itu
+    const gim = await balonAktif(db, k.id);
+    if (gim) k.mode = gim.mode;
     const kel = k.mode === "kelompok";
     if (d.nomor === undefined && d.kelompok === undefined) {
       const K = kel ? await semua(db.prepare("SELECT nomor, anggota, pin IS NULL AS baru FROM k_murid WHERE kelas = ?1 AND anggota IS NOT NULL ORDER BY nomor").bind(k.id)) : [];
@@ -465,9 +468,9 @@ async function muridApi(metode, jalur, request, env, url) {
       semua(db.prepare("SELECT karya, jenis, skor FROM k_tes WHERE murid = ?1").bind(m.id))
     ]);
     const kelompok = m.anggota ? { nomor: m.nomor - KELOMPOK, anggota: daftar(m.anggota), hadir: m.hadirTanggal === hariIni() ? daftar(m.hadir) : null } : null;
-    return json({ nomor: m.nomor, kelompok, kelas: { nama: m.nama, kode: m.kode, jeda: m.jeda }, balon: await balonAktif(db, m.kelas), pesan: m.pesan, tugas, hasil, tes });
+    return json({ nomor: m.nomor, kelompok, kelas: { nama: m.nama, kode: m.kode, jeda: m.jeda, mode: m.mode }, ...(await balonUntuk(db, m)), pesan: m.pesan, tugas, hasil, tes });
   }
-  if (metode === "GET" && a === "jeda") return json({ jeda: m.jeda, balon: await balonAktif(db, m.kelas) });
+  if (metode === "GET" && a === "jeda") return json({ jeda: m.jeda, ...(await balonUntuk(db, m)) });
   if (a === "balon") {
     const r = await balonMurid(db, m, metode, jalur[1], () => isi(request), () => catatAktif(db, kls, m), { json, tolak, bulat });
     if (r) return r;

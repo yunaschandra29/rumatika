@@ -1,5 +1,5 @@
 /*
-  RUMATIKA — bank soal Balon Kelas (gim pembuka di Mode Kelas)
+  RUMATIKA — bank soal Balap Kelas (gim pembuka di Mode Kelas)
   Setiap bab berisi 5 pembuat soal; angkanya diacak setiap kali gim disiapkan.
   Bentuk pembuat soal: () => [pertanyaan, jawaban benar, alasan singkat, [[pilihan keliru, kekeliruan yang mungkin terjadi] x3]]
   Urutan bab mengikuti Buku Murid Fase D. Disimpan di worker supaya kuncinya tidak terkirim ke murid.
