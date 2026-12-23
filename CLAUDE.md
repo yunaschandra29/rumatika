@@ -68,6 +68,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Mode Kelas gratis dan tidak memuat promosi Toko.
 - `/kelas/` membuka gerbang dua pintu (guru atau murid); `/kelas/#murid` langsung ke isian kode, dan `/kelas/#KODE-123` (dari QR) langsung ke kelasnya. Gambar pintu dan papan masuk dipakai bersama lewat `RK.pintu` dan `RK.ruang` di `assets/kelas-umum.js`.
 - Menu "Kelas" dan blok `#mode-kelas` di beranda bertanda "Uji coba" (keputusan pemilik, 23 Desember 2026). Tandanya ada di bagian akhir `assets/site.css` (`::after` pada menu) dan `.tanda-uji` di `index.html`; hapus keduanya bila masa uji selesai.
+- Menu utama (`nav.menu`) juga ditulis langsung di `kelas/`, `kelas/guru/`, `kelas/founder/`, dan `privasi/`; bila menu di `index.html` berubah, samakan di keempatnya.
 - `data/wilayah/` berasal dari idn-area-data 4.0.1 (ODbL); keterangan sumbernya jangan dihapus.
 
 ## Dasbor progres (wajib setiap push)
