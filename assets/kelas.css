@@ -116,3 +116,19 @@ button.k-r:hover { background: var(--biru-muda); }
 .k-teks ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .k-teks table { width: 100%; border-collapse: collapse; }
 .k-teks :is(th, td) { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--garis); }
+
+/* mode kelompok */
+.k-hadir { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.k-kel { display: grid; gap: 12px; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.k-kel div { background: #183A8C; border-radius: 14px; padding: 14px; display: grid; gap: 4px; }
+.k-kel b { font: 800 1.5rem/1.1 var(--f-tampil); color: #FFD240; }
+.k-kel span { font-size: 1.35rem; font-weight: 600; }
+.k-peran { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 14px; background: rgba(6, 14, 36, .82); overflow: auto; }
+.k-peran > div { width: min(440px, 100%); background: #2554D6; color: #fff; border-radius: 20px; padding: 20px; display: grid; gap: 10px; }
+.k-peran h2 { margin: 0; font: 800 1.6rem/1.1 var(--f-tampil); }
+.k-peran p { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid #5B82EA; }
+.k-peran p b { flex: none; font: 800 1.5rem/1 var(--f-tampil); color: #FFD240; }
+.k-peran small { font-size: .9rem; }
+.k-jeda { position: fixed; inset: 0; z-index: 80; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: #2554D6; color: #fff; }
+.k-jeda h2 { margin: 0; font: 800 clamp(2.4rem, 12vw, 4.5rem)/1 var(--f-tampil); color: #FFD240; }
+.k-jeda p { margin: 0; font-size: 1.2rem; max-width: 34ch; }

@@ -3,12 +3,16 @@
   Guru masuk dengan Google, membuat kelas berkode, memberi tugas, dan melihat hasil per misi.
   Murid masuk dengan kode kelas + nomor absen + PIN; nama, NISN, dan email murid tidak pernah diminta.
 
+  Mode kelompok (k_kelas.mode = 'kelompok'): satu gawai dipakai satu kelompok. Kelompok disimpan sebagai
+  baris k_murid dengan nomor 101, 102, ... (kelompok 1, 2, ...) dan daftar nomor absen di kolom anggota.
+  Kolom hadir = anggota yang ikut hari itu; k_hasil.oleh = anggota yang ikut saat misi dituntaskan.
+
   Yang disimpan di D1 (tabel k_*):
     k_guru   identitas Google dan biodata, dibuat hanya setelah guru menyetujui Kebijakan Privasi
     k_sesi   sidik (SHA-256) token sesi, bukan tokennya
     k_kelas, k_tugas, k_murid, k_hasil, k_tes
-    k_aktif  bulan + id acak murid, tanpa identitas; dipakai untuk hitungan pemakai dan tetap ada
-             setelah kelas dihapus
+    k_aktif  bulan + sidik murid, tanpa identitas; dipakai untuk hitungan pemakai dan tetap ada
+             setelah kelas dihapus (garam sidiknya ikut terhapus bersama kelas)
 
   Aturan penting:
   - Setiap permintaan guru hanya boleh menyentuh kelas miliknya (lihat kelasMilik dan muridMilik).
@@ -25,16 +29,18 @@ const JENJANG = ["SD", "SMP", "SMA/SMK"];
 const KATA = ["TENDA", "POLA", "SUDUT", "KOMPAS", "BINTANG", "JEJAK", "LAYAR", "PETA", "RAKIT", "MENARA", "LENTERA", "PERAHU", "KINCIR", "GARIS", "KUBUS", "BALOK", "PRISMA", "LIMAS", "GRAFIK", "TITIK", "BUSUR", "SKALA", "RASIO", "PELITA", "SAMPAN", "TANGGA", "JEMBATAN", "PASAR", "TAMAN", "BUKIT", "SUNGAI", "PANTAI", "AWAN", "HUJAN", "PELANGI", "MATAHARI", "BULAN", "KOMET", "ROKET", "ORBIT"];
 const HARI = 86400000;
 const MAKS_PIN = 5;
+const MAKS_ABSEN = 60, MAKS_KELOMPOK = 20, KELOMPOK = 100;
+const MODE = ["sendiri", "kelompok"];
 
 const SKEMA = [
   "CREATE TABLE IF NOT EXISTS k_guru (id TEXT PRIMARY KEY, sub TEXT NOT NULL UNIQUE, email TEXT NOT NULL, nama TEXT NOT NULL, usia TEXT NOT NULL, unit TEXT NOT NULL, jenjang TEXT NOT NULL, prov TEXT NOT NULL, kab TEXT NOT NULL, kec TEXT NOT NULL, setuju TEXT NOT NULL, dibuat INTEGER NOT NULL)",
   "CREATE TABLE IF NOT EXISTS k_sesi (token TEXT PRIMARY KEY, jenis TEXT NOT NULL, ref TEXT NOT NULL, data TEXT, habis INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS k_sesi_ref ON k_sesi (ref)",
-  "CREATE TABLE IF NOT EXISTS k_kelas (id TEXT PRIMARY KEY, guru TEXT NOT NULL, nama TEXT NOT NULL, kode TEXT NOT NULL UNIQUE, terbuka INTEGER NOT NULL DEFAULT 1, dibuat INTEGER NOT NULL, aktif INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS k_kelas (id TEXT PRIMARY KEY, guru TEXT NOT NULL, nama TEXT NOT NULL, kode TEXT NOT NULL UNIQUE, terbuka INTEGER NOT NULL DEFAULT 1, mode TEXT NOT NULL DEFAULT 'sendiri', jeda INTEGER NOT NULL DEFAULT 0, garam TEXT NOT NULL, dibuat INTEGER NOT NULL, aktif INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS k_kelas_guru ON k_kelas (guru)",
   "CREATE TABLE IF NOT EXISTS k_tugas (kelas TEXT NOT NULL, karya TEXT NOT NULL, tes INTEGER NOT NULL DEFAULT 0, dibuat INTEGER NOT NULL, PRIMARY KEY (kelas, karya))",
-  "CREATE TABLE IF NOT EXISTS k_murid (id TEXT PRIMARY KEY, kelas TEXT NOT NULL, nomor INTEGER NOT NULL, garam TEXT NOT NULL, pin TEXT, gagal INTEGER NOT NULL DEFAULT 0, kunci INTEGER NOT NULL DEFAULT 0, pesan TEXT, dibuat INTEGER NOT NULL, UNIQUE (kelas, nomor))",
-  "CREATE TABLE IF NOT EXISTS k_hasil (murid TEXT NOT NULL, karya TEXT NOT NULL, misi INTEGER NOT NULL, selesai INTEGER NOT NULL DEFAULT 0, awal INTEGER, keliru INTEGER, bintang INTEGER, dibantu INTEGER NOT NULL DEFAULT 0, kali INTEGER NOT NULL DEFAULT 0, catatan TEXT, waktu INTEGER NOT NULL, PRIMARY KEY (murid, karya, misi))",
+  "CREATE TABLE IF NOT EXISTS k_murid (id TEXT PRIMARY KEY, kelas TEXT NOT NULL, nomor INTEGER NOT NULL, garam TEXT NOT NULL, pin TEXT, gagal INTEGER NOT NULL DEFAULT 0, kunci INTEGER NOT NULL DEFAULT 0, pesan TEXT, anggota TEXT, hadir TEXT, hadirTanggal TEXT, dibuat INTEGER NOT NULL, UNIQUE (kelas, nomor))",
+  "CREATE TABLE IF NOT EXISTS k_hasil (murid TEXT NOT NULL, karya TEXT NOT NULL, misi INTEGER NOT NULL, selesai INTEGER NOT NULL DEFAULT 0, awal INTEGER, keliru INTEGER, bintang INTEGER, dibantu INTEGER NOT NULL DEFAULT 0, kali INTEGER NOT NULL DEFAULT 0, catatan TEXT, oleh TEXT, waktu INTEGER NOT NULL, PRIMARY KEY (murid, karya, misi))",
   "CREATE TABLE IF NOT EXISTS k_tes (murid TEXT NOT NULL, karya TEXT NOT NULL, jenis TEXT NOT NULL, jawaban TEXT NOT NULL, skor INTEGER NOT NULL, waktu INTEGER NOT NULL, PRIMARY KEY (murid, karya, jenis))",
   "CREATE TABLE IF NOT EXISTS k_aktif (bulan TEXT NOT NULL, murid TEXT NOT NULL, kelas TEXT NOT NULL, PRIMARY KEY (bulan, murid))"
 ];
@@ -61,9 +67,12 @@ function json(data, status = 200, kepala = {}) {
 const heks = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 const acak = (n = 16) => heks(crypto.getRandomValues(new Uint8Array(n)));
 const sidik = async (s) => heks(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
-const bulanIni = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 7);
+const hariIni = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 const teks = (v, maks) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, maks);
 const bulat = (v, min, maks) => (Number.isInteger(v) && v >= min && v <= maks ? v : null);
+const daftar = (t) => (t ? JSON.parse(t) : null);
+/* daftar nomor absen yang sah, urut dan tanpa kembar */
+const nomorAbsen = (a) => [...new Set((Array.isArray(a) ? a : []).map((x) => bulat(x, 1, MAKS_ABSEN)))].filter(Boolean).sort((x, y) => x - y);
 
 async function isi(request) {
   const t = await request.text();
@@ -138,7 +147,7 @@ async function muridMasuk(request, env) {
   const t = (/^Bearer ([0-9a-f]{64})$/.exec(request.headers.get("authorization") || "") || [])[1];
   const s = await bacaSesi(env.DB, t);
   if (!s || s.jenis !== "murid") tolak(401, "Masuk ke kelas dulu.");
-  const m = await env.DB.prepare("SELECT m.id, m.nomor, m.pesan, m.kelas, k.nama, k.kode FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE m.id = ?1").bind(s.ref).first();
+  const m = await env.DB.prepare("SELECT m.id, m.nomor, m.pesan, m.kelas, m.anggota, m.hadir, m.hadirTanggal, k.nama, k.kode, k.mode, k.jeda, k.garam FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE m.id = ?1").bind(s.ref).first();
   if (!m) tolak(401, "Kelas ini sudah tidak ada.");
   m.sesi = s.token;
   return m;
@@ -188,10 +197,15 @@ async function cekBiodata(d, env, url) {
   return g;
 }
 
-const catatAktif = (db, m, kelas) => [
-  db.prepare("INSERT OR IGNORE INTO k_aktif (bulan, murid, kelas) VALUES (?1, ?2, ?3)").bind(bulanIni(), m, kelas),
-  db.prepare("UPDATE k_kelas SET aktif = ?1 WHERE id = ?2").bind(Date.now(), kelas)
-];
+/* m: { nomor, anggota?, hadir? }. Tiap murid dihitung sekali per bulan, baik bermain sendiri maupun berkelompok. */
+async function catatAktif(db, k, m) {
+  const nomor = daftar(m.hadir) || daftar(m.anggota) || [m.nomor];
+  const s = await Promise.all(nomor.map((n) => sidik(k.garam + ":" + n)));
+  return [
+    db.prepare("INSERT OR IGNORE INTO k_aktif (bulan, murid, kelas) SELECT ?1, value, ?2 FROM json_each(?3)").bind(hariIni().slice(0, 7), k.id, JSON.stringify(s.map((x) => x.slice(0, 32)))),
+    db.prepare("UPDATE k_kelas SET aktif = ?1 WHERE id = ?2").bind(Date.now(), k.id)
+  ];
+}
 const semua = async (p) => (await p.all()).results;
 
 /* ---------- alamat ---------- */
@@ -259,7 +273,7 @@ async function guruApi(metode, jalur, request, env, url) {
   if (a === "founder" && metode === "GET") {
     if (!founder(env, g)) tolak(403, "Halaman ini khusus Founder.");
     const [guru, tugas, bulan, total, misi, tes] = await Promise.all([
-      semua(db.prepare("SELECT g.id, g.nama, g.unit, g.jenjang, g.usia, g.prov, g.kab, g.kec, g.dibuat, (SELECT COUNT(*) FROM k_kelas k WHERE k.guru = g.id) AS kelas, (SELECT COUNT(*) FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE k.guru = g.id) AS murid FROM k_guru g ORDER BY g.dibuat DESC")),
+      semua(db.prepare("SELECT g.id, g.nama, g.unit, g.jenjang, g.usia, g.prov, g.kab, g.kec, g.dibuat, (SELECT COUNT(*) FROM k_kelas k WHERE k.guru = g.id) AS kelas, (SELECT COUNT(*) FROM (SELECT m.kelas, m.nomor AS n FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE k.guru = g.id AND m.anggota IS NULL UNION SELECT m.kelas, j.value FROM k_murid m JOIN k_kelas k ON k.id = m.kelas, json_each(m.anggota) j WHERE k.guru = g.id AND m.pin IS NOT NULL)) AS murid FROM k_guru g ORDER BY g.dibuat DESC")),
       semua(db.prepare("SELECT DISTINCT k.guru, t.karya FROM k_tugas t JOIN k_kelas k ON k.id = t.kelas")),
       semua(db.prepare("SELECT bulan, COUNT(*) AS murid FROM k_aktif GROUP BY bulan ORDER BY bulan DESC LIMIT 12")),
       db.prepare("SELECT COUNT(DISTINCT murid) AS murid, COUNT(DISTINCT kelas) AS kelas FROM k_aktif").first(),
@@ -273,19 +287,21 @@ async function guruApi(metode, jalur, request, env, url) {
 
   if (a === "kelas" && !id) {
     if (metode === "GET") {
-      return json({ kelas: await semua(db.prepare("SELECT k.id, k.nama, k.kode, k.terbuka, (SELECT COUNT(*) FROM k_murid m WHERE m.kelas = k.id) AS murid FROM k_kelas k WHERE k.guru = ?1 ORDER BY k.dibuat DESC").bind(g.id)) });
+      return json({ kelas: await semua(db.prepare("SELECT k.id, k.nama, k.kode FROM k_kelas k WHERE k.guru = ?1 ORDER BY k.dibuat DESC").bind(g.id)) });
     }
     if (metode === "POST") {
       const d = await isi(request);
       const nama = teks(d.nama, 40) || tolak(400, "Isi nama kelasnya.");
+      const mode = d.mode === undefined ? "sendiri" : d.mode;
+      if (!MODE.includes(mode)) tolak(400, "Pilih cara bermainnya.");
       if (d.izin !== true) tolak(400, "Pastikan izin orang tua atau wali sudah diminta.");
       const n = await db.prepare("SELECT COUNT(*) AS n FROM k_kelas WHERE guru = ?1").bind(g.id).first();
       if (n.n >= 40) tolak(400, "Batas 40 kelas sudah tercapai. Hapus kelas lama dulu.");
       const r = crypto.getRandomValues(new Uint32Array(20));
       for (let i = 0; i < 20; i += 2) {
         const kode = KATA[r[i] % KATA.length] + "-" + (100 + (r[i + 1] % 900));
-        const k = { id: acak(), nama, kode, terbuka: 1, murid: 0 };
-        const h = await db.prepare("INSERT INTO k_kelas (id, guru, nama, kode, dibuat, aktif) VALUES (?1, ?2, ?3, ?4, ?5, ?5) ON CONFLICT(kode) DO NOTHING").bind(k.id, g.id, nama, kode, Date.now()).run();
+        const k = { id: acak(), nama, kode, mode };
+        const h = await db.prepare("INSERT INTO k_kelas (id, guru, nama, kode, mode, garam, dibuat, aktif) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7) ON CONFLICT(kode) DO NOTHING").bind(k.id, g.id, nama, kode, mode, acak(), Date.now()).run();
         if (h.meta.changes) return json({ kelas: k }, 201);
       }
       tolak(503, "Kode kelas belum berhasil dibuat. Coba lagi.");
@@ -297,17 +313,39 @@ async function guruApi(metode, jalur, request, env, url) {
     if (metode === "GET" && !b) {
       const [tugas, murid, hasil, tes] = await Promise.all([
         semua(db.prepare("SELECT karya, tes FROM k_tugas WHERE kelas = ?1 ORDER BY dibuat").bind(k.id)),
-        semua(db.prepare("SELECT id, nomor, pesan, pin IS NULL AS pinKosong FROM k_murid WHERE kelas = ?1 ORDER BY nomor").bind(k.id)),
-        semua(db.prepare("SELECT h.murid, h.karya, h.misi, h.selesai, h.awal, h.keliru, h.bintang, h.dibantu, h.kali, h.catatan FROM k_hasil h JOIN k_murid m ON m.id = h.murid WHERE m.kelas = ?1").bind(k.id)),
+        semua(db.prepare("SELECT id, nomor, pesan, anggota, hadir, hadirTanggal, pin IS NULL AS pinKosong FROM k_murid WHERE kelas = ?1 ORDER BY nomor").bind(k.id)),
+        semua(db.prepare("SELECT h.murid, h.karya, h.misi, h.selesai, h.awal, h.keliru, h.bintang, h.dibantu, h.kali, h.catatan, h.oleh FROM k_hasil h JOIN k_murid m ON m.id = h.murid WHERE m.kelas = ?1").bind(k.id)),
         semua(db.prepare("SELECT t.murid, t.karya, t.jenis, t.skor FROM k_tes t JOIN k_murid m ON m.id = t.murid WHERE m.kelas = ?1").bind(k.id))
       ]);
-      return json({ kelas: { id: k.id, nama: k.nama, kode: k.kode, terbuka: k.terbuka }, tugas, murid, hasil: hasil.map((h) => ({ ...h, catatan: h.catatan ? JSON.parse(h.catatan) : [] })), tes });
+      return json({
+        kelas: { id: k.id, nama: k.nama, kode: k.kode, terbuka: k.terbuka, mode: k.mode, jeda: k.jeda }, tugas,
+        murid: murid.map((m) => ({ ...m, anggota: daftar(m.anggota), hadir: daftar(m.hadir) })),
+        hasil: hasil.map((h) => ({ ...h, catatan: daftar(h.catatan) || [], oleh: daftar(h.oleh) })), tes
+      });
     }
     if (metode === "PATCH" && !b) {
       const d = await isi(request);
       const nama = d.nama === undefined ? k.nama : teks(d.nama, 40) || tolak(400, "Isi nama kelasnya.");
       const buka = d.terbuka === undefined ? k.terbuka : d.terbuka ? 1 : 0;
-      await db.prepare("UPDATE k_kelas SET nama = ?1, terbuka = ?2 WHERE id = ?3").bind(nama, buka, k.id).run();
+      const mode = d.mode === undefined ? k.mode : d.mode;
+      if (!MODE.includes(mode)) tolak(400, "Pilih cara bermainnya.");
+      const jeda = d.jeda === undefined ? k.jeda : d.jeda ? 1 : 0;
+      await db.prepare("UPDATE k_kelas SET nama = ?1, terbuka = ?2, mode = ?3, jeda = ?4 WHERE id = ?5").bind(nama, buka, mode, jeda, k.id).run();
+      return json({ ok: true });
+    }
+    if (metode === "PUT" && b === "kelompok") {
+      const d = await isi(request);
+      const K = (Array.isArray(d.kelompok) ? d.kelompok : []).map(nomorAbsen);
+      if (!K.length || K.length > MAKS_KELOMPOK) tolak(400, `Buat 1 sampai ${MAKS_KELOMPOK} kelompok.`);
+      if (K.some((x) => !x.length)) tolak(400, "Ada kelompok yang masih kosong.");
+      const rata = K.flat();
+      if (new Set(rata).size !== rata.length) tolak(400, "Ada nomor absen yang masuk ke dua kelompok.");
+      // kelompok yang tidak dipakai lagi dihapus beserta hasilnya (guru sudah diperingatkan di layar)
+      const sisa = "SELECT id FROM k_murid WHERE kelas = ?1 AND nomor > ?2";
+      await db.batch([
+        ...["DELETE FROM k_sesi WHERE jenis = 'murid' AND ref IN (" + sisa + ")", "DELETE FROM k_hasil WHERE murid IN (" + sisa + ")", "DELETE FROM k_tes WHERE murid IN (" + sisa + ")", "DELETE FROM k_murid WHERE kelas = ?1 AND nomor > ?2"].map((q) => db.prepare(q).bind(k.id, KELOMPOK + K.length)),
+        ...K.map((x, i) => db.prepare("INSERT INTO k_murid (id, kelas, nomor, garam, anggota, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kelas, nomor) DO UPDATE SET hadir = CASE WHEN anggota = excluded.anggota THEN hadir ELSE NULL END, anggota = excluded.anggota").bind(acak(), k.id, KELOMPOK + i + 1, acak(), JSON.stringify(x), Date.now()))
+      ]);
       return json({ ok: true });
     }
     if (metode === "DELETE" && !b) {
@@ -372,20 +410,26 @@ async function muridApi(metode, jalur, request, env, url) {
     if (env.BATAS_MASUK && ip && !(await env.BATAS_MASUK.limit({ key: ip })).success) tolak(429, "Terlalu banyak percobaan. Tunggu satu menit, ya.");
     const d = await isi(request);
     const kode = teks(d.kode, 20).toUpperCase().replace(/\s*-\s*|\s+/g, "-");
-    const k = await db.prepare("SELECT id, nama, kode, terbuka FROM k_kelas WHERE kode = ?1").bind(kode).first();
+    const k = await db.prepare("SELECT id, nama, kode, terbuka, mode, garam FROM k_kelas WHERE kode = ?1").bind(kode).first();
     if (!k) tolak(404, "Kode kelas itu tidak ditemukan. Periksa lagi hurufnya.");
-    if (d.nomor === undefined) return json({ kelas: { nama: k.nama, kode: k.kode } });
-
-    const nomor = bulat(Number(d.nomor), 1, 60) ?? tolak(400, "Nomor absen harus antara 1 dan 60.");
+    const kel = k.mode === "kelompok";
+    if (d.nomor === undefined && d.kelompok === undefined) {
+      const K = kel ? await semua(db.prepare("SELECT nomor, anggota, pin IS NULL AS baru FROM k_murid WHERE kelas = ?1 AND anggota IS NOT NULL ORDER BY nomor").bind(k.id)) : [];
+      return json({ kelas: { nama: k.nama, kode: k.kode, mode: k.mode }, kelompok: K.map((x) => ({ nomor: x.nomor - KELOMPOK, anggota: daftar(x.anggota), baru: x.baru })) });
+    }
+    const nomor = kel
+      ? KELOMPOK + (bulat(Number(d.kelompok), 1, MAKS_KELOMPOK) ?? tolak(400, "Pilih kelompokmu dulu."))
+      : bulat(Number(d.nomor), 1, MAKS_ABSEN) ?? tolak(400, `Nomor absen harus antara 1 dan ${MAKS_ABSEN}.`);
     if (!/^\d{4}$/.test(String(d.pin || ""))) tolak(400, "PIN harus 4 angka.");
     let m = await db.prepare("SELECT * FROM k_murid WHERE kelas = ?1 AND nomor = ?2").bind(k.id, nomor).first();
+    if (!m && kel) tolak(404, "Kelompok itu tidak ada. Tanyakan pada gurumu.");
     if (!m) {
       if (!k.terbuka) tolak(403, "Pendaftaran kelas ini sudah ditutup. Hubungi gurumu.");
       const garam = acak(), idm = acak();
       const h = await db.prepare("INSERT INTO k_murid (id, kelas, nomor, garam, pin, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kelas, nomor) DO NOTHING")
         .bind(idm, k.id, nomor, garam, await sidik(garam + d.pin), Date.now()).run();
       if (!h.meta.changes) tolak(409, "Nomor itu baru saja dipakai. Coba masuk lagi.");
-      m = { id: idm };
+      m = { id: idm, nomor };
     } else if (m.pin === null) {
       const h = await db.prepare("UPDATE k_murid SET pin = ?1, gagal = 0, kunci = 0 WHERE id = ?2 AND pin IS NULL").bind(await sidik(m.garam + d.pin), m.id).run();
       if (!h.meta.changes) tolak(409, "Coba masuk lagi.");
@@ -397,11 +441,13 @@ async function muridApi(metode, jalur, request, env, url) {
       }
       if (m.gagal) await db.prepare("UPDATE k_murid SET gagal = 0 WHERE id = ?1").bind(m.id).run();
     }
-    await db.batch(catatAktif(db, m.id, k.id));
+    // sidik pemakai kelompok dicatat setelah kehadiran diisi (alamat hadir)
+    if (!kel) await db.batch(await catatAktif(db, k, m));
     return json({ token: await buatSesi(db, "murid", m.id, 180 * HARI), id: m.id, nomor, kelas: { nama: k.nama, kode: k.kode } });
   }
 
   const m = await muridMasuk(request, env);
+  const kls = { id: m.kelas, garam: m.garam };
 
   if (metode === "GET" && a === "saya") {
     const [tugas, hasil, tes] = await Promise.all([
@@ -409,7 +455,17 @@ async function muridApi(metode, jalur, request, env, url) {
       semua(db.prepare("SELECT karya, misi, selesai, bintang, dibantu FROM k_hasil WHERE murid = ?1").bind(m.id)),
       semua(db.prepare("SELECT karya, jenis, skor FROM k_tes WHERE murid = ?1").bind(m.id))
     ]);
-    return json({ nomor: m.nomor, kelas: { nama: m.nama, kode: m.kode }, pesan: m.pesan, tugas, hasil, tes });
+    const kelompok = m.anggota ? { nomor: m.nomor - KELOMPOK, anggota: daftar(m.anggota), hadir: m.hadirTanggal === hariIni() ? daftar(m.hadir) : null } : null;
+    return json({ nomor: m.nomor, kelompok, kelas: { nama: m.nama, kode: m.kode, jeda: m.jeda }, pesan: m.pesan, tugas, hasil, tes });
+  }
+  if (metode === "GET" && a === "jeda") return json({ jeda: m.jeda });
+  if (metode === "POST" && a === "hadir") {
+    if (!m.anggota) tolak(400, "Ini bukan kelompok.");
+    const anggota = daftar(m.anggota), hadir = nomorAbsen((await isi(request)).hadir).filter((n) => anggota.includes(n));
+    if (!hadir.length) tolak(400, "Centang anggota yang ikut hari ini.");
+    m.hadir = JSON.stringify(hadir);
+    await db.batch([db.prepare("UPDATE k_murid SET hadir = ?1, hadirTanggal = ?2 WHERE id = ?3").bind(m.hadir, hariIni(), m.id), ...(await catatAktif(db, kls, m))]);
+    return json({ ok: true });
   }
   if (metode === "POST" && a === "keluar") {
     await db.prepare("DELETE FROM k_sesi WHERE token = ?1").bind(m.sesi).run();
@@ -427,16 +483,16 @@ async function muridApi(metode, jalur, request, env, url) {
     if (!(await db.prepare("SELECT 1 FROM k_tugas WHERE kelas = ?1 AND karya = ?2").bind(m.kelas, k.id).first())) return json({ ok: false, bukanTugas: true });
     const kini = Date.now();
     if (d.selesai !== true) {
-      await db.batch([db.prepare("INSERT INTO k_hasil (murid, karya, misi, waktu) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(murid, karya, misi) DO NOTHING").bind(m.id, k.id, misi, kini), ...catatAktif(db, m.id, m.kelas)]);
+      await db.batch([db.prepare("INSERT INTO k_hasil (murid, karya, misi, waktu) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(murid, karya, misi) DO NOTHING").bind(m.id, k.id, misi, kini), ...(await catatAktif(db, kls, m))]);
       return json({ ok: true });
     }
     const keliru = bulat(d.keliru, 0, 500) ?? tolak(400, "Data hasil tidak lengkap.");
     const bintang = bulat(d.bintang, 1, 3) ?? tolak(400, "Data hasil tidak lengkap.");
     const catatan = (Array.isArray(d.catatan) ? d.catatan : []).slice(0, 6).map((x) => teks(x, 160)).filter(Boolean);
     await db.batch([
-      db.prepare("INSERT INTO k_hasil (murid, karya, misi, selesai, awal, keliru, bintang, dibantu, kali, catatan, waktu) VALUES (?1, ?2, ?3, 1, ?4, ?4, ?5, ?6, 1, ?7, ?8) ON CONFLICT(murid, karya, misi) DO UPDATE SET selesai = 1, awal = COALESCE(awal, excluded.awal), keliru = excluded.keliru, bintang = excluded.bintang, dibantu = excluded.dibantu, kali = kali + 1, catatan = excluded.catatan, waktu = excluded.waktu")
-        .bind(m.id, k.id, misi, keliru, bintang, d.dibantu ? 1 : 0, JSON.stringify(catatan), kini),
-      ...catatAktif(db, m.id, m.kelas)
+      db.prepare("INSERT INTO k_hasil (murid, karya, misi, selesai, awal, keliru, bintang, dibantu, kali, catatan, waktu, oleh) VALUES (?1, ?2, ?3, 1, ?4, ?4, ?5, ?6, 1, ?7, ?8, ?9) ON CONFLICT(murid, karya, misi) DO UPDATE SET selesai = 1, awal = COALESCE(awal, excluded.awal), keliru = excluded.keliru, bintang = excluded.bintang, dibantu = excluded.dibantu, kali = kali + 1, catatan = excluded.catatan, waktu = excluded.waktu, oleh = excluded.oleh")
+        .bind(m.id, k.id, misi, keliru, bintang, d.dibantu ? 1 : 0, JSON.stringify(catatan), kini, m.hadir),
+      ...(await catatAktif(db, kls, m))
     ]);
     return json({ ok: true });
   }
@@ -449,7 +505,7 @@ async function muridApi(metode, jalur, request, env, url) {
     const s = await cekTes(db, m, d.karya, d.jenis);
     if (!Array.isArray(d.jawaban) || d.jawaban.length !== s.length || d.jawaban.some((x) => bulat(x, 0, 3) === null)) tolak(400, "Jawab semua soal dulu.");
     const skor = Math.round((s.filter((q, i) => q[2] === d.jawaban[i]).length / s.length) * 100);
-    await db.batch([db.prepare("INSERT OR IGNORE INTO k_tes (murid, karya, jenis, jawaban, skor, waktu) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(m.id, d.karya, d.jenis, JSON.stringify(d.jawaban), skor, Date.now()), ...catatAktif(db, m.id, m.kelas)]);
+    await db.batch([db.prepare("INSERT OR IGNORE INTO k_tes (murid, karya, jenis, jawaban, skor, waktu) VALUES (?1, ?2, ?3, ?4, ?5, ?6)").bind(m.id, d.karya, d.jenis, JSON.stringify(d.jawaban), skor, Date.now()), ...(await catatAktif(db, kls, m))]);
     return json({ skor });
   }
   return tolak(404, "Alamat tidak dikenal.");

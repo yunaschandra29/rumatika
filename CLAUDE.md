@@ -61,6 +61,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Setiap alamat API guru wajib memeriksa kepemilikan lewat `kelasMilik` atau `muridMilik`.
 - `GOOGLE_CLIENT_ID` ada di `wrangler.jsonc`. `FOUNDER_EMAIL` dipasang pemilik sebagai Secret di dasbor Cloudflare; jangan ditulis di repo ini karena repo bersifat publik.
 - Menambah karya ke Mode Kelas: (1) entri di `data/kelas.json` (misi, kekeliruan umum, dan saran sama banyaknya; `kunci` = nama localStorage progres karya itu), (2) 5 soal tes awal dan 5 soal tes akhir di `worker/kelas-soal.js`, (3) `<script src="/assets/kelas-lapor.js" data-karya="...">` di karya dan panggilan `RKELAS.mulai/salah/lapor` (contoh: `karya/fase-d/titik-temu/`).
+- Mode kelompok: satu gawai per kelompok, disimpan sebagai baris `k_murid` bernomor 101 ke atas dengan kolom `anggota`. Peran anggota bergilir tiap misi (`peran` di `assets/kelas-murid.js`), dipicu `RKELAS.mulai`. Guru bisa menjeda semua gawai.
 - Mode Kelas gratis dan tidak memuat promosi Toko.
 - `data/wilayah/` berasal dari idn-area-data 4.0.1 (ODbL); keterangan sumbernya jangan dihapus.
 

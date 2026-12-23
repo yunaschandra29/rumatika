@@ -71,9 +71,12 @@
     kirim();
   }
 
+  /* halaman murid memakai kabar ini untuk menggilir peran anggota kelompok */
+  function induk(jenis, misi) { try { if (parent !== window) parent.postMessage({ rkelas: jenis, misi: misi }, location.origin); } catch (e) { /* dibuka langsung */ } }
+
   window.RKELAS = {
     kirim: kirim,
-    mulai: function (misi) { catatan = []; antre({ misi: misi }); },
+    mulai: function (misi) { catatan = []; antre({ misi: misi }); induk("mulai", misi); },
     salah: function (t) { t = bersih(t); if (t && catatan.length < 6 && catatan.indexOf(t) < 0) catatan.push(t); },
     lapor: function (misi, h) {
       antre({ misi: misi, selesai: true, keliru: Math.max(0, h.keliru | 0), bintang: Math.min(3, Math.max(1, h.bintang | 0)), dibantu: !!h.dibantu, catatan: catatan });

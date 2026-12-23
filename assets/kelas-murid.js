@@ -17,7 +17,7 @@
       });
     });
   }
-  function lepas() { var s = sesi(); if (s) tukarProgres(s.id, "umum"); localStorage.removeItem(KUNCI); D = null; }
+  function lepas() { var s = sesi(); if (s) tukarProgres(s.id, "umum"); localStorage.removeItem(KUNCI); D = null; aturJeda(0); }
 
   function kirimForm(f, kerja) {
     f.onsubmit = function (e) {
@@ -35,7 +35,7 @@
       '<p class="kecil" style="margin-top:18px">Bapak/Ibu guru? <a href="/kelas/guru/">Masuk ke halaman guru</a></p>';
     $("#ik").value = kode;
     kirimForm($("form", akar), function () {
-      return RK.api("POST", "m/masuk", { kode: $("#ik").value }).then(function (d) { kode = d.kelas.kode; layarNomor(d.kelas); });
+      return RK.api("POST", "m/masuk", { kode: $("#ik").value }).then(function (d) { kode = d.kelas.kode; pilihMasuk(d); });
     });
   }
   function layarNomor(kelas) {
@@ -46,19 +46,79 @@
       '<p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Masuk</button><button type="button" class="tombol tombol-garis" id="kembali">Ganti kode</button></form>';
     $("#kembali").onclick = layarKode;
     kirimForm($("form", akar), function () {
-      return RK.api("POST", "m/masuk", { kode: kode, nomor: $("#nm").value.trim(), pin: $("#pn").value }).then(function (d) {
-        tukarProgres("umum", d.id);
-        localStorage.setItem(KUNCI, JSON.stringify({ token: d.token, id: d.id, nomor: d.nomor, kelas: d.kelas.nama }));
-        history.replaceState(null, "", location.pathname);
-        return muat();
-      });
+      return masuk({ kode: kode, nomor: $("#nm").value.trim(), pin: $("#pn").value });
     });
   }
+  function masuk(isi) {
+    return RK.api("POST", "m/masuk", isi).then(function (d) {
+      tukarProgres("umum", d.id);
+      localStorage.setItem(KUNCI, JSON.stringify({ token: d.token, id: d.id, nomor: d.nomor, kelas: d.kelas.nama }));
+      history.replaceState(null, "", location.pathname);
+      return muat();
+    });
+  }
+
+  /* ---------- mode kelompok ---------- */
+  function pilihMasuk(d) { if (d.kelas.mode === "kelompok") layarKelompok(d); else layarNomor(d.kelas); }
+  function layarKelompok(d) {
+    if (!d.kelompok.length) {
+      akar.innerHTML = '<div class="k-kosong"><h2>Kelompok belum dibagi</h2><p>Tunggu gurumu membagi kelompok, lalu coba lagi.</p><button type="button" class="tombol tombol-utama" id="ulang">Coba lagi</button></div>';
+      $("#ulang").onclick = function () { RK.api("POST", "m/masuk", { kode: kode }).then(pilihMasuk, function (e) { RK.kabar(e.message); }); };
+      return;
+    }
+    akar.innerHTML = '<div class="k-papan"><h1>' + esc(d.kelas.nama) + "</h1><p>Pilih kelompokmu. Satu kelompok cukup memakai satu gawai.</p></div>" +
+      '<form class="k-tumpuk" style="margin-top:16px"><fieldset class="k-soal k-kotak"><legend>Kelompok berapa?</legend>' + d.kelompok.map(function (k) { return '<label><input type="radio" name="kel" value="' + k.nomor + '"><span><b>Kelompok ' + k.nomor + '</b><br><span class="kecil">Absen ' + k.anggota.join(", ") + "</span></span></label>"; }).join("") + "</fieldset>" +
+      '<div class="k-kotak k-tumpuk k-isian"><div><label for="pn">PIN kelompok, 4 angka</label><input class="k-besar" id="pn" inputmode="numeric" maxlength="4" autocomplete="off" required></div><p class="kecil">Baru pertama masuk? Sepakati PIN bersama, lalu catat di buku.</p><p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Masuk</button><button type="button" class="tombol tombol-garis" id="kembali">Ganti kode</button></div></form>';
+    $("#kembali").onclick = layarKode;
+    kirimForm($("form", akar), function () {
+      var x = $('input[name="kel"]:checked');
+      return x ? masuk({ kode: kode, kelompok: +x.value, pin: $("#pn").value }) : Promise.reject(new Error("Pilih kelompokmu dulu."));
+    });
+  }
+  function layarHadir() {
+    var k = D.kelompok, h = k.hadir || k.anggota;
+    akar.innerHTML = '<div class="k-papan"><h1>Kelompok ' + k.nomor + "</h1><p>Siapa yang ikut hari ini?</p></div>" +
+      '<form class="k-tumpuk" style="margin-top:16px"><fieldset class="k-soal k-kotak"><legend>Hilangkan centang teman yang tidak masuk.</legend><div class="k-hadir">' + k.anggota.map(function (n) { return '<label><input type="checkbox" value="' + n + '"' + (h.indexOf(n) >= 0 ? " checked" : "") + "><span>No. " + n + "</span></label>"; }).join("") + '</div></fieldset><p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Mulai belajar</button></form>';
+    kirimForm($("form", akar), function () {
+      return RK.api("POST", "m/hadir", { hadir: Array.from(akar.querySelectorAll("input:checked")).map(function (x) { return +x.value; }) }, sesi().token).then(muat);
+    });
+  }
+  /* peran bergilir tiap misi, supaya semua anggota memegang gawai */
+  function peran(misi) {
+    var h = D.kelompok && D.kelompok.hadir; if (!h || h.length < 2) return null;
+    var o = function (g) { return h[(misi - 1 + g) % h.length]; };
+    return h.length === 2 ? [["Memegang gawai", o(0)], ["Membaca soal dan memeriksa jawaban", o(1)]] : [["Memegang gawai", o(0)], ["Membaca soal", o(1)], ["Memeriksa jawaban", o(2)]];
+  }
+  function tampilPeran(misi) {
+    var p = peran(misi), el = $(".k-main"); if (!p || !el) return;
+    var lama = $(".k-peran", el); if (lama) lama.remove();
+    $("header span", el).textContent = "Misi " + misi + " · gawai: No. " + p[0][1];
+    var x = document.createElement("div"); x.className = "k-peran"; x.setAttribute("role", "dialog"); x.setAttribute("aria-label", "Peran misi " + misi);
+    x.innerHTML = "<div><h2>Misi " + misi + (misi === 1 ? ": bagi peran" : ": ganti peran") + "</h2>" + p.map(function (y) { return "<p><span>" + y[0] + "</span><b>No. " + y[1] + "</b></p>"; }).join("") + (D.kelompok.hadir.length > 3 ? "<small>Anggota lain ikut berdiskusi dan menghitung di buku.</small>" : "") + '<button type="button" class="tombol k-kuning">Siap</button></div>';
+    el.appendChild(x); $("button", x).onclick = function () { x.remove(); }; $("button", x).focus();
+  }
+  addEventListener("message", function (e) {
+    if (e.origin === location.origin && e.data && e.data.rkelas === "mulai" && D && D.kelompok) tampilPeran(e.data.misi);
+  });
+
+  /* ---------- jeda dari guru ---------- */
+  function aturJeda(j) {
+    var el = $(".k-jeda");
+    if (!j) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement("div"); el.className = "k-jeda"; el.setAttribute("role", "alert");
+    el.innerHTML = "<h2>Jeda dulu</h2><p>Letakkan gawai dan perhatikan gurumu. Permainan berlanjut otomatis.</p>";
+    document.body.appendChild(el);
+  }
+  setInterval(function () {
+    var s = sesi(); if (!s || !D || document.hidden) return;
+    RK.api("GET", "m/jeda", undefined, s.token).then(function (d) { aturJeda(d.jeda); }, function () { /* coba lagi nanti */ });
+  }, 20000);
 
   function muat() {
     var s = sesi();
     if (!s) { layarKode(); return Promise.resolve(); }
-    return RK.api("GET", "m/saya", undefined, s.token).then(function (d) { D = d; rumah(); }, function (e) {
+    return RK.api("GET", "m/saya", undefined, s.token).then(function (d) { D = d; aturJeda(d.kelas.jeda); if (d.kelompok && !d.kelompok.hadir) layarHadir(); else rumah(); }, function (e) {
       if (e.status === 401) { lepas(); layarKode(); RK.kabar("Silakan masuk lagi ke kelasmu."); return; }
       akar.innerHTML = '<div class="k-kosong"><h2>Belum tersambung</h2><p>' + esc(e.message) + '</p><button type="button" class="tombol tombol-utama" id="ulang">Coba lagi</button></div>';
       $("#ulang").onclick = muat;
@@ -79,14 +139,15 @@
       '<p class="kecil">' + info + '</p><button type="button" class="tombol tombol-utama" data-aksi="' + aksi[0] + '" data-id="' + k.id + '">' + aksi[1] + "</button></div></article>";
   }
   function rumah() {
-    akar.innerHTML = '<div class="k-tumpuk"><div class="k-papan"><h1>Halo, nomor ' + D.nomor + "</h1><p>" + esc(D.kelas.nama) + "</p></div>" +
+    akar.innerHTML = '<div class="k-tumpuk"><div class="k-papan"><h1>Halo, ' + (D.kelompok ? "Kelompok " + D.kelompok.nomor : "nomor " + D.nomor) + "</h1><p>" + esc(D.kelas.nama) + "</p>" + (D.kelompok ? '<div class="k-baris" style="justify-content:space-between"><p>Ikut hari ini: absen ' + D.kelompok.hadir.join(", ") + '</p><button type="button" class="tombol tombol-garis" id="ubah-hadir">Ubah</button></div>' : "") + "</div>" +
       (D.pesan ? '<div class="k-saran"><p><b>Pesan guru:</b> ' + esc(D.pesan) + '</p><button type="button" class="tombol tombol-garis" id="oke">Baik, sudah kubaca</button></div>' : "") +
       (D.tugas.map(kartu).join("") || '<div class="k-kosong"><h2>Belum ada tugas</h2><p>Gurumu belum memilih gim untuk kelas ini.</p><button type="button" class="tombol tombol-garis" id="segar">Periksa lagi</button></div>') +
       '<button type="button" class="tombol tombol-garis" id="keluar">Keluar dari kelas</button></div>';
     if ($("#oke")) $("#oke").onclick = function () { RK.api("POST", "m/pesan", {}, sesi().token).then(muat, function (e) { RK.kabar(e.message); }); };
+    if ($("#ubah-hadir")) $("#ubah-hadir").onclick = layarHadir;
     if ($("#segar")) $("#segar").onclick = muat;
     $("#keluar").onclick = function () {
-      RK.yakin("Keluar dari kelas?", "Hasilmu tetap tersimpan. Kamu bisa masuk lagi dengan nomor absen dan PIN yang sama.", "Keluar", function () {
+      RK.yakin("Keluar dari kelas?", "Hasilmu tetap tersimpan. Kamu bisa masuk lagi dengan " + (D.kelompok ? "kelompok" : "nomor absen") + " dan PIN yang sama.", "Keluar", function () {
         return RK.api("POST", "m/keluar", {}, sesi().token).catch(function () { /* tetap keluar di perangkat ini */ }).then(function () { lepas(); kode = ""; layarKode(); });
       });
     };
@@ -105,7 +166,7 @@
   function tes(id, jenis) {
     RK.api("GET", "m/tes?karya=" + id + "&jenis=" + jenis, undefined, sesi().token).then(function (d) {
       akar.innerHTML = '<div class="k-tumpuk"><div class="k-papan"><h1>Tes ' + jenis + "</h1><p>" + esc(K[id].topik) + " · " + d.soal.length + " soal</p></div>" +
-        '<p class="kecil">' + (jenis === "awal" ? "Tidak apa-apa kalau belum bisa. Tes ini membantu gurumu tahu apa yang perlu dibahas." : "Kerjakan sendiri, ya. Hasilnya dibandingkan dengan tes awalmu.") + "</p>" +
+        '<p class="kecil">' + (jenis === "awal" ? "Tidak apa-apa kalau belum bisa. Tes ini membantu gurumu tahu apa yang perlu dibahas." : (D.kelompok ? "Diskusikan bersama, lalu jawab. Hasilnya dibandingkan dengan tes awal kelompokmu." : "Kerjakan sendiri, ya. Hasilnya dibandingkan dengan tes awalmu.")) + "</p>" +
         '<form class="k-tumpuk">' + d.soal.map(function (q, i) {
           return '<fieldset class="k-soal k-kotak"><legend>' + (i + 1) + ". " + esc(q.t) + "</legend>" + q.o.map(function (o, j) { return '<label><input type="radio" name="s' + i + '" value="' + j + '"><span>' + "ABCD"[j] + ". " + esc(o) + "</span></label>"; }).join("") + "</fieldset>";
         }).join("") + '<p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Kumpulkan jawaban</button><button type="button" class="tombol tombol-garis" id="batal">Nanti saja</button></form></div>';
@@ -135,7 +196,7 @@
     K = d;
     var m = /^#([A-Za-z]+-\d{3})$/.exec(location.hash);
     if (m) kode = m[1].toUpperCase();
-    if (m && !sesi()) return RK.api("POST", "m/masuk", { kode: kode }).then(function (x) { layarNomor(x.kelas); }, layarKode);
+    if (m && !sesi()) return RK.api("POST", "m/masuk", { kode: kode }).then(pilihMasuk, layarKode);
     return muat();
   }).catch(function () { akar.innerHTML = '<div class="k-kosong"><h2>Halaman belum termuat</h2><p>Periksa sambungan internet, lalu muat ulang halaman ini.</p></div>'; });
 })();
