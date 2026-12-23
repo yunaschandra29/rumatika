@@ -189,7 +189,8 @@ svg.ws{width:100%;flex:1;min-height:0;background:#fff;border-radius:16px;border:
       <h1>Pabrik<br><span>Kemasan</span></h1>
       <p class="sub">Rancang jaring-jaring sendiri, lipat jadi bangun ruang, dan rakit kemasan dari bangun datar.</p>
       <button class="btn big" onclick="go('s-splash')">▶ Mulai</button>
-      <div class="credit">Yunas Chandra Perdana · SMPIT–SMAIT Nurul Ilmi</div>
+      <div class="credit">Yunas Chandra Perdana, M.Pd. · SMPIT–SMAIT Nurul Ilmi</div>
+      <button type="button" class="btn ghost sm" style="align-self:flex-start" data-pgrf>Pengembang &amp; Referensi</button>
     </div>
     
   </div>
@@ -336,6 +337,11 @@ svg.ws{width:100%;flex:1;min-height:0;background:#fff;border-radius:16px;border:
   <div class="lap" id="lap"></div>
 </section>
 
+<!-- PENGEMBANG & REFERENSI -->
+<style>#pgrf{position:absolute;inset:0;z-index:90;display:grid;place-items:center;background:rgba(15,20,35,.72)}#pgrf[hidden]{display:none}#pgrf .pgrf-pk{box-sizing:border-box;zoom:1.25;width:1120px;max-height:680px;background:#fff;color:#1F2433;border-radius:24px;padding:32px 40px 30px;text-align:left;font-size:19px;font-weight:600;line-height:1.42;letter-spacing:0}#pgrf h2{margin:0 0 18px;font-size:34px;line-height:1.1;color:#5B3A1E}#pgrf h3{margin:0 0 8px;font-size:22px;line-height:1.2;color:#5B3A1E}#pgrf .pgrf-pg{display:grid;grid-template-columns:430px 1fr;gap:32px}#pgrf dl{display:grid;grid-template-columns:92px 1fr;gap:5px 10px;margin:0 0 20px}#pgrf dt{color:#5A6175}#pgrf dd{margin:0;font-weight:700;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}#pgrf ul,#pgrf ol{margin:0;padding-left:24px}#pgrf li{margin:0 0 10px;font-weight:600}#pgrf ul li{margin-bottom:4px}#pgrf .pgrf-pr{border-left:3px solid #E3CBA6;padding-left:32px}#pgrf .pgrf-pt{margin-top:22px;border:0;border-radius:14px;background:#C2410C;color:#fff;box-shadow:0 5px 0 #7C2A08;font:inherit;font-size:22px;font-weight:700;padding:12px 34px;min-height:52px;cursor:pointer}#pgrf .pgrf-pt:focus-visible{outline:4px solid #5B3A1E;outline-offset:3px}</style>
+<div id="pgrf" hidden role="dialog" aria-modal="true" aria-labelledby="pgrfJ"><div class="pgrf-pk"><h2 id="pgrfJ">Pengembang &amp; Referensi</h2><div class="pgrf-pg"><div><h3>Pengembang</h3><dl><dt>Nama</dt><dd>Yunas Chandra Perdana, M.Pd.</dd><dt>Unit kerja</dt><dd>SMPIT–SMAIT Nurul Ilmi</dd><dt>Email</dt><dd>yunaschandra29@gmail.com</dd><dt>Instagram</dt><dd>@yunascp</dd><dt>YouTube</dt><dd>@yunascp</dd></dl><h3>Kredit</h3><ul><li>Huruf: Baloo 2 dan Nunito (Google Fonts)</li></ul></div><div class="pgrf-pr"><h3>Referensi</h3><ol><li>Kementerian Pendidikan Dasar dan Menengah. (2025). <i>Keputusan Kepala BSKAP Nomor 046/H/KR/2025 tentang Capaian Pembelajaran</i>. Matematika Fase C, elemen Geometri: mengonstruksi dan mengurai bangun ruang.</li><li>Fitrianawati, M., Surtiani, I., &amp; Istiandaru, A. (2022). <i>Matematika untuk SD/MI Kelas V</i>. Jakarta: Pusat Perbukuan, Kemendikbudristek.</li><li>Susanto, D., dkk. (2022). <i>Matematika untuk SD/MI Kelas VI</i>. Jakarta: Pusat Perbukuan, Kemendikbudristek.</li><li>Van de Walle, J. A., Karp, K. S., &amp; Bay-Williams, J. M. (2019). <i>Elementary and Middle School Mathematics: Teaching Developmentally</i> (edisi ke-10). Pearson.</li></ol></div></div><button type="button" class="pgrf-pt">Tutup</button></div></div>
+<script>(()=>{const p=document.getElementById('pgrf'),t=p.querySelector('.pgrf-pt');let a;const x=()=>{p.hidden=true;a&&a.focus&&a.focus()};t.onclick=x;p.onclick=e=>{if(e.target===p)x()};document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pgrf]');if(b){a=b;p.hidden=false;t.focus()}});addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)x()})})()</script>
+<!-- /PENGEMBANG & REFERENSI -->
 <div id="toast"></div>
 <div id="modal"><div class="mbox"><div class="row between"><h2 id="md-title">Album Jaring Kubus</h2><button class="btn sm" onclick="closeModal()">Tutup ✕</button></div><div id="md-body"></div></div></div>
 </div>

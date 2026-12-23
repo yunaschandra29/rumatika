@@ -1,5 +1,15 @@
 [
  {
+  "id": "arsitek-kota-balok",
+  "fase": "C",
+  "jenjang": "SD",
+  "jenis": "Lab Maya",
+  "judul": "Arsitek Kota Balok",
+  "topik": "Bangun ruang dari kubus: tampak depan, atas, dan samping, serta volume balok, kubus, dan gabungannya",
+  "status": "Tayang",
+  "catatan": "0,9 MB"
+ },
+ {
   "id": "pelita-di-perut-gua",
   "fase": "F",
   "jenjang": "SMA",

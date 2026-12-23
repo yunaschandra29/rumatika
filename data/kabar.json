@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "arsitek-kota-balok",
+   "judul": "Arsitek Kota Balok",
+   "jenis": "Lab Maya",
+   "fase": "C",
+   "siap": true
+  },
+  {
    "id": "pelita-di-perut-gua",
    "judul": "Pelita di Perut Gua",
    "jenis": "Gim",

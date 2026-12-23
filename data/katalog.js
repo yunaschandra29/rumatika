@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "arsitek-kota-balok",
+      "judul": "Arsitek Kota Balok",
+      "fase": "C",
+      "jenis": "Lab Maya",
+      "topik": "Bangun ruang dari kubus: tampak depan, atas, dan samping, serta volume balok, kubus, dan gabungannya",
+      "tujuan": "Menjadi arsitek di Kota Balok bersama Mandor Bimo dan robot Kubi. Murid menaruh, mengambil, dan memutar kubus 3D untuk membangun lima gedung: Gudang (kubus tersembunyi), Menara Pandang (membangun dari gambar tampak depan, atas, dan samping), Kolam Kota (volume balok lapis demi lapis), Rumah Kubus (rusuk 2 kali, volume 8 kali), dan Balai Kota (volume gabungan). Setiap proyek yang selesai berdiri di kota 3D. Lahan Bebas menampilkan jumlah kubus dan ketiga tampaknya secara langsung untuk demonstrasi di depan kelas. Ditutup 10 pesanan dengan angka bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per proyek.",
+      "durasi": 80,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "V = p × l × t",
+      "url": "karya/fase-c/arsitek-kota-balok/",
+      "sampul": "assets/img/arsitek-kota-balok.webp",
+      "ukuran": "0,9 MB",
+      "video": ""
+    },
+    {
       "id": "pelita-di-perut-gua",
       "judul": "Pelita di Perut Gua",
       "fase": "F",

@@ -1,6 +1,25 @@
 {
  "karya": [
   {
+   "id": "arsitek-kota-balok",
+   "judul": "Arsitek Kota Balok",
+   "topik": "Tampak bangun ruang dan volume balok, kubus, serta gabungannya",
+   "fase": "C",
+   "url": "karya/fase-c/arsitek-kota-balok/",
+   "sampul": "assets/img/arsitek-kota-balok.webp",
+   "kunci": [
+    "rumatika:arsitek-kota-balok"
+   ],
+   "misi": [
+    "Gudang",
+    "Menara Pandang",
+    "Kolam Kota",
+    "Rumah Kubus",
+    "Balai Kota",
+    "10 pesanan"
+   ]
+  },
+  {
    "id": "bengkel-kain-nenek-sum",
    "judul": "Bengkel Kain Nenek Sum",
    "topik": "Luas jajargenjang, segitiga, trapesium, layang-layang, dan bangun gabungan",
