@@ -225,7 +225,7 @@
       : '<div class="k-papan"><h1>Selamat datang, ' + esc(G.nama) + '</h1><p>Mulai dengan membuat kelas pertama. Kodenya langsung bisa dibagikan ke murid.</p><div><button type="button" class="tombol k-kuning" data-a="baru">Buat kelas pertama</button></div></div>') +
       '<div class="k-tab" role="tablist">' + (C ? [["pantau", "Pantau"], ["tugas", "Tugas"], ["balon", "Pembuka"], ["murid", kel() ? "Kelompok" : "Murid"], ["akun", "Akun"]] : [["pantau", "Mulai"], ["akun", "Akun"]]).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="tab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div role="tabpanel">' + (tab === "akun" ? akun() : !C ? '<ol class="k-tumpuk" style="padding-left:1.2em;margin:0"><li>Buat kelas dan ambil kodenya.</li><li>Pilih gim atau MPI sebagai tugas.</li><li>Bagi kelompok, atau biarkan murid masuk dengan nomor absen masing-masing.</li><li>Pantau hasilnya di sini.</li></ol>' : tab === "tugas" ? tugas() : tab === "murid" ? murid() : tab === "balon" ? '<div id="balon"></div>' : pantau()) + "</div>";
-    if ($("#balon")) RBALON.tab($("#balon"), { kelas: C.kelas, kelompok: function () { return C ? C.murid.filter(function (m) { return m.anggota; }).length : 0; }, segar: function () { if (C && G) muatKelas().catch(galat); } });
+    if ($("#balon")) RBALON.tab($("#balon"), { kelas: C.kelas, jenjang: G.jenjang, kelompok: function () { return C ? C.murid.filter(function (m) { return m.anggota; }).length : 0; }, segar: function () { if (C && G) muatKelas().catch(galat); } });
   }
 
   /* ---------- tindakan ---------- */

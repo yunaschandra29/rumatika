@@ -108,8 +108,9 @@ window.RBALON = (function () {
   /* ==================== guru: layar kelas ==================== */
   var JEDA_BAHAS = 7000; // ms sebelum soal berikutnya dibuka sendiri
   var FAKTA = ["Balap karung adalah lomba khas 17 Agustus.", "Dua bilangan negatif yang dikalikan menghasilkan bilangan positif.", "Jujur bahwa masih ragu lebih untung daripada asal menebak.", "Segitiga bersisi 3, 4, dan 5 pasti siku-siku.", "Balon udara naik karena udara panas lebih ringan daripada udara dingin."];
+  var JENJANG = { SD: ["IV", "V", "VI"], SMP: ["VII", "VIII", "IX"], SMA: ["X", "XI", "XII"] };
   function panggung(x, d, tabEl) {
-    var s = null, kel = false, J = jam(), tutup = false, sibuk = false, narik = false, urut = 0, tanda = "", detikLalu = 0, lengkap = 0, lanjut = 0, tahan = false, mundur = false, P1 = {}, lama = {}, banyakIkut = -1, layarKini = "", kunciSimpan = "rumatika:balon:" + x.kelas.id, pilihan = { topik: "7-1", durasi: 45, mode: x.kelas.mode, arena: "karung" };
+    var s = null, kel = false, J = jam(), tutup = false, sibuk = false, narik = false, urut = 0, tanda = "", detikLalu = 0, lengkap = 0, lanjut = 0, tahan = false, mundur = false, P1 = {}, lama = {}, banyakIkut = -1, layarKini = "", kunciSimpan = "rumatika:balon:" + x.kelas.id, pilihan = { topik: { SD: "4-1", "SMA/SMK": "10-1" }[x.jenjang] || "7-1", durasi: 45, mode: x.kelas.mode, arena: "karung" };
     try { Object.assign(pilihan, JSON.parse(localStorage.getItem(kunciSimpan) || "{}")); } catch (e) { /* abaikan */ }
     var pg = document.createElement("div");
     pg.className = "b-pg"; pg.setAttribute("role", "dialog"); pg.setAttribute("aria-label", "Balap Kelas");
@@ -130,20 +131,25 @@ window.RBALON = (function () {
     /* ---------- sebelum balapan ---------- */
     function sampul() {
       musik("menu");
-      layar("sampul", pemandangan() + '<div class="b-judul"><h1>Balap Kelas</h1><p class="b-pita">Jawab, melaju, jadi yang terdepan</p></div><div class="b-mulai">' + tombol("mulai", "Mulai") + '</div><p class="b-lencana">Gim Pembuka Kelas · Matematika Kelas VII–IX · Fase D</p>');
+      layar("sampul", pemandangan() + '<div class="b-judul"><h1>Balap Kelas</h1><p class="b-pita">Jawab, melaju, jadi yang terdepan</p></div><div class="b-mulai">' + tombol("mulai", "Mulai") + '</div><p class="b-lencana">Gim Pembuka Kelas · Matematika Kelas IV–XII · SD, SMP, dan SMA</p>');
     }
     function muat() {
       layar("muat", '<div class="b-muat"><span>' + rupa("mobil", 2) + '</span><p class="b-kertas-kecil">' + FAKTA[Math.floor(Math.random() * FAKTA.length)] + '</p><div class="b-bar"><i></i></div></div>');
       setTimeout(function () { if (!tutup && layarKini === "muat") menu(); }, tenang ? 500 : 2400);
     }
+    function kelasTopik() { return (d.topik.find(function (t) { return t.id === pilihan.topik; }) || {}).kelas; }
     function menu() {
       musik("menu");
       var jalan = d.riwayat.find(function (r) { return r.tahap !== "selesai"; });
       function pil(nama, nilai, teks) { return '<label class="b-pil"><input type="radio" name="' + nama + '" value="' + nilai + '"' + (nilai === pilihan[nama] ? " checked" : "") + "><span>" + teks + "</span></label>"; }
       layar("menu", '<form class="b-menu"><h2 class="b-tajuk">Pilih balapanmu</h2><div class="b-tiga">' + Object.keys(ARENA).map(function (a, i) { return pil("arena", a, '<i class="b-contoh b-a-' + a + '">' + rupa(a, i + 1) + "</i><b>" + ARENA[a] + "</b>"); }).join("") + '</div><div class="b-paper b-atur"><fieldset><legend>Cara main</legend><div class="b-dua">' + pil("mode", "sendiri", "Mandiri") + pil("mode", "kelompok", "Kelompok") + "</div></fieldset>" +
-        '<div><label for="b-topik">Materi</label><select id="b-topik">' + ["VII", "VIII", "IX"].map(function (k) { return '<optgroup label="Kelas ' + k + '">' + d.topik.filter(function (t) { return t.kelas === k; }).map(function (t) { return '<option value="' + t.id + '"' + (t.id === pilihan.topik ? " selected" : "") + ">" + esc(t.judul) + "</option>"; }).join("") + "</optgroup>"; }).join("") + '</select></div><div><label for="b-durasi">Waktu per soal</label><select id="b-durasi">' + [30, 45, 60, 90].map(function (n) { return '<option value="' + n + '"' + (n === pilihan.durasi ? " selected" : "") + ">" + n + " detik</option>"; }).join("") + '</select></div><button type="submit" class="b-btn b-hijau">Siapkan</button><p class="b-catat"></p></div></form>' +
+        '<div class="b-materi"><div><label for="b-jenjang">Jenjang</label><select id="b-jenjang">' + Object.keys(JENJANG).map(function (j) { return "<option" + (JENJANG[j].indexOf(kelasTopik()) >= 0 ? " selected" : "") + ">" + j + "</option>"; }).join("") + '</select></div><div><label for="b-topik">Materi</label><select id="b-topik"></select></div></div><div><label for="b-durasi">Waktu per soal</label><select id="b-durasi">' + [30, 45, 60, 90].map(function (n) { return '<option value="' + n + '"' + (n === pilihan.durasi ? " selected" : "") + ">" + n + " detik</option>"; }).join("") + '</select></div><button type="submit" class="b-btn b-hijau">Siapkan</button><p class="b-catat"></p></div></form>' +
         '<div class="b-bawah">' + (jalan ? tombol("lanjut", "Lanjutkan balapan", "b-kuning") : "") + tombol("panduan", "Panduan", "b-biru") + (tuntas(d).length ? tombol("rekap", "Rekap", "b-biru") : "") + tombol("tentang", "Tentang", "b-biru") + "</div>", "Balap Kelas · " + x.kelas.nama);
       var f = $("form", isi);
+      function isiTopik() {
+        $("#b-topik", f).innerHTML = JENJANG[$("#b-jenjang", f).value].map(function (k) { return '<optgroup label="Kelas ' + k + '">' + d.topik.filter(function (t) { return t.kelas === k; }).map(function (t) { return '<option value="' + t.id + '"' + (t.id === pilihan.topik ? " selected" : "") + ">" + esc(t.judul) + "</option>"; }).join("") + "</optgroup>"; }).join("");
+      }
+      isiTopik(); $("#b-jenjang", f).onchange = isiTopik;
       function ambil() { pilihan = { topik: $("#b-topik", f).value, durasi: +$("#b-durasi", f).value, mode: f.elements.mode.value, arena: f.elements.arena.value }; cekMenu(); }
       f.onchange = ambil; cekMenu();
       f.onsubmit = function (e) {
@@ -162,7 +168,7 @@ window.RBALON = (function () {
     }
     function pakai(b) { s = null; tanda = ""; P1 = {}; lama = {}; banyakIkut = -1; lintas.querySelectorAll(".b-lajur").forEach(function (l) { l.remove(); }); kel = b.mode === "kelompok"; arena.className = "b-arena b-a-" + b.arena; gambar(b); }
     function panduan() {
-      layar("panduan", '<div class="b-paper b-hal b-kolom"><div><h2>Tujuan Pembelajaran</h2><ul><li>Mengingat kembali materi pertemuan lalu atau prasyarat materi hari ini.</li><li>Mengenali bagian yang sudah dikuasai dan yang masih meragukan.</li><li>Menemukan kekeliruan yang perlu dibahas sebelum masuk materi baru.</li></ul><h2>Materi</h2><p>22 bab Matematika Fase D (Kelas VII, VIII, dan IX), atau campuran per kelas.</p><h2>Alokasi Waktu</h2><p>Sekitar 5 menit di awal pelajaran.</p></div><div><h2>Cara Bermain</h2><ul><li>Murid membuka <b>rumatika.id/kelas</b>, lalu masuk dengan kode kelas.</li><li>Pilih jawaban, lalu nyatakan <b>Yakin</b> atau <b>Masih ragu</b>.</li><li>Pembalap maju begitu jawaban masuk. Cepat atau lambat menjawab tidak dinilai.</li><li>Soal terakhir berjarak dua kali.</li><li>Yang paling jauh menembus garis finis lebih dulu.</li></ul>' + tabelNilai + "</div></div>", "Panduan");
+      layar("panduan", '<div class="b-paper b-hal b-kolom"><div><h2>Tujuan Pembelajaran</h2><ul><li>Mengingat kembali materi pertemuan lalu atau prasyarat materi hari ini.</li><li>Mengenali bagian yang sudah dikuasai dan yang masih meragukan.</li><li>Menemukan kekeliruan yang perlu dibahas sebelum masuk materi baru.</li></ul><h2>Materi</h2><p>56 bab: SD Kelas IV–VI, SMP Kelas VII–IX, dan SMA Kelas X–XII, atau campuran per kelas. Bab Tingkat Lanjut tidak ikut di campuran.</p><h2>Alokasi Waktu</h2><p>Sekitar 5 menit di awal pelajaran.</p></div><div><h2>Cara Bermain</h2><ul><li>Murid membuka <b>rumatika.id/kelas</b>, lalu masuk dengan kode kelas.</li><li>Pilih jawaban, lalu nyatakan <b>Yakin</b> atau <b>Masih ragu</b>.</li><li>Pembalap maju begitu jawaban masuk. Cepat atau lambat menjawab tidak dinilai.</li><li>Soal terakhir berjarak dua kali.</li><li>Yang paling jauh menembus garis finis lebih dulu.</li></ul>' + tabelNilai + "</div></div>", "Panduan");
     }
     function tentang() {
       layar("tentang", '<div class="b-paper b-hal b-sempit"><h2>Pengembang</h2><p><b>Yunas Chandra Perdana, M.Pd.</b><br>Unit Kerja: SMPIT–SMAIT Nurul Ilmi<br>Surel: yunaschandra29@gmail.com</p><h2>Tentang Gim</h2><p><b>Balap Kelas</b> adalah gim pembuka pelajaran di Mode Kelas Rumatika untuk Matematika Fase D. Murid menjawab lima soal secara mandiri atau berkelompok, dan setiap jawaban menggerakkan pembalapnya di layar kelas. Setelah balapan, guru melihat kekeliruan yang perlu dibahas.</p><p>Musik latar: Fresh Start Bakery (nazmalvin) dan musik PORSENIKA. Huruf: Bricolage Grotesque dan Lexend (SIL Open Font License).</p></div>', "Tentang");

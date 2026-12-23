@@ -409,3 +409,7 @@ button.k-r:hover { background: var(--biru-muda); }
   .k-r-isi { padding: 22px 20px; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .k-daun, .k-buka .k-pintu { transition: none; } }
+
+/* Balap Kelas: jenjang dan materi berdampingan */
+.b-materi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: .6em; }
+.b-materi select { width: 100%; }

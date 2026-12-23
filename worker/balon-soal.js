@@ -4,18 +4,11 @@
   Bentuk pembuat soal: () => [pertanyaan, jawaban benar, alasan singkat, [[pilihan keliru, kekeliruan yang mungkin terjadi] x3]]
   Urutan bab mengikuti Buku Murid Fase D. Disimpan di worker supaya kuncinya tidak terkirim ke murid.
 */
-const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const P = (...a) => a[Math.floor(Math.random() * a.length)];
-const kocok = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-/* bilangan bergaya Indonesia: koma desimal, titik ribuan , tanda minus sungguhan */
-const N = (x) => { const [u, d] = String(Math.abs(Math.round(x * 1e6) / 1e6)).split("."); return (x < 0 ? "−" : "") + (u.replace(/\B(?=(\d{3})+$)/g, ".")) + (d ? "," + d : ""); };
-const RP = (x) => "Rp" + String(x).replace(/\B(?=(\d{3})+$)/g, ".");
-const S = (x) => (x < 0 ? " − " : " + ") + N(Math.abs(x));
-const X = (a, v = "x") => (a === 1 ? v : a === -1 ? "−" + v : N(a) + v);
-const pk = (n) => String(n).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
-const T = (x, y) => `(${N(x)}, ${N(y)})`;
+import { R, P, kocok, N, RP, S, X, pk, T } from "./balon-alat.js";
+import { BAB_SD } from "./balon-soal-sd.js";
+import { BAB_SMA } from "./balon-soal-sma.js";
 
-const BAB = [
+const BAB_SMP = [
   /* ---------- Kelas VII ---------- */
   ["7-1", "VII", "Bilangan Bulat", [
     () => { const a = R(2, 9), b = R(3, 12); return [`Hasil dari ${N(-a)} − (${N(-b)}) adalah …`, N(b - a), `Mengurangi dengan ${N(-b)} sama dengan menambah ${b}.`, [[N(-a - b), "Mengurangi bilangan negatif dianggap sama dengan mengurangi biasa."], [N(a - b), "Tanda hasilnya terbalik."], [N(a + b), "Angkanya dijumlahkan tanpa memperhatikan tanda."]]]; },
@@ -175,9 +168,12 @@ const BAB = [
   ]]
 ];
 
-/* daftar topik untuk pilihan guru; "7-0" dst. = campuran semua bab di kelas itu */
-export const TOPIK = ["VII", "VIII", "IX"].flatMap((k, i) => [
-  { id: `${i + 7}-0`, kelas: k, judul: `Campuran Kelas ${k}` },
+const BAB = [...BAB_SD, ...BAB_SMP, ...BAB_SMA];
+const LANJUT = (b) => /Tingkat Lanjut/.test(b[2]);
+
+/* daftar topik untuk pilihan guru; "7-0" dst. = campuran bab di kelas itu (tanpa bab Tingkat Lanjut) */
+export const TOPIK = ["IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"].flatMap((k, i) => [
+  { id: `${i + 4}-0`, kelas: k, judul: `Campuran Kelas ${k}` },
   ...BAB.filter((b) => b[1] === k).map((b) => ({ id: b[0], kelas: k, judul: b[2] }))
 ]);
 export const BANYAK = 5;
@@ -193,8 +189,12 @@ function buat(f) {
 }
 /* satu set soal: { t: pertanyaan, o: pilihan, k: indeks benar, a: alasan, s: kekeliruan tiap pilihan } */
 export function susunSoal(topik) {
-  const campur = /^([789])-0$/.exec(topik);
-  if (campur) return kocok(BAB.filter((b) => b[0][0] === campur[1])).slice(0, BANYAK).map((b) => buat(P(...b[3])));
+  const campur = /^(\d+)-0$/.exec(topik);
+  if (campur) {
+    /* satu soal per bab dulu; kalau babnya kurang dari 5, ambil soal lain dari bab yang sama */
+    const bab = kocok(BAB.filter((b) => b[0].split("-")[0] === campur[1] && !LANJUT(b)).map((b) => kocok(b[3])));
+    return Array.from({ length: BANYAK }, (_, i) => buat(bab[i % bab.length][Math.floor(i / bab.length)]));
+  }
   return kocok(BAB.find((b) => b[0] === topik)[3]).map(buat);
 }
 export const _uji = { BAB, buat };
