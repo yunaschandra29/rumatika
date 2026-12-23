@@ -134,7 +134,8 @@
       '<div class="k-ket"><span style="--w:#A9C1F8">tuntas dengan lancar</span><span style="--w:#FFD240">tuntas, tetapi banyak keliru atau dibantu kunci</span><span style="--w:var(--garis)">… sedang, – belum</span></div></div>' +
       '<p class="kecil" style="margin-top:8px">Kolom adalah nomor bagian. Angka di kotak adalah banyak jawaban keliru; tanda ✓ berarti tuntas dan karya ini tidak menghitung kekeliruan. Ketuk satu baris untuk rinciannya.</p>' +
       (H.length ? '<section class="k-seksi"><h2>Bagian tersulit: ' + esc(H[0].nama) + '</h2><div class="k-batang" style="--w:#FFD240">' + H.map(function (x) { return '<div><div class="k-jd"><span>' + (x.i + 1) + ". " + esc(x.nama) + "</span><b>" + x.s + " dari " + x.d + " " + unit() + '</b></div><div class="k-g"><u style="width:' + x.p * 100 + '%"></u></div></div>'; }).join("") + "</div>" +
-        (k.saran ? '<div class="k-saran"><h3>Bahas di awal pertemuan berikutnya</h3><p><b>Kekeliruan yang umum di bagian ini:</b> ' + esc(kecil1(k.keliru[H[0].i])) + ".</p><p>" + esc(k.saran[H[0].i]) + "</p></div>" : '<p class="kecil">Tanyakan pada murid langkah mana yang membuat mereka ragu di bagian ini.</p>') + "</section>" : "") + tesKelas();
+        (k.saran ? '<div class="k-saran"><h3>Bahas di awal pertemuan berikutnya</h3><p><b>Kekeliruan yang umum di bagian ini:</b> ' + esc(kecil1(k.keliru[H[0].i])) + ".</p><p>" + esc(k.saran[H[0].i]) + "</p></div>" : '<p class="kecil">Tanyakan pada murid langkah mana yang membuat mereka ragu di bagian ini.</p>') + "</section>" : "") + tesKelas() +
+      '<section class="k-seksi"><h2>Pindahkan ke daftar nilai</h2><p class="kecil">Berkas Excel berisi hasil semua tugas di kelas ini. Karena memuat hasil belajar murid, simpan dan bagikan seperlunya.</p><div><button type="button" class="tombol tombol-garis" data-a="excel">Unduh Excel</button></div></section>';
   }
   function tesKelas() {
     var t = C.tugas.find(function (x) { return x.karya === lihat; });
@@ -146,6 +147,44 @@
     var r = function (j) { return D.reduce(function (n, o) { return n + o[j]; }, 0) / D.length; }, a = r("awal"), b = r("akhir"), g = a < 100 ? (b - a) / (100 - a) : null;
     return '<section class="k-seksi"><h2>Tes awal dan tes akhir</h2><div class="k-batang">' + [["Rata-rata tes awal", a], ["Rata-rata tes akhir", b]].map(function (x) { return '<div><div class="k-jd"><span>' + x[0] + "</span><b>" + Math.round(x[1]) + '</b></div><div class="k-g"><u style="width:' + x[1] + '%"></u></div></div>'; }).join("") + "</div>" +
       '<p class="kecil">Dari ' + D.length + " " + unit() + " yang mengerjakan keduanya." + (g === null ? "" : " N-gain kelas " + g.toFixed(2).replace(".", ",").replace("-", "−") + " (" + (g >= 0.7 ? "tinggi" : g >= 0.3 ? "sedang" : "rendah") + ").") + "</p></section>";
+  }
+  /* ---------- ekspor Excel: berkas dibuat di perangkat guru ---------- */
+  function lembarExcel(klp, akhiran) {
+    var M = C.murid.filter(function (m) { return !!m.anggota === klp; }), T = C.tugas.filter(function (t) { return K[t.karya]; });
+    var kpl = function (a) { return a.map(function (v) { return { v: v, g: "kepala" }; }); };
+    var no = function (m) { return klp ? m.nomor - 100 : m.nomor; }, sebutan = klp ? "Kelompok" : "No. absen";
+    var tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    var atas = function (j) { return [[{ v: j + " " + C.kelas.nama, g: "judul" }], [{ v: G.unit + " · diunduh " + tgl + (klp ? " · hasil milik kelompok, bukan perorangan" : ""), g: "redup" }], []]; };
+    var L = [{ nama: "Rekap" + akhiran, beku: 4, lebar: [klp ? 11 : 10, klp ? 24 : 30].concat(T.reduce(function (a) { return a.concat(17, 13); }, [])),
+      baris: atas("Rekap").concat([kpl([sebutan, klp ? "Anggota (no. absen)" : "Nama (isi sendiri)"].concat(T.reduce(function (a, t) { var k = K[t.karya]; return a.concat(k.judul + ": bagian tuntas (dari " + k.misi.length + ")", k.judul + ": ketuntasan"); }, [])))],
+        M.map(function (m) { return [no(m), klp ? m.anggota.join(", ") : null].concat(T.reduce(function (a, t) { var h = hasil(m, t.karya), n = K[t.karya].misi.length, d = K[t.karya].misi.filter(function (_, i) { return h[i + 1] && h[i + 1].selesai; }).length; return a.concat(d, { v: d / n, g: "persen" }); }, [])); })) },
+    { nama: "Rincian" + akhiran, beku: 4, lebar: [10, 34, 9, 34, 18, 14, 14, 14].concat(klp ? [22] : []),
+      baris: atas("Rincian per bagian").concat([kpl([sebutan, "Karya", "Bagian", "Nama bagian", "Status", "Keliru pertama kali", "Keliru terakhir", "Dibantu kunci"].concat(klp ? ["Yang ikut (no. absen)"] : []))],
+        M.reduce(function (a, m) { T.forEach(function (t) { var k = K[t.karya], h = hasil(m, t.karya); k.misi.forEach(function (n, i) { var x = h[i + 1], s = x && x.selesai; a.push([no(m), k.judul, i + 1, n, !x ? "Belum" : s ? "Tuntas" : "Sedang dikerjakan", s ? x.awal : null, s ? x.keliru : null, s ? (x.dibantu ? "Ya" : "Tidak") : null].concat(klp ? [x && x.oleh ? x.oleh.join(", ") : null] : [])); }); }); return a; }, [])) }];
+    var S = [];
+    M.forEach(function (m) { T.forEach(function (t) {
+      var o = {}; C.tes.forEach(function (x) { if (x.murid === m.id && x.karya === t.karya) o[x.jenis] = x.skor; });
+      if (!t.tes && o.awal === undefined && o.akhir === undefined) return;
+      var dua = o.awal !== undefined && o.akhir !== undefined && o.awal < 100;
+      S.push([no(m), K[t.karya].judul, o.awal, o.akhir, dua ? { v: Math.round((o.akhir - o.awal) / (100 - o.awal) * 100) / 100, g: "desimal" } : null]);
+    }); });
+    if (S.length) L.push({ nama: "Tes" + akhiran, beku: 4, lebar: [10, 34, 12, 12, 12], baris: atas("Tes awal dan tes akhir").concat([kpl([sebutan, "Karya", "Tes awal", "Tes akhir", "N-gain"])], S) });
+    return L;
+  }
+  function unduhExcel() {
+    var utama = kel(), lain = C.murid.filter(function (m) { return !!m.anggota !== utama && C.hasil.some(function (h) { return h.murid === m.id; }); }).length;
+    var L = lembarExcel(utama, "").concat(lain ? lembarExcel(!utama, utama ? " (sendiri)" : " (kelompok)") : []);
+    L.push({ nama: "Keterangan", lebar: [100], baris: [[{ v: "Cara membaca", g: "judul" }],
+      ["Rumatika tidak menyimpan nama murid. Isi kolom Nama sendiri sesuai nomor absen."],
+      ["Ketuntasan adalah banyak bagian yang selesai dibagi banyak bagian di karya itu. Ini bukan nilai penguasaan materi."],
+      ["Kolom keliru yang kosong berarti belum tuntas, atau karya itu tidak mencatat banyak jawaban keliru."],
+      ["Tes awal dan tes akhir terdiri atas 5 soal dengan skor 0 sampai 100, dan hanya ada di karya yang mendukungnya."],
+      ["N-gain = (tes akhir - tes awal) : (100 - tes awal). Rendah di bawah 0,3; sedang 0,3 sampai kurang dari 0,7; tinggi mulai 0,7. Kosong jika salah satu tes belum dikerjakan atau tes awal sudah 100."],
+      ["Di mode kelompok, hasil dan skor tes adalah milik kelompok, bukan nilai tiap murid."],
+      ["Berkas ini memuat hasil belajar murid. Simpan dan bagikan seperlunya."]] });
+    var d = new Date(), dua = function (n) { return (n < 10 ? "0" : "") + n; };
+    REXCEL.unduh("Hasil " + C.kelas.nama.replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim() + " " + d.getFullYear() + "-" + dua(d.getMonth() + 1) + "-" + dua(d.getDate()) + ".xlsx", L);
+    RK.kabar("Berkas Excel sedang diunduh.");
   }
   function tugas() {
     if (!C.tugas.length) return kosongTugas;
@@ -193,6 +232,7 @@
     tab: function (x) { tab = x; gambar(); if (x !== "akun" && C) muatKelas().catch(galat); },
     pantaukan: function (x) { lihat = x; tab = "pantau"; gambar(); scrollTo(0, 0); },
     salin: function () { RK.salin("Masuk " + C.kelas.nama + " di https://rumatika.id/kelas/#" + C.kelas.kode + " dengan kode " + C.kelas.kode + (kel() ? " dan pilih kelompokmu." : " dan nomor absenmu."), "Undangan tersalin. Tempel di grup kelas."); },
+    excel: function () { muatKelas().then(function () { if (C) unduhExcel(); }).catch(galat); },
     layar: function () {
       var q = qrcode(0, "M"); q.addData("https://rumatika.id/kelas/#" + C.kelas.kode); q.make();
       RK.dialog('<p>Pindai, atau buka <b>rumatika.id/kelas</b> lalu tulis kode</p><strong class="k-kode">' + esc(C.kelas.kode) + '</strong><div class="k-qr" role="img" aria-label="Kode QR halaman masuk kelas">' + q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }) + "</div><p>" + esc(C.kelas.nama) + '</p><button type="button" class="tombol tombol-garis" data-tutup>Tutup</button>', "k-layar");
