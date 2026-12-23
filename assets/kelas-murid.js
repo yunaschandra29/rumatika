@@ -28,22 +28,44 @@
     };
   }
 
+  /* gerbang: pilih masuk sebagai guru atau murid */
+  function gerbang() {
+    var satu = function (j, ke, judul, teks) { return '<a class="k-pilihan" href="' + ke + '" data-pintu="' + j + '">' + RK.pintu(j) + "<b>" + judul + "</b><span>" + teks + "</span></a>"; };
+    akar.innerHTML = '<div class="k-gerbang"><h1>Siapa yang mau masuk?</h1><div class="k-dinding">' +
+      satu("guru", "/kelas/guru/", "Saya guru", "Buat kelas dan pantau hasil murid") + satu("murid", "#murid", "Saya murid", "Masuk dengan kode dari gurumu") + "</div></div>";
+  }
+  akar.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-pintu]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault(); if ($(".k-buka", akar)) return;
+    a.classList.add("k-buka");
+    setTimeout(function () { a.classList.remove("k-buka"); location.href = a.getAttribute("href"); }, 480);
+  });
+  function dariAlamat() {
+    var m = /^#([A-Za-z]+-\d{3})$/.exec(location.hash);
+    if (m) { kode = m[1].toUpperCase(); return RK.api("POST", "m/masuk", { kode: kode }).then(pilihMasuk, layarKode); }
+    if (location.hash === "#murid") layarKode(); else gerbang();
+    return Promise.resolve();
+  }
+  addEventListener("hashchange", function () { if (!sesi()) { dariAlamat(); scrollTo(0, 0); } });
+
   function layarKode() {
-    akar.innerHTML = '<div class="k-papan"><h1>Masuk kelas</h1><p>Tulis kode dari gurumu.</p></div>' +
-      '<form class="k-kotak k-tumpuk k-isian" style="margin-top:16px"><div><label for="ik">Kode kelas</label><input class="k-besar" id="ik" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TENDA-123" required></div>' +
+    if (location.hash !== "#murid") history.replaceState(null, "", location.pathname + "#murid");
+    akar.innerHTML = RK.ruang("murid", "Halo! Mau belajar apa hari ini?", "Tulis kode kelas dari gurumu, lalu masuk.",
+      '<form class="k-tumpuk k-isian"><div><label for="ik">Kode kelas</label><input class="k-besar k-kode-isi" id="ik" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TENDA-123" required></div>' +
       '<p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Lanjut</button></form>' +
-      '<p class="kecil" style="margin-top:18px">Bapak/Ibu guru? <a href="/kelas/guru/">Masuk ke halaman guru</a></p>';
+      '<p class="kecil">Kodenya ada di layar kelas atau di pesan gurumu. <a href="/kelas/">Bukan murid?</a></p>');
     $("#ik").value = kode;
     kirimForm($("form", akar), function () {
       return RK.api("POST", "m/masuk", { kode: $("#ik").value }).then(function (d) { kode = d.kelas.kode; pilihMasuk(d); });
     });
   }
   function layarNomor(kelas) {
-    akar.innerHTML = '<div class="k-papan"><h1>' + esc(kelas.nama) + "</h1><p>Berapa nomor absenmu?</p></div>" +
-      '<form class="k-kotak k-tumpuk k-isian" style="margin-top:16px"><div><label for="nm">Nomor absen</label><input class="k-besar" id="nm" inputmode="numeric" maxlength="2" autocomplete="off" required></div>' +
+    akar.innerHTML = RK.ruang("murid", esc(kelas.nama), "Berapa nomor absenmu?",
+      '<form class="k-tumpuk k-isian"><div><label for="nm">Nomor absen</label><input class="k-besar" id="nm" inputmode="numeric" maxlength="2" autocomplete="off" required></div>' +
       '<div><label for="pn">PIN 4 angka</label><input class="k-besar" id="pn" inputmode="numeric" maxlength="4" autocomplete="off" required></div>' +
       '<p class="kecil">Baru pertama masuk? Buat PIN sendiri dan ingat baik-baik. Jangan pakai tanggal lahir.</p>' +
-      '<p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Masuk</button><button type="button" class="tombol tombol-garis" id="kembali">Ganti kode</button></form>';
+      '<p class="k-galat" role="alert" hidden></p><button type="submit" class="tombol tombol-utama">Masuk</button><button type="button" class="tombol tombol-garis" id="kembali">Ganti kode</button></form>');
     $("#kembali").onclick = layarKode;
     kirimForm($("form", akar), function () {
       return masuk({ kode: kode, nomor: $("#nm").value.trim(), pin: $("#pn").value });
@@ -243,9 +265,7 @@
 
   RK.karya().then(function (d) {
     K = d;
-    var m = /^#([A-Za-z]+-\d{3})$/.exec(location.hash);
-    if (m) kode = m[1].toUpperCase();
-    if (m && !sesi()) return RK.api("POST", "m/masuk", { kode: kode }).then(pilihMasuk, layarKode);
+    if (!sesi()) return dariAlamat();
     return muat();
   }).catch(function () { akar.innerHTML = '<div class="k-kosong"><h2>Halaman belum termuat</h2><p>Periksa sambungan internet, lalu muat ulang halaman ini.</p></div>'; });
 })();

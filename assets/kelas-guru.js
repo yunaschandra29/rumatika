@@ -10,8 +10,10 @@
 
   /* ---------- masuk ---------- */
   function layarMasuk() {
-    akar.innerHTML = '<div class="k-papan"><h1>Lihat di mana murid Anda salah paham</h1><p>Buat kode kelas, pilih gim, lalu pantau hasilnya per misi. Gratis untuk semua guru.</p><div id="tombol-google" style="min-height:44px"></div><p class="k-info" style="font-size:.9rem">Bisa memakai akun belajar.id atau Gmail. Rumatika tidak pernah menerima kata sandi Anda.</p></div>' +
-      '<p class="kecil" style="margin-top:16px">Murid tidak perlu akun. Mereka masuk di <a href="/kelas/">rumatika.id/kelas</a> dengan kode dari Anda. <a href="/privasi/">Kebijakan Privasi</a></p>';
+    akar.innerHTML = RK.ruang("guru", "Selamat datang, Bapak/Ibu guru", "Lihat di mana murid Anda salah paham, langsung dari hasil mereka bermain.",
+      '<div class="k-tumpuk"><h2>Masuk dengan Google</h2><div id="tombol-google" style="min-height:44px"></div><p class="k-info kecil">Bisa memakai akun belajar.id atau Gmail. Rumatika tidak pernah menerima kata sandi Anda.</p>' +
+      '<ul class="k-dapat"><li>Buat kelas dan bagikan kodenya</li><li>Tugaskan gim, MPI, atau lab maya</li><li>Pantau hasilnya per bagian</li></ul></div>' +
+      '<p class="kecil">Gratis untuk semua guru. <a href="/privasi/">Kebijakan Privasi</a> · <a href="/kelas/">Bukan guru?</a></p>');
     var info = $(".k-info");
     if (/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent)) info.textContent = "Halaman ini terbuka di dalam aplikasi lain, dan Google tidak mengizinkan login dari sana. Buka rumatika.id/kelas/guru di Chrome atau Safari.";
     function pasang() {
