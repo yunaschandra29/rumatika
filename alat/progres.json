@@ -1,5 +1,15 @@
 [
  {
+  "id": "lab-regresi",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "Lab Maya",
+  "judul": "Lab Regresi",
+  "topik": "Regresi linear: diagram pencar, residu, garis terbaik, pencilan, dan ramalan",
+  "status": "Tayang",
+  "catatan": "2,1 MB"
+ },
+ {
   "id": "langkah-penyusup",
   "fase": "F",
   "jenjang": "SMA",
@@ -718,16 +728,6 @@
   "topik": "Aritmetika sosial",
   "status": "Tayang",
   "catatan": "7 MB"
- },
- {
-  "id": "lab-regresi",
-  "fase": "F",
-  "jenjang": "SMA",
-  "jenis": "Lab Maya",
-  "judul": "Lab Regresi",
-  "topik": "Model linear terbaik",
-  "status": "Segera hadir",
-  "catatan": "Kartu sudah ada, berkas belum dikirim"
  },
  {
   "id": "video-timbangan-persamaan",

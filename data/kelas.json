@@ -106,6 +106,26 @@
    "fase": "D"
   },
   {
+   "id": "lab-regresi",
+   "judul": "Lab Regresi",
+   "topik": "Regresi linear dan garis terbaik",
+   "fase": "F",
+   "url": "karya/fase-f/lab-regresi/",
+   "sampul": "assets/img/lab-regresi.webp",
+   "kunci": [
+    "rumatika:lab-regresi"
+   ],
+   "misi": [
+    "Pegas dan Beban",
+    "Warung Es",
+    "Teh Mendingin",
+    "Janji Panen Kangkung",
+    "Nota yang Janggal",
+    "Payung Bikin Macet?",
+    "Kuis"
+   ]
+  },
+  {
    "id": "langkah-penyusup",
    "judul": "Langkah Penyusup",
    "topik": "Eksponen dan logaritma (Tingkat Lanjut)",

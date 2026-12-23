@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "lab-regresi",
+      "judul": "Lab Regresi",
+      "fase": "F",
+      "jenis": "Lab Maya",
+      "topik": "Regresi linear: diagram pencar, residu, garis terbaik, pencilan, dan ramalan",
+      "tujuan": "Menemukan garis terbaik dengan tangan sendiri di Papan Pegas: titik data menjadi paku, garis menjadi tongkat, dan residu menjadi pegas. Saat tongkat dilepas, pegas menariknya sampai diam tepat di garis kuadrat terkecil. Murid mengukur data di tiga meja percobaan, yaitu Pegas dan Beban, Warung Es dengan satu hari yang janggal, dan Teh Mendingin yang ternyata tidak cocok dengan garis lurus. Dilengkapi empat kartu materi dengan Cek Paham, Data Kelasku untuk data sendiri, tiga Misi Ramalan, kuis 10 soal dengan tiga kesempatan, dan laporan belajar A4. Semua bagian terbuka sejak awal.",
+      "durasi": 90,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "ŷ = a + bx",
+      "url": "karya/fase-f/lab-regresi/",
+      "sampul": "assets/img/lab-regresi.webp",
+      "ukuran": "2,1 MB",
+      "video": ""
+    },
+    {
       "id": "langkah-penyusup",
       "judul": "Langkah Penyusup",
       "fase": "F",
@@ -1115,19 +1130,6 @@
       "url": "karya/fase-d/bendahara-baru/",
       "sampul": "assets/img/bendahara-baru.webp",
       "ukuran": "7 MB",
-      "video": ""
-    },
-    {
-      "id": "lab-regresi",
-      "judul": "Lab Regresi",
-      "fase": "F",
-      "jenis": "Lab Maya",
-      "topik": "Model linear terbaik",
-      "tujuan": "Mencocokkan garis lurus terbaik pada data dua variabel dan membaca kemiringannya.",
-      "durasi": 25,
-      "perangkat": "Proyektor dan HP",
-      "simbol": "ŷ = a + bx",
-      "url": "",
       "video": ""
     }
   ]

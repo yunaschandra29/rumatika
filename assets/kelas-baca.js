@@ -66,6 +66,16 @@ window.RBACA = (function () {
       return a;
     };
   }
+  function labRegresi(s) {
+    var meja = urut(3, function (i) {
+      var m = (s.meja || [])[i] || {}, q = Object.values(m.q || {}), k = (m.tries || 0) + jumlah(q, function (x) { return x.n; });
+      return m.done ? selesai({ keliru: k, bintang: bintangKeliru(k, [5, 7, 5][i]), dibantu: !!m.oto || q.some(function (x) { return x.done && !x.ok; }) }) : (m.pts || []).length ? { sentuh: true } : null;
+    });
+    var misi = urut(3, function (i) { var m = (s.mis || {})["m" + (i + 1)]; return m && (m.selesai ? selesai({ keliru: m.wrong || 0, bintang: bintangKeliru(m.wrong || 0, 3), dibantu: Object.values(m.q || {}).some(function (x) { return x.done && !x.ok; }) }) : { sentuh: true }); });
+    var d = (s.kuis || {}).d || [], kuis = [];
+    for (var i = 0; i < 10; i++) kuis.push(d[i] && (d[i].n || d[i].done) ? d[i] : null);
+    return meja.concat(misi, [soal(kuis, function (x) { return { beres: x.done, keliru: x.n, kunci: !x.ok }; })]);
+  }
   function peta(n, f) { return function (s) { return urut(n, function (i) { return f(s, i); }); }; }
 
   return {
@@ -88,6 +98,7 @@ window.RBACA = (function () {
     "akademi-sigap": function (d) { return urut(6, function (i) { var x = ((d.S || {}).sesi || {})[i + 1]; if (!x) return null; if (!x.tuntas) return { sentuh: true }; var q = (x.lat || []).filter(Boolean), k = jumlah(q, function (y) { return (y.coba || 1) - 1; }); return selesai(q.length ? { keliru: k, bintang: bintangKeliru(k, q.length) } : {}); }); },
     "piksel-tak-hingga": peta(4, function (s, i) { return sederhana((s.mdone || {})["m" + (i + 1)], ((s.read || {})["m" + (i + 1)])); }),
     "lapis-lereng": function (s) { return kode(["d1", "d2", "d3", "d4"], ["a", "b", "c"]).map(function (ids, i) { return perId(s.drill, ids, function (x) { return { beres: x.done, keliru: x.tries - (x.ok ? 1 : 0), kunci: x.done && !x.ok }; }) || ((s.read || {})["m" + (i + 1)] ? { sentuh: true } : null); }); },
+    "lab-regresi": labRegresi,
     "lab-anuitas": peta(3, function (s, i) { var m = (s.mis || {})["m" + (i + 1)]; return m && (m.ok ? selesai({ keliru: m.wrong || 0, bintang: bintangKeliru(m.wrong || 0, 3) }) : { sentuh: true }); }),
     "kapten-ubin": kapten, "kapten-keliling": kapten, "kalkir-cermin": drillModul, "jangka-benang": drillModul,
     "bengkel-kemas": peta(7, function (s, i) { var r = (s.st || {})[i + 1]; if (!r) return null; if (!r.done) return { sentuh: true }; var q = (r.res || []).filter(Boolean), k = jumlah(q, function (x) { return (x.att || 1) - 1; }); return selesai({ keliru: k, bintang: bintangKeliru(k, q.length || 1), dibantu: q.some(function (x) { return x.key; }) }); }),

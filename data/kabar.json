@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "lab-regresi",
+   "judul": "Lab Regresi",
+   "jenis": "Lab Maya",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "langkah-penyusup",
    "judul": "Langkah Penyusup",
    "jenis": "Gim",
@@ -503,13 +510,6 @@
    "jenis": "Gim",
    "fase": "D",
    "siap": true
-  },
-  {
-   "id": "lab-regresi",
-   "judul": "Lab Regresi",
-   "jenis": "Lab Maya",
-   "fase": "F",
-   "siap": false
   }
  ],
  "video": [
