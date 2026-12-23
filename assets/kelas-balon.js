@@ -94,8 +94,7 @@ window.RBALON = (function () {
     var kel = x.kelas.mode === "kelompok", J = jam(), tutup = false, sibuk = false, narik = false, urut = 0, tanda = "", detikLalu = 0, lengkap = 0, naik = {}, banyakIkut = -1;
     var pg = document.createElement("div");
     pg.className = "b-pg"; pg.setAttribute("role", "dialog"); pg.setAttribute("aria-label", "Balon Kelas");
-    pg.innerHTML = '<div class="b-langit" aria-hidden="true"><i class="b-awan" style="left:58%;bottom:34%"></i><i class="b-awan" style="left:84%;bottom:56%;scale:.7"></i><i class="b-awan" style="left:50%;bottom:78%;scale:.85"></i>' +
-      '<div class="b-bukit"></div><div class="b-ruang">' + TANDA.map(function (t) { return '<u style="--h:' + t[0] / PUNCAK + '"><span>' + t[1] + " " + m(t[0]) + "</span></u>"; }).join("") + '<div class="b-lintasan"></div></div></div><section class="b-kartu"></section>' +
+    pg.innerHTML = '<div class="b-langit" aria-hidden="true"><div class="b-ruang">' + TANDA.map(function (t) { return '<u style="--h:' + t[0] / PUNCAK + '"><span>' + t[1] + " " + m(t[0]) + "</span></u>"; }).join("") + '<div class="b-lintasan"></div></div></div><section class="b-kartu"></section>' +
       '<div class="b-alat"><button type="button" data-p="suara">Suara: nyala</button><button type="button" data-p="tutup">Tutup</button></div>';
     document.body.appendChild(pg); document.documentElement.style.overflow = "hidden";
     var kartu = $(".b-kartu", pg), lintas = $(".b-lintasan", pg);

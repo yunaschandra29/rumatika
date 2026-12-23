@@ -135,7 +135,7 @@ button.k-r:hover { background: var(--biru-muda); }
 
 /* Balon Kelas (assets/kelas-balon.js) */
 .b-intro { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
-.b-intro-langit { display: flex; justify-content: space-evenly; align-items: flex-end; height: 170px; border-radius: 20px; overflow: hidden; background: linear-gradient(#2554D6, #A9C8FA); padding: 0 8%; }
+.b-intro-langit { display: flex; justify-content: space-evenly; align-items: flex-end; height: 170px; border-radius: 20px; overflow: hidden; background: #5FA3E4 url("/assets/img/balon-langit.webp") 86% 100% / cover; padding: 0 8%; }
 .b-intro-langit span { width: 66px; translate: 0 -54px; }
 .b-intro-langit span:nth-child(2) { translate: 0 -14px; }
 .b-intro-langit span:nth-child(3) { translate: 0 -34px; }
@@ -145,10 +145,7 @@ button.k-r:hover { background: var(--biru-muda); }
 .b-rekap { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--garis); }
 
 .b-pg { position: fixed; inset: 0; z-index: 55; display: grid; grid-template-columns: minmax(0, 57fr) minmax(0, 43fr); color: var(--tinta); font-family: var(--f-teks); overflow: hidden; }
-.b-langit { position: absolute; inset: 0; background: linear-gradient(#122C74 0, #2554D6 26%, #6D9DF3 62%, #CFE2FF 100%); }
-.b-bukit { position: absolute; inset: auto 0 0; height: 15%; background: radial-gradient(60% 170% at 22% 100%, #1F7A4D 0 70%, transparent 71%), radial-gradient(55% 140% at 82% 100%, #2B9660 0 70%, transparent 71%), linear-gradient(transparent 60%, #1F7A4D 60%); }
-.b-awan { position: absolute; width: 130px; height: 34px; border-radius: 40px; background: #fff; opacity: .55; }
-.b-awan::before { content: ""; position: absolute; left: 28px; bottom: 12px; width: 62px; height: 48px; border-radius: 50%; background: inherit; }
+.b-langit { position: absolute; inset: 0; background: #5FA3E4 url("/assets/img/balon-langit.webp") 50% 100% / cover; }
 .b-ruang { position: absolute; left: 57%; right: 0; top: 0; bottom: 0; --dasar: 7%; --naik: 73%; }
 .b-ruang u { position: absolute; left: 12px; right: 12px; bottom: calc(var(--dasar) + var(--h) * var(--naik)); border-bottom: 1.5px dashed rgba(255, 255, 255, .6); text-decoration: none; }
 .b-ruang u span { position: absolute; right: 0; bottom: 3px; font: 500 .82rem var(--f-ukur); color: #fff; background: rgba(15, 30, 69, .72); border-radius: 6px; padding: 2px 7px; }
@@ -211,7 +208,7 @@ button.k-r:hover { background: var(--biru-muda); }
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   .b-pg { grid-template-columns: minmax(0, 1fr); grid-template-rows: 34% minmax(0, 1fr); }
   .b-kartu { grid-row: 2; margin: 0 8px 8px; }
-  .b-langit { bottom: 62%; }
+  .b-langit { bottom: 62%; background-position: 50% 88%; }
   .b-ruang { left: 0; --dasar: 17%; --naik: 50%; }
   .b-ruang u:nth-of-type(3) span { display: none; }
   .b-balon { --l: clamp(24px, calc(100cqw / var(--n)), 25cqh); }
