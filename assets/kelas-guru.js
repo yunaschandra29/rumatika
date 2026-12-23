@@ -221,15 +221,16 @@
     akar.innerHTML = (C ? '<div class="k-papan"><div class="k-atas"><select class="k-pilih" id="pk" aria-label="Pilih kelas">' + daftar.map(function (k) { return '<option value="' + k.id + '"' + (k.id === aktif ? " selected" : "") + ">" + esc(k.nama) + "</option>"; }).join("") + '</select><button type="button" class="tombol tombol-garis" data-a="baru">Buat kelas</button></div>' +
       '<div><p>Kode masuk murid di rumatika.id/kelas</p><p class="k-kode">' + esc(C.kelas.kode) + '</p></div><div class="k-baris"><button type="button" class="tombol k-kuning" data-a="layar">Tampilkan di layar kelas</button><button type="button" class="tombol tombol-garis" data-a="salin">Salin undangan</button><button type="button" class="tombol tombol-garis" data-a="jeda" aria-pressed="' + !!C.kelas.jeda + '">' + (C.kelas.jeda ? "Lanjutkan permainan" : "Jeda semua gawai") + "</button></div>" + (C.kelas.jeda ? "<p><b>Permainan sedang dijeda.</b> Layar murid meminta mereka meletakkan gawai.</p>" : "") + "</div>"
       : '<div class="k-papan"><h1>Selamat datang, ' + esc(G.nama) + '</h1><p>Mulai dengan membuat kelas pertama. Kodenya langsung bisa dibagikan ke murid.</p><div><button type="button" class="tombol k-kuning" data-a="baru">Buat kelas pertama</button></div></div>') +
-      '<div class="k-tab" role="tablist">' + (C ? [["pantau", "Pantau"], ["tugas", "Tugas"], ["murid", kel() ? "Kelompok" : "Murid"], ["akun", "Akun"]] : [["pantau", "Mulai"], ["akun", "Akun"]]).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="tab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
-      '<div role="tabpanel">' + (tab === "akun" ? akun() : !C ? '<ol class="k-tumpuk" style="padding-left:1.2em;margin:0"><li>Buat kelas dan ambil kodenya.</li><li>Pilih gim atau MPI sebagai tugas.</li><li>Bagi kelompok, atau biarkan murid masuk dengan nomor absen masing-masing.</li><li>Pantau hasilnya di sini.</li></ol>' : tab === "tugas" ? tugas() : tab === "murid" ? murid() : pantau()) + "</div>";
+      '<div class="k-tab" role="tablist">' + (C ? [["pantau", "Pantau"], ["tugas", "Tugas"], ["balon", "Pembuka"], ["murid", kel() ? "Kelompok" : "Murid"], ["akun", "Akun"]] : [["pantau", "Mulai"], ["akun", "Akun"]]).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="tab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div role="tabpanel">' + (tab === "akun" ? akun() : !C ? '<ol class="k-tumpuk" style="padding-left:1.2em;margin:0"><li>Buat kelas dan ambil kodenya.</li><li>Pilih gim atau MPI sebagai tugas.</li><li>Bagi kelompok, atau biarkan murid masuk dengan nomor absen masing-masing.</li><li>Pantau hasilnya di sini.</li></ol>' : tab === "tugas" ? tugas() : tab === "murid" ? murid() : tab === "balon" ? (kel() && !baris().length ? kosongKelompok : '<div id="balon"></div>') : pantau()) + "</div>";
+    if ($("#balon")) RBALON.tab($("#balon"), { kelas: C.kelas, terdaftar: kel() ? baris().length : 0, segar: function () { if (C && G) muatKelas().catch(galat); } });
   }
 
   /* ---------- tindakan ---------- */
   function cariMurid(id) { return C.murid.find(function (m) { return m.id === id; }); }
   function kls(sisa) { return "kelas/" + aktif + (sisa || ""); }
   var A = {
-    tab: function (x) { tab = x; gambar(); if (x !== "akun" && C) muatKelas().catch(galat); },
+    tab: function (x) { tab = x; gambar(); if (x !== "akun" && x !== "balon" && C) muatKelas().catch(galat); },
     pantaukan: function (x) { lihat = x; tab = "pantau"; gambar(); scrollTo(0, 0); },
     salin: function () { RK.salin("Masuk " + C.kelas.nama + " di https://rumatika.id/kelas/#" + C.kelas.kode + " dengan kode " + C.kelas.kode + (kel() ? " dan pilih kelompokmu." : " dan nomor absenmu."), "Undangan tersalin. Tempel di grup kelas."); },
     excel: function () { muatKelas().then(function () { if (C) unduhExcel(); }).catch(galat); },

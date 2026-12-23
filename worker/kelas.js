@@ -11,6 +11,7 @@
     k_guru   identitas Google dan biodata, dibuat hanya setelah guru menyetujui Kebijakan Privasi
     k_sesi   sidik (SHA-256) token sesi, bukan tokennya
     k_kelas, k_tugas, k_murid, k_hasil, k_tes
+    k_balon, k_balon_jawab   gim pembuka Balon Kelas, lihat worker/balon.js
     k_aktif  bulan + sidik murid, tanpa identitas; dipakai untuk hitungan pemakai dan tetap ada
              setelah kelas dihapus (garam sidiknya ikut terhapus bersama kelas)
 
@@ -21,6 +22,7 @@
 */
 import KELAS from "../data/kelas.json";
 import { SOAL } from "./kelas-soal.js";
+import { SKEMA_BALON, balonAktif, balonGuru, balonMurid, hapusBalonKelas } from "./balon.js";
 
 const KARYA = new Map(KELAS.karya.map((k) => [k.id, k]));
 const VERSI_PRIVASI = "2026-12-23";
@@ -42,7 +44,8 @@ const SKEMA = [
   "CREATE TABLE IF NOT EXISTS k_murid (id TEXT PRIMARY KEY, kelas TEXT NOT NULL, nomor INTEGER NOT NULL, garam TEXT NOT NULL, pin TEXT, gagal INTEGER NOT NULL DEFAULT 0, kunci INTEGER NOT NULL DEFAULT 0, pesan TEXT, anggota TEXT, hadir TEXT, hadirTanggal TEXT, dibuat INTEGER NOT NULL, UNIQUE (kelas, nomor))",
   "CREATE TABLE IF NOT EXISTS k_hasil (murid TEXT NOT NULL, karya TEXT NOT NULL, misi INTEGER NOT NULL, selesai INTEGER NOT NULL DEFAULT 0, awal INTEGER, keliru INTEGER, bintang INTEGER, dibantu INTEGER NOT NULL DEFAULT 0, kali INTEGER NOT NULL DEFAULT 0, catatan TEXT, oleh TEXT, waktu INTEGER NOT NULL, PRIMARY KEY (murid, karya, misi))",
   "CREATE TABLE IF NOT EXISTS k_tes (murid TEXT NOT NULL, karya TEXT NOT NULL, jenis TEXT NOT NULL, jawaban TEXT NOT NULL, skor INTEGER NOT NULL, waktu INTEGER NOT NULL, PRIMARY KEY (murid, karya, jenis))",
-  "CREATE TABLE IF NOT EXISTS k_aktif (bulan TEXT NOT NULL, murid TEXT NOT NULL, kelas TEXT NOT NULL, PRIMARY KEY (bulan, murid))"
+  "CREATE TABLE IF NOT EXISTS k_aktif (bulan TEXT NOT NULL, murid TEXT NOT NULL, kelas TEXT NOT NULL, PRIMARY KEY (bulan, murid))",
+  ...SKEMA_BALON
 ];
 
 let siap = false;
@@ -164,6 +167,7 @@ async function muridMilik(db, guru, id) {
 
 /* ---------- penghapusan ---------- */
 const HAPUS_ISI = (syarat) => [
+  ...hapusBalonKelas(syarat),
   `DELETE FROM k_sesi WHERE jenis = 'murid' AND ref IN (SELECT id FROM k_murid WHERE kelas IN (${syarat}))`,
   `DELETE FROM k_hasil WHERE murid IN (SELECT id FROM k_murid WHERE kelas IN (${syarat}))`,
   `DELETE FROM k_tes WHERE murid IN (SELECT id FROM k_murid WHERE kelas IN (${syarat}))`,
@@ -310,6 +314,10 @@ async function guruApi(metode, jalur, request, env, url) {
 
   if (a === "kelas" && id) {
     const k = await kelasMilik(db, g, id);
+    if (b === "balon") {
+      const r = await balonGuru(db, k, metode, c, () => isi(request), { json, tolak, acak });
+      if (r) return r;
+    }
     if (metode === "GET" && !b) {
       const [tugas, murid, hasil, tes] = await Promise.all([
         semua(db.prepare("SELECT karya, tes FROM k_tugas WHERE kelas = ?1 ORDER BY dibuat").bind(k.id)),
@@ -343,7 +351,7 @@ async function guruApi(metode, jalur, request, env, url) {
       // kelompok yang tidak dipakai lagi dihapus beserta hasilnya (guru sudah diperingatkan di layar)
       const sisa = "SELECT id FROM k_murid WHERE kelas = ?1 AND nomor > ?2";
       await db.batch([
-        ...["DELETE FROM k_sesi WHERE jenis = 'murid' AND ref IN (" + sisa + ")", "DELETE FROM k_hasil WHERE murid IN (" + sisa + ")", "DELETE FROM k_tes WHERE murid IN (" + sisa + ")", "DELETE FROM k_murid WHERE kelas = ?1 AND nomor > ?2"].map((q) => db.prepare(q).bind(k.id, KELOMPOK + K.length)),
+        ...["DELETE FROM k_sesi WHERE jenis = 'murid' AND ref IN (" + sisa + ")", "DELETE FROM k_hasil WHERE murid IN (" + sisa + ")", "DELETE FROM k_tes WHERE murid IN (" + sisa + ")", "DELETE FROM k_balon_jawab WHERE murid IN (" + sisa + ")", "DELETE FROM k_murid WHERE kelas = ?1 AND nomor > ?2"].map((q) => db.prepare(q).bind(k.id, KELOMPOK + K.length)),
         ...K.map((x, i) => db.prepare("INSERT INTO k_murid (id, kelas, nomor, garam, anggota, dibuat) VALUES (?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(kelas, nomor) DO UPDATE SET hadir = CASE WHEN anggota = excluded.anggota THEN hadir ELSE NULL END, anggota = excluded.anggota").bind(acak(), k.id, KELOMPOK + i + 1, acak(), JSON.stringify(x), Date.now()))
       ]);
       return json({ ok: true });
@@ -383,7 +391,7 @@ async function guruApi(metode, jalur, request, env, url) {
       return json({ ok: true });
     }
     if (metode === "DELETE" && !b) {
-      await db.batch(["DELETE FROM k_sesi WHERE jenis = 'murid' AND ref = ?1", "DELETE FROM k_hasil WHERE murid = ?1", "DELETE FROM k_tes WHERE murid = ?1", "DELETE FROM k_murid WHERE id = ?1"].map((s) => db.prepare(s).bind(m.id)));
+      await db.batch(["DELETE FROM k_sesi WHERE jenis = 'murid' AND ref = ?1", "DELETE FROM k_hasil WHERE murid = ?1", "DELETE FROM k_tes WHERE murid = ?1", "DELETE FROM k_balon_jawab WHERE murid = ?1", "DELETE FROM k_murid WHERE id = ?1"].map((s) => db.prepare(s).bind(m.id)));
       return json({ ok: true });
     }
   }
@@ -457,9 +465,13 @@ async function muridApi(metode, jalur, request, env, url) {
       semua(db.prepare("SELECT karya, jenis, skor FROM k_tes WHERE murid = ?1").bind(m.id))
     ]);
     const kelompok = m.anggota ? { nomor: m.nomor - KELOMPOK, anggota: daftar(m.anggota), hadir: m.hadirTanggal === hariIni() ? daftar(m.hadir) : null } : null;
-    return json({ nomor: m.nomor, kelompok, kelas: { nama: m.nama, kode: m.kode, jeda: m.jeda }, pesan: m.pesan, tugas, hasil, tes });
+    return json({ nomor: m.nomor, kelompok, kelas: { nama: m.nama, kode: m.kode, jeda: m.jeda }, balon: await balonAktif(db, m.kelas), pesan: m.pesan, tugas, hasil, tes });
   }
-  if (metode === "GET" && a === "jeda") return json({ jeda: m.jeda });
+  if (metode === "GET" && a === "jeda") return json({ jeda: m.jeda, balon: await balonAktif(db, m.kelas) });
+  if (a === "balon") {
+    const r = await balonMurid(db, m, metode, jalur[1], () => isi(request), () => catatAktif(db, kls, m), { json, tolak, bulat });
+    if (r) return r;
+  }
   if (metode === "POST" && a === "hadir") {
     if (!m.anggota) tolak(400, "Ini bukan kelompok.");
     const anggota = daftar(m.anggota), hadir = nomorAbsen((await isi(request)).hadir).filter((n) => anggota.includes(n));

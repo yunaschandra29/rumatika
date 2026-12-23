@@ -110,15 +110,26 @@
     el.innerHTML = "<h2>Jeda dulu</h2><p>Letakkan gawai dan perhatikan gurumu. Permainan berlanjut otomatis.</p>";
     document.body.appendChild(el);
   }
+  /* ---------- Balon Kelas: terbuka sendiri di atas layar apa pun begitu guru menyiapkannya ---------- */
+  var gim = null, usai = "";
+  function aturBalon(id) {
+    var s = sesi(); if (!id || !s || !D || gim || id === usai || (D.kelompok && !D.kelompok.hadir)) return;
+    var n = D.kelompok ? D.kelompok.nomor : D.nomor;
+    gim = RBALON.murid({
+      id: id, token: s.token, nomor: n, kelompok: !!D.kelompok, nama: (D.kelompok ? "Kelompok " : "Nomor ") + n,
+      peran: function (no) { var p = peran(no); return p ? "Gawai dipegang No. " + p[0][1] + ", soal dibacakan No. " + p[1][1] + "." : ""; },
+      tutup: function () { gim = null; usai = id; if (!$(".k-main")) muat(); }
+    });
+  }
   setInterval(function () {
     var s = sesi(); if (!s || !D || document.hidden) return;
-    RK.api("GET", "m/jeda", undefined, s.token).then(function (d) { aturJeda(d.jeda); }, function () { /* coba lagi nanti */ });
+    RK.api("GET", "m/jeda", undefined, s.token).then(function (d) { aturJeda(d.jeda); aturBalon(d.balon); }, function () { /* coba lagi nanti */ });
   }, 20000);
 
   function muat() {
     var s = sesi();
     if (!s) { layarKode(); return Promise.resolve(); }
-    return RK.api("GET", "m/saya", undefined, s.token).then(function (d) { D = d; aturJeda(d.kelas.jeda); if (d.kelompok && !d.kelompok.hadir) layarHadir(); else rumah(); }, function (e) {
+    return RK.api("GET", "m/saya", undefined, s.token).then(function (d) { D = d; aturJeda(d.kelas.jeda); if (d.kelompok && !d.kelompok.hadir) layarHadir(); else rumah(); aturBalon(d.balon); }, function (e) {
       if (e.status === 401) { lepas(); layarKode(); RK.kabar("Silakan masuk lagi ke kelasmu."); return; }
       akar.innerHTML = '<div class="k-kosong"><h2>Belum tersambung</h2><p>' + esc(e.message) + '</p><button type="button" class="tombol tombol-utama" id="ulang">Coba lagi</button></div>';
       $("#ulang").onclick = muat;
