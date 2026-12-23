@@ -1,5 +1,15 @@
 [
  {
+  "id": "mekar-sampai-batas",
+  "fase": "E",
+  "jenjang": "SMA",
+  "jenis": "MPI",
+  "judul": "Mekar Sampai Batas",
+  "topik": "Sistem pertidaksamaan linear dua variabel (SPtLDV): persamaan dan pertidaksamaan, garis batas, uji titik, irisan daerah, titik pojok, serta pemodelan dan keputusan",
+  "status": "Tayang",
+  "catatan": ""
+ },
+ {
   "id": "menara-kelereng",
   "fase": "F",
   "jenjang": "SMA",

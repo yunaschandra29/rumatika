@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "mekar-sampai-batas",
+   "judul": "Mekar Sampai Batas",
+   "jenis": "MPI",
+   "fase": "E",
+   "siap": true
+  },
+  {
    "id": "menara-kelereng",
    "judul": "Menara Kelereng",
    "jenis": "MPI",

@@ -1,6 +1,20 @@
 {
   "karya": [
     {
+      "id": "mekar-sampai-batas",
+      "judul": "Mekar Sampai Batas",
+      "fase": "E",
+      "jenis": "MPI",
+      "topik": "Sistem pertidaksamaan linear dua variabel (SPtLDV): persamaan dan pertidaksamaan, garis batas, uji titik, irisan daerah, titik pojok, serta pemodelan dan keputusan",
+      "tujuan": "MPI berupa ladang 3D yang menjadi bidang koordinat: setiap bunga adalah satu rencana tanam, yang memenuhi syarat mekar dan yang melanggar layu. Pada musim kemarau, murid membantu Kak Lintang, Dafa, dan Kakek Karsa menghidupkan ladang dengan air dan pupuk yang terbatas. Enam bedeng ditanami berurutan: Satu Titik, Satu Rencana (persamaan dan pertidaksamaan), Pagar dan Tali (garis batas penuh dan putus-putus), Uji Satu Bunga (memilih sisi daerah), Dua Batas Bertemu (irisan dan penyelesaian kosong), Titik Pojok, serta Musim Tanam (model dan keputusan). Murid bisa mengetuk ladang untuk menguji titik dan melihatnya dari atas seperti grafik. Setiap bedeng memuat kartu materi, lab, dan tiga latihan dengan tiga kesempatan. Dilengkapi tiga kasus, rangkuman, 12 soal uji keterampilan, akhir cerita, musik latar, serta Catatan Musim Tanam, laporan belajar A4 yang bisa dicetak. Pendamping gim Konsultan Muda.",
+      "durasi": "16 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "2x + y ≤ 12",
+      "url": "karya/fase-e/mekar-sampai-batas/",
+      "sampul": "assets/img/mekar-sampai-batas.webp",
+      "video": ""
+    },
+    {
       "id": "menara-kelereng",
       "judul": "Menara Kelereng",
       "fase": "F",
