@@ -159,7 +159,7 @@ def ikon_situs(p):
             '<link rel="manifest" href="/manifest.webmanifest">\n'
             '<meta name="theme-color" content="#2554D6">\n')
 
-MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("Teras Trik", "#teras-trik"),
+MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("Kelas", "kelas/"), ("Teras Trik", "#teras-trik"),
         ("Pojok Baca", "artikel/"), ("Toko", "toko/"), ("Panduan Guru", "#panduan-guru"), ("Tentang", "#tentang"), ("Kontak", "#kontak")]
 
 
@@ -231,12 +231,14 @@ def kaki_html(p, kontak, teks_wa):
     </div>
     <nav class="kaki-menu" aria-label="Menu bawah">
       <a href="{p}#semua-karya">Semua Karya</a>
+      <a href="{p}kelas/">Mode Kelas</a>
       <a href="{p}#teras-trik">Teras Trik</a>
       <a href="{p}artikel/">Pojok Baca</a>
       <a href="{p}toko/">Toko</a>
       <a href="{p}#panduan-guru">Panduan Guru</a>
       <a href="{p}#tentang">Tentang</a>
       <a href="{p}#kontak">Kontak</a>
+      <a href="{p}privasi/">Kebijakan Privasi</a>
     </nav>
     <p class="kecil kaki-hak">© {tahun} Rumatika · {E(PENULIS)} · Dibangun dengan NI Engine</p>
   </div>

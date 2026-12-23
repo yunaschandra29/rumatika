@@ -65,6 +65,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Jika bentuk simpanan sebuah karya berubah, perbarui pembacanya di `assets/kelas-baca.js`.
 - Mode kelompok: satu gawai per kelompok, disimpan sebagai baris `k_murid` bernomor 101 ke atas dengan kolom `anggota`. Peran anggota bergilir tiap misi (`peran` di `assets/kelas-murid.js`), dipicu `RKELAS.mulai`. Guru bisa menjeda semua gawai.
 - Mode Kelas gratis dan tidak memuat promosi Toko.
+- Menu "Kelas" dan blok `#mode-kelas` di beranda bertanda "Uji coba" (keputusan pemilik, 23 Desember 2026). Tandanya ada di bagian akhir `assets/site.css` (`::after` pada menu) dan `.tanda-uji` di `index.html`; hapus keduanya bila masa uji selesai.
 - `data/wilayah/` berasal dari idn-area-data 4.0.1 (ODbL); keterangan sumbernya jangan dihapus.
 
 ## Dasbor progres (wajib setiap push)
