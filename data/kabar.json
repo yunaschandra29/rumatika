@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "jembatan-bilangan",
+   "judul": "Jembatan Bilangan",
+   "jenis": "Gim",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "pasar-buah-kecil",
    "judul": "Pasar Buah Kecil",
    "jenis": "Gim",

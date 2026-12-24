@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "jembatan-bilangan",
+      "judul": "Jembatan Bilangan",
+      "fase": "B",
+      "jenis": "Gim",
+      "topik": "Penjumlahan dan pengurangan bilangan cacah sampai 1.000",
+      "tujuan": "Membantu Kancil menyeberangi lima sungai di punggung buaya, dan sungainya adalah garis bilangan. Setiap sungai melatih satu strategi: Sungai Lompat (memecah menjadi ratusan, puluhan, dan satuan), Sungai Genap (398 + 47 menjadi 400 + 45), Sungai Mundur (lompat mundur atau mencari selisih dengan maju), Sungai Susun (menyimpan dan meminjam), serta Muara Besar (soal cerita dengan cara pilihan sendiri). Tantangannya menyusun lompatan, mencari angka pada papan yang hilang, menggenapkan, mengisi hitungan bersusun, dan memilih perkiraan terdekat. Tidak ada batas waktu, semua jalan yang benar diterima, dan lompatan yang sedikit mendapat bintang tambahan. Tersedia mode Mandiri dengan rapor dan mode Tim (2–6 tim) dengan podium.",
+      "durasi": 45,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "398 + 47",
+      "url": "karya/fase-b/jembatan-bilangan/",
+      "sampul": "assets/img/jembatan-bilangan.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "pasar-buah-kecil",
       "judul": "Pasar Buah Kecil",
       "fase": "A",
