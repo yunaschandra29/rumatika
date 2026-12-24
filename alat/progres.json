@@ -1,5 +1,15 @@
 [
  {
+  "id": "bilik-debit",
+  "fase": "F",
+  "jenjang": "SMA",
+  "jenis": "Lab Maya",
+  "judul": "Bilik Debit",
+  "topik": "Integral: antiturunan, jumlah Riemann, integral tentu, Teorema Dasar Kalkulus, luas daerah, dan nilai rata-rata (Tingkat Lanjut)",
+  "status": "Tayang",
+  "catatan": "2,9 MB"
+ },
+ {
   "id": "gudang-ribuan",
   "fase": "B",
   "jenjang": "SD",

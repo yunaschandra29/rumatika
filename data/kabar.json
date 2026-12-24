@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "bilik-debit",
+   "judul": "Bilik Debit",
+   "jenis": "Lab Maya",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "gudang-ribuan",
    "judul": "Gudang Ribuan",
    "jenis": "MPI",

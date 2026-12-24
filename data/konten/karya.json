@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "bilik-debit",
+      "judul": "Bilik Debit",
+      "fase": "F",
+      "jenis": "Lab Maya",
+      "topik": "Integral: antiturunan, jumlah Riemann, integral tentu, Teorema Dasar Kalkulus, luas daerah, dan nilai rata-rata (Tingkat Lanjut)",
+      "tujuan": "Memutar keran di rumah pompa 3D dan melihat bukaannya langsung menjadi grafik debit, sementara air mengisi tangki kaca. Murid menemukan bahwa luas daerah di bawah grafik sama dengan isi tangki. Ada empat percobaan: Keran di Tanganmu (dari debit ke volume), Rak Tabung (menaksir dengan 4 sampai 100 tabung), Isi Awal (arti konstanta C), serta Masuk dan Bocor (luas di antara dua kurva). Dilengkapi empat kartu materi dengan Cek Paham, tiga Misi Lapangan (Isi Tepat, Embung Desa, Debit Rata-rata), kuis 10 soal dengan tiga kesempatan, dan laporan belajar A4. Semua bagian terbuka sejak awal.",
+      "durasi": 90,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "∫ v dt",
+      "url": "karya/fase-f/bilik-debit/",
+      "sampul": "assets/img/bilik-debit.webp",
+      "ukuran": "2,9 MB",
+      "video": ""
+    },
+    {
       "id": "gudang-ribuan",
       "judul": "Gudang Ribuan",
       "fase": "B",
