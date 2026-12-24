@@ -1,5 +1,15 @@
 [
  {
+  "id": "lab-penggaris-neraca",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "Lab Maya",
+  "judul": "Lab Penggaris dan Neraca",
+  "topik": "Pengukuran panjang (cm, m) dan berat (g, kg)",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "survei-kelas",
   "fase": "B",
   "jenjang": "SD",

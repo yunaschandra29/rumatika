@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "lab-penggaris-neraca",
+      "judul": "Lab Penggaris dan Neraca",
+      "fase": "B",
+      "jenis": "Lab Maya",
+      "topik": "Pengukuran panjang (cm, m) dan berat (g, kg)",
+      "tujuan": "Menjadi petugas kantor pos desa bersama Pak Joko dan Sinta: setiap paket diukur dan ditimbang sebelum dikirim. Pembukanya mengukur meja dengan jengkal yang hasilnya berbeda, lalu murid mengenal satuan baku di lima loket: Penggaris (menggeser angka 0 ke ujung benda dan membaca penggaris yang tidak mulai dari 0), Meteran (menarik pita, hubungan meter dan sentimeter), Neraca (menaruh anak timbangan sampai seimbang), Timbangan Jarum (membaca jarum, hubungan kilogram dan gram, besar belum tentu berat), serta Kira Dulu (menaksir dan memilih satuan yang cocok). Meja Bebas dipakai guru untuk mengatur ukuran benda pada keempat alat, dengan tombol Tutup ukuran agar kelas menebak dulu. Ditutup 10 paket dengan ukuran bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per loket.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "1 m = 100 cm",
+      "url": "karya/fase-b/lab-penggaris-neraca/",
+      "sampul": "assets/img/lab-penggaris-neraca.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "survei-kelas",
       "judul": "Survei Kelas",
       "fase": "B",
