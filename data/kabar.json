@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "duel-kartu-perkalian",
+   "judul": "Duel Kartu Perkalian",
+   "jenis": "Gim",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "di-bawah-garis-nol",
    "judul": "Di Bawah Garis Nol: Penjaga Karang Teluk Arunika",
    "jenis": "Gim",

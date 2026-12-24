@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "duel-kartu-perkalian",
+      "judul": "Duel Kartu Perkalian",
+      "fase": "B",
+      "jenis": "Gim",
+      "topik": "Melancarkan perkalian 2 sampai 10 dengan strategi",
+      "tujuan": "Menantang lima jagoan kartu umbul di halaman kampung: Udin (× 2, × 5, × 10), Siti (× 3, × 4), Togar (× 6, × 9), Made (× 7, × 8), dan Nenek Umbul (semua kartu). Setiap lawan memperkenalkan jurusnya, misalnya 9 × 7 dihitung lewat 10 × 7 − 7. Empat jenis rondenya adalah Cari Pasangan (dua kartu yang hasil kalinya sesuai target), Adu Besar (membandingkan dua hasil kali), Kartu Hilang (mencari faktor), dan Belah Kartu (memecah perkalian menjadi dua yang lebih mudah). Tidak ada batas waktu, petunjuknya berupa strategi, dan kartu yang keliru muncul lagi. Album Kartu menunjukkan 45 perkalian yang sudah lancar dan yang perlu diulang. Tersedia mode Mandiri, Berdua dalam satu layar, dan Tim (2–6 tim) dengan podium.",
+      "durasi": 40,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "7 × 8",
+      "url": "karya/fase-b/duel-kartu-perkalian/",
+      "sampul": "assets/img/duel-kartu-perkalian.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "di-bawah-garis-nol",
       "judul": "Di Bawah Garis Nol: Penjaga Karang Teluk Arunika",
       "fase": "D",

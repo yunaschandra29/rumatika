@@ -1,5 +1,15 @@
 [
  {
+  "id": "duel-kartu-perkalian",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "Gim",
+  "judul": "Duel Kartu Perkalian",
+  "topik": "Melancarkan perkalian 2 sampai 10 dengan strategi",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "di-bawah-garis-nol",
   "fase": "D",
   "jenjang": "SMP",
