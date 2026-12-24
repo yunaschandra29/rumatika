@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "kurir-kilat",
+   "judul": "Kurir Kilat",
+   "jenis": "MPI",
+   "fase": "C",
+   "siap": true
+  },
+  {
    "id": "lab-penggaris-neraca",
    "judul": "Lab Penggaris dan Neraca",
    "jenis": "Lab Maya",

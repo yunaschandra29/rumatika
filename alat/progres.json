@@ -1,5 +1,15 @@
 [
  {
+  "id": "kurir-kilat",
+  "fase": "C",
+  "jenjang": "SD",
+  "jenis": "MPI",
+  "judul": "Kurir Kilat",
+  "topik": "Rasio satuan dan kecepatan: tabel rasio, harga satuan, jarak, dan waktu",
+  "status": "Tayang",
+  "catatan": "0,2 MB"
+ },
+ {
   "id": "lab-penggaris-neraca",
   "fase": "B",
   "jenjang": "SD",

@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "kurir-kilat",
+      "judul": "Kurir Kilat",
+      "fase": "C",
+      "jenis": "MPI",
+      "topik": "Rasio satuan dan kecepatan: tabel rasio, harga satuan, jarak, dan waktu",
+      "tujuan": "Menjadi kurir bersama Bang Rafi dan Nisa yang selalu mencari nilai per satu sebelum menjawab. Pembukanya membandingkan 12 km dalam 1 jam dan 10 km dalam 30 menit, lalu murid belajar di lima pos: Per Satu (membagi rata untuk menemukan rasio satuan), Tabel Rasio (mengali atau membagi kedua baris dengan bilangan yang sama), Pilih Hemat (membandingkan harga satuan dua toko), Kecepatan (menggeser motor pada garis ganda jarak dan waktu, km/jam), serta Tepat Waktu (mencari jarak atau waktu tempuh, termasuk 15, 30, dan 45 menit). Lintasan Bebas dipakai guru untuk mengatur jarak dan kecepatan dua kurir, menutup waktu tibanya, lalu menjalankan keduanya setelah kelas menebak. Ditutup 10 antaran dengan angka bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per pos.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "km/jam",
+      "url": "karya/fase-c/kurir-kilat/",
+      "sampul": "assets/img/kurir-kilat.webp",
+      "ukuran": "0,2 MB",
+      "video": ""
+    },
+    {
       "id": "lab-penggaris-neraca",
       "judul": "Lab Penggaris dan Neraca",
       "fase": "B",
