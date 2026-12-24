@@ -219,7 +219,8 @@ def kaki_html(p, kontak, teks_wa):
         wa = (f'<a class="wa-melayang" href="https://wa.me/{E(kontak["wa"])}?text={quote(teks_wa)}" target="_blank" rel="noopener" '
               'aria-label="Chat WhatsApp dengan Founder Rumatika">'
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6z"/>'
-              '<path d="M9 10.5h6M9 13.5h4"/></svg><span>Tanya via WA</span></a>\n')
+              '<path d="M9 10.5h6M9 13.5h4"/></svg><span>Tanya via WA</span></a>\n'
+              f'<script src="{p}assets/wa.js" defer></script>\n')
     tahun = datetime.date.today().year
     return f"""</main>
 

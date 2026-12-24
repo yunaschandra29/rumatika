@@ -22,6 +22,7 @@
   --lab: #3E44B8;
   --wa: #128C4A;
   --di-wa: #FFFFFF;
+  --galat: #C2410C;
   --pita-putih: #FFFFFF;
   --pita-gelap: #0F1E45;
   --pita-gelap-2: #17295C;
@@ -56,6 +57,7 @@
     --lab: #4045B0;
   --wa: #25B864;
   --di-wa: #04230F;
+  --galat: #FF9A62;
   --pita-putih: #14244E;
   --pita-gelap: #050B1E;
   --pita-gelap-2: #0E1838;
@@ -85,6 +87,7 @@
   --lab: #4045B0;
   --wa: #25B864;
   --di-wa: #04230F;
+  --galat: #FF9A62;
   --pita-putih: #14244E;
   --pita-gelap: #050B1E;
   --pita-gelap-2: #0E1838;
@@ -1350,3 +1353,11 @@ a.fase-toko:hover { border-color: var(--biru); transform: translateY(-2px); }
 #panduan-kelas { scroll-margin-top: 60px; }
 .tur-isi { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 380px) { .tur-kaki { gap: 6px; } .tur-kaki .tombol { padding-inline: 13px; } .tur-titik button { padding-inline: 3px; } }
+
+/* ---------- formulir nama dan asal sebelum WhatsApp (assets/wa.js) ---------- */
+.jendela-wa .isian { margin-bottom: 14px; }
+.jendela-wa .isian input { width: 100%; }
+.isian input[aria-invalid="true"] { border-color: var(--galat); }
+.wa-galat, .jendela-wa .wa-galat { color: var(--galat); font-weight: 500; margin: 0 0 12px; }
+.wa-galat:empty { display: none; }
+.isian input { scroll-margin-top: 170px; }

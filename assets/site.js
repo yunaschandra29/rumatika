@@ -419,12 +419,9 @@
   function perbaruiKontak() {
     var pilih = $('input[name="keperluan"]:checked');
     var kep = KEPERLUAN[pilih ? pilih.value : "karya"];
-    var nama = $("#kontak-nama").value.trim();
     var pesan = $("#kontak-pesan").value.trim();
-    var badan = "Halo " + (KONTAK.nama || "Pak Yunas") + ",\n\n" +
-      "Keperluan: " + kep.label + "\n" +
-      "Nama/sekolah: " + (nama || "-") + "\n\n" +
-      (pesan || "(tulis pesan di sini)");
+    var badan = window.RWA.susun("Halo " + (KONTAK.nama || "Pak Yunas"), $("#kontak-nama").value, $("#kontak-asal").value,
+      "Keperluan: " + kep.label + "\n\n" + (pesan || "(tulis pesan di sini)"));
     $("#kirim-wa").href = tautanWa(badan);
     $("#kirim-email").href = "mailto:" + (KONTAK.email || "") +
       "?subject=" + encodeURIComponent(kep.subjek) + "&body=" + encodeURIComponent(badan);
@@ -436,6 +433,10 @@
     formKontak.addEventListener("input", perbaruiKontak);
     formKontak.addEventListener("change", perbaruiKontak);
     formKontak.addEventListener("submit", function (e) { e.preventDefault(); });
+    formKontak.addEventListener("click", function (e) {
+      if (e.target.closest("#kirim-wa, #kirim-email") &&
+        !window.RWA.periksa($("#kontak-nama"), $("#kontak-asal"), $("#kontak-galat"))) e.preventDefault();
+    });
     $("#salin-email").addEventListener("click", function () {
       salinTeks(KONTAK.email || "", $("#pesan-salin-email"), "Alamat email tersalin.");
     });

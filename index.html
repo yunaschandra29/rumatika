@@ -456,13 +456,18 @@
           </label>
         </fieldset>
         <label class="isian" for="kontak-nama">
-          <span>Nama dan asal sekolah</span>
-          <input id="kontak-nama" type="text" autocomplete="name" placeholder="Contoh: Bu Rina, SMPN 2 Cikarang">
+          <span>Nama</span>
+          <input id="kontak-nama" type="text" autocomplete="name" maxlength="60" placeholder="Contoh: Bu Rina" aria-describedby="kontak-galat">
+        </label>
+        <label class="isian" for="kontak-asal">
+          <span>Asal sekolah atau kota</span>
+          <input id="kontak-asal" type="text" autocomplete="organization" maxlength="80" placeholder="Contoh: SMPN 2 Cikarang" aria-describedby="kontak-galat">
         </label>
         <label class="isian" for="kontak-pesan">
           <span>Pesan</span>
           <textarea id="kontak-pesan" rows="4" placeholder="Tulis pertanyaan atau kebutuhan Anda"></textarea>
         </label>
+        <p class="wa-galat" id="kontak-galat" role="alert"></p>
         <div class="kontak-aksi">
           <a class="tombol tombol-wa" id="kirim-wa" href="https://wa.me/" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
           <a class="tombol tombol-garis" id="kirim-email" href="mailto:">Kirim lewat email</a>
@@ -644,6 +649,7 @@
 <script src="data/artikel.js"></script>
 <script src="data/toko.js"></script>
 <script src="assets/vendor/qrcode.js"></script>
+<script src="assets/wa.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/aplikasi.js"></script>
 </body>
