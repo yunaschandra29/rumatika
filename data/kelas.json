@@ -1,5 +1,6 @@
 {
  "karya": [
+  {"id": "pustaka-keliling", "judul": "Pustaka Keliling: Jalur Seribu Buku", "topik": "Proporsi dan laju perubahan", "fase": "D", "url": "karya/fase-d/pustaka-keliling/", "sampul": "assets/img/pustaka-keliling.webp", "kunci": ["rumatika:pustaka-keliling"], "misi": ["Gudang Buku", "Dapur Umum", "SPBU", "Jalan Raya", "Jembatan", "Tiga Rute"]},
   {"id": "bagi-rata", "judul": "Bagi Rata", "topik": "Makna pembagian dan hubungannya dengan perkalian", "fase": "B", "url": "karya/fase-b/bagi-rata/", "sampul": "assets/img/bagi-rata.webp", "kunci": ["rumatika:bagi-rata"], "misi": ["Bagi Satu-Satu", "Isi Sampai Habis", "Dua Pertanyaan", "Balik ke Perkalian", "Kalau Bersisa (tambahan)", "10 soal"]},
   {"id": "kebun-larik", "judul": "Kebun Larik", "topik": "Makna perkalian, kelipatan, dan faktor", "fase": "B", "url": "karya/fase-b/kebun-larik/", "sampul": "assets/img/kebun-larik.webp", "kunci": ["rumatika:kebun-larik"], "misi": ["Bedeng Sama Banyak", "Putar Kebun", "Belah Kebun", "Panen Berbaris", "Semua Susunan", "10 pesanan"]},
   {

@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "pustaka-keliling",
+   "judul": "Pustaka Keliling: Jalur Seribu Buku",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "bagi-rata",
    "judul": "Bagi Rata",
    "jenis": "MPI",

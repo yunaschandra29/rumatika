@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "pustaka-keliling",
+      "judul": "Pustaka Keliling: Jalur Seribu Buku",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Proporsi dan laju perubahan: rasio, perbandingan senilai, laju satuan, kecepatan, dan perbandingan berbalik nilai",
+      "tujuan": "Gim edukasi pathway dengan peta jalur 3D: murid menjadi navigator mobil Pustaka Keliling yang mengantar buku untuk Hari Membaca di sekolah atas bukit, bersama Pak Surya, Bu Wening, dan Gilang yang sering menebak. Buku harus tiba sebelum pukul 15.00, dan setiap jawaban keliru menambah waktu perjalanan. Pelatihan navigator membahas rasio, proporsi, laju satuan, serta perbedaan senilai dan berbalik nilai, diakhiri lima soal gerbang. Enam pos menunggu: Gudang Buku (membagi 200 buku menurut rasio 3 : 2), Dapur Umum (menakar beras dari resep), SPBU (mengisi bensin dari laju satuan dan memilih paket yang hemat), Jalan Raya (mengatur laju mobil di jalan 3D dan membaca grafik jarak dan waktu), Jembatan (menempatkan relawan pada perbandingan berbalik nilai), serta Tiga Rute (memilih rute tol, pantai, atau bukit berdasarkan waktu, biaya, dan bensin, lalu melihatnya dijalankan). Setiap pos memuat cerita, penjelasan, kegiatan interaktif, soal berlabel Bloom C3–C6 dengan tiga kesempatan, akibat keputusan, dan refleksi. Tersedia mode mandiri dan kelompok (giliran menjawab dan papan skor), Mode Tantangan dengan angka yang berubah, Mode ringan untuk gawai sederhana, dan laporan belajar A4 siap cetak.",
+      "durasi": "6 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "a/b = c/d",
+      "url": "karya/fase-d/pustaka-keliling/",
+      "sampul": "assets/img/pustaka-keliling.webp",
+      "ukuran": "4,1 MB",
+      "video": ""
+    },
+    {
       "id": "bagi-rata",
       "judul": "Bagi Rata",
       "fase": "B",
