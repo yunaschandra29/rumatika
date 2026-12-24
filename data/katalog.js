@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "ke-mana-kunang-kunang",
+      "judul": "Ke Mana Kunang-Kunang?",
+      "fase": "F",
+      "jenis": "MPI",
+      "topik": "Analisis data bivariat: penyelidikan statistika, sampel, tabel dua arah, diagram pencar, korelasi, model linear, serta asosiasi dan sebab-akibat",
+      "tujuan": "MPI di sebuah desa malam dari kain flanel yang kunang-kunangnya mulai menghilang. Warga menuduh warung kopi yang baru buka, dan murid menyelidikinya dengan data. Setiap kunang-kunang adalah satu data yang terbang menyusun tabel dua arah dan diagram pencar. Bersama Naura, Danis, dan Bu Wulan, murid menuntaskan lima malam: Bertanya Dulu (pertanyaan statistika, populasi, dan sampel), Empat Toples (tabel dua arah dan asosiasi), Awan Cahaya (diagram pencar, nilai r, dan pencilan), Garis Senter (model linear, residu, dan batas ramalan), serta Benarkah Warungnya? (variabel perancu, eksperimen, dan klaim di media). Setiap malam memuat kartu materi, simulasi, dan tiga latihan dengan tiga kesempatan. Dilengkapi 15 soal uji, gim Desa Sebelah 7 babak yang penyebabnya berganti, Penyelidikan Kelasku untuk data sendiri, musik latar, dan laporan belajar A4 yang bisa dicetak. Data di dalamnya adalah data buatan untuk belajar.",
+      "durasi": "15 × 45",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "ŷ = a + bx",
+      "url": "karya/fase-f/ke-mana-kunang-kunang/",
+      "sampul": "assets/img/ke-mana-kunang-kunang.webp",
+      "ukuran": "3,1 MB",
+      "video": ""
+    },
+    {
       "id": "bilik-debit",
       "judul": "Bilik Debit",
       "fase": "F",

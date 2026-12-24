@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "ke-mana-kunang-kunang",
+   "judul": "Ke Mana Kunang-Kunang?",
+   "jenis": "MPI",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "bilik-debit",
    "judul": "Bilik Debit",
    "jenis": "Lab Maya",
