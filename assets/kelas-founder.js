@@ -111,6 +111,31 @@
     $("#f-jumlah").textContent = G.length === S.length ? S.length + " guru" : G.length + " dari " + S.length + " guru";
   }
 
+  /* ---------- pengunjung dan Toko (30 hari, semua wilayah; lihat worker/toko.js) ---------- */
+  var ASAL = { mgmp: "MGMP", wa: "WhatsApp", ig: "Instagram", yt: "YouTube", fb: "Facebook", tiktok: "TikTok", google: "Google", situs: "Halaman lain di Rumatika", langsung: "Langsung atau tidak diketahui", lain: "Situs lain" };
+  function persen(a, b) { return b ? (a / b * 100).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%" : "0%"; }
+  function kerangkaToko() {
+    return '<div class="f-kisi">' + kartu("harian", "Pengunjung situs per hari", "lebar", "30 hari terakhir") + kartu("corong", "Dari pengunjung ke tombol Beli", "sempit", "30 hari terakhir") +
+      kartu("produk", "Produk Toko paling diminati", "lebar", "30 hari terakhir") + kartu("asal", "Asal pengunjung Toko", "sempit", "30 hari terakhir") + "</div>";
+  }
+  function tokoFounder() {
+    var T = D.toko, H = T.harian, m = Math.max.apply(null, H.map(function (h) { return h.kunjungan; })), n = H.reduce(function (s, h) { return s + h.kunjungan; }, 0);
+    function tgl(h) { var p = h.split("-"); return +p[2] + " " + BLN[p[1] - 1]; }
+    var ramai = H.reduce(function (a, b) { return b.kunjungan > a.kunjungan ? b : a; });
+    $("#f-harian").innerHTML = m ? '<ol class="f-bulan f-hari">' + H.map(function (h, i) {
+      return '<li title="' + tgl(h.hari) + ": " + angka(h.kunjungan) + '"><div><u style="height:' + h.kunjungan / m * 100 + '%"></u></div><span><span class="f-samar">' + tgl(h.hari) + ": " + angka(h.kunjungan) + " kunjungan</span>" + (i % 7 === 1 ? '<i aria-hidden="true">' + tgl(h.hari) + "</i>" : "") + "</span></li>";
+    }).join("") + '</ol><p class="kecil">Paling ramai ' + tgl(ramai.hari) + ": " + angka(m) + " kunjungan. Hari ini " + angka(H[H.length - 1].kunjungan) + " dan masih berjalan. Satu orang bisa dihitung lebih dari sekali.</p>" : kosong("Muncul setelah ada kunjungan.");
+    $("#f-corong").innerHTML = '<ol class="f-daftar">' + baris("Kunjungan situs", n, n) + baris("Membuka Toko", T.buka, Math.max(n, T.buka)) + baris("Menekan tombol produk", T.klik, Math.max(n, T.buka)) + "</ol>" +
+      '<p class="f-tindak">' + (T.buka ? persen(T.klik, T.buka) + " pengunjung Toko menekan tombol produk. " : "Belum ada kunjungan Toko yang tercatat. ") + "Jumlah yang terjual dilihat di UTAS.</p>";
+    var P = T.barang.map(function (b) { return [b.nama, b.beli + b.minat, b]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], "id"); }).slice(0, 8);
+    $("#f-produk").innerHTML = P.length ? '<ol class="f-daftar">' + P.map(function (x) {
+      return '<li><span class="f-nama">' + esc(x[0]) + "<small>" + [x[2].beli ? angka(x[2].beli) + " ke halaman bayar" : "", x[2].minat ? angka(x[2].minat) + " saat belum dijual" : ""].filter(Boolean).join(" · ") + "</small></span><b>" + angka(x[1]) + " klik</b>" + garis(x[1], P[0][1]) + "</li>";
+    }).join("") + "</ol>" : kosong("Muncul setelah ada yang menekan tombol produk.");
+    var A = T.dari.slice().sort(function (a, b) { return b.jumlah - a.jumlah; });
+    $("#f-asal").innerHTML = (A.length ? '<ol class="f-daftar">' + A.map(function (a) { return baris(ASAL[a.asal] || a.asal, a.jumlah, A[0].jumlah); }).join("") + "</ol>" : kosong("Muncul setelah ada yang membuka Toko.")) +
+      '<p class="kecil">Supaya asalnya tercatat, bagikan tautan rumatika.id/toko/?dari=mgmp. Ganti mgmp dengan wa, ig, yt, fb, atau tiktok sesuai tempatnya.</p>';
+  }
+
   function isi() {
     var G = saring();
     angkaUtama(G); langkah(G); sebaran(G); karyaTeratas(G); daftarGuru();
@@ -128,8 +153,8 @@
     var atas = '<div class="k-papan f-atas"><div class="f-judul"><div><h1>Dasbor Founder</h1><p>Pemakaian Mode Kelas per ' + tanggal(Date.now()) + "</p></div>" +
       (D.guru.length ? '<div class="f-alat"><select class="k-pilih" id="f-prov" aria-label="Pilih provinsi"><option value="">Semua provinsi</option>' + P.map(function (p) { return "<option>" + esc(p) + "</option>"; }).join("") + '</select><button type="button" class="tombol k-kuning" id="f-rekap">Salin rekap untuk naskah lomba</button></div>' : "") + '</div><div class="f-angka" id="f-angka"></div></div>';
     if (!D.guru.length) {
-      akar.innerHTML = atas + '<div class="k-kosong" style="margin-top:20px"><h2>Belum ada guru yang mendaftar</h2><p>Bagikan halaman Kelas kepada rekan guru. Rekapnya muncul di sini begitu ada yang mendaftar.</p><a class="tombol tombol-utama" href="/kelas/">Buka halaman Kelas</a></div>';
-      return angkaUtama([]);
+      akar.innerHTML = atas + '<div class="k-kosong" style="margin-top:20px"><h2>Belum ada guru yang mendaftar</h2><p>Bagikan halaman Kelas kepada rekan guru. Rekapnya muncul di sini begitu ada yang mendaftar.</p><a class="tombol tombol-utama" href="/kelas/">Buka halaman Kelas</a></div>' + kerangkaToko();
+      angkaUtama([]); return tokoFounder();
     }
     akar.innerHTML = atas + '<div class="f-kisi">' +
       kartu("bulan", "Murid aktif per bulan", "lebar", "Semua wilayah") + kartu("langkah", "Langkah guru", "sempit") +
@@ -137,7 +162,7 @@
       kartu("misi", "Misi tersulit", "separuh", "Semua wilayah") + kartu("tes", "Tes awal dan tes akhir", "separuh", "Semua wilayah") +
       '<section class="k-kotak f-penuh" aria-labelledby="fj-guru"><div class="f-kepala"><h2 id="fj-guru" tabindex="-1">Daftar guru</h2><span class="kecil" id="f-jumlah" role="status"></span></div>' +
       '<div class="f-saring"><input type="search" class="k-pilih" id="f-cari" placeholder="Cari nama, sekolah, atau wilayah" aria-label="Cari guru"><select class="k-pilih" id="f-tahap" aria-label="Pilih status"><option value="">Semua status</option>' + TAHAP.map(function (t, i) { return '<option value="' + i + '">' + t[1] + "</option>"; }).join("") + "</select></div>" +
-      '<div id="f-guru"></div><p class="kecil">Hasil tiap murid tidak ditampilkan di sini. Hanya gurunya yang bisa melihat.</p></section></div>';
+      '<div id="f-guru"></div><p class="kecil">Hasil tiap murid tidak ditampilkan di sini. Hanya gurunya yang bisa melihat.</p></section></div>' + kerangkaToko();
     $("#f-prov").onchange = function () { prov = this.value; semuaGuru = false; isi(); };
     $("#f-rekap").onclick = salinRekap;
     $("#f-cari").oninput = function () { cari = this.value; semuaGuru = false; daftarGuru(); };
@@ -150,10 +175,12 @@
         $("#fj-guru").focus({ preventScroll: true }); $("#fj-guru").scrollIntoView({ block: "start" });
       } else if ("semua" in b.dataset) { semuaGuru = true; daftarGuru(); $("#fj-guru").focus({ preventScroll: true }); }
     };
-    grafikBulan(); misiSulit(); tes(); isi();
+    grafikBulan(); misiSulit(); tes(); isi(); tokoFounder();
   }
 
-  Promise.all([RK.karya(), RK.api("GET", "founder")]).then(function (r) { K = r[0]; D = r[1]; kerangka(); }, function (e) {
+  Promise.all([RK.karya(), RK.api("GET", "founder")]).then(function (r) { K = r[0]; D = r[1];
+    try { localStorage.setItem("rumatika:founder", "1"); } catch (e) { /* abaikan */ }   /* klik Founder di Toko tidak ikut dihitung */
+    kerangka(); }, function (e) {
     akar.innerHTML = '<div class="k-kosong"><h2>Khusus Founder</h2><p>' + esc(e.message) + '</p><a class="tombol tombol-utama" href="/kelas/guru/">Ke halaman masuk</a></div>';
   });
 })();

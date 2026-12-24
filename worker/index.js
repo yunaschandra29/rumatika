@@ -6,12 +6,14 @@
   POST /api/kunjungan          tambah 1 kunjungan (dikirim sekali per sesi browser)
   POST /api/main  {"id": ...}  tambah 1 permainan untuk karya tersebut
   GET  /api/statistik          baca semua angka
+  /api/toko                    kunjungan Toko dan klik tombol Beli, lihat worker/toko.js
   /api/kabar/*                 notifikasi konten baru, lihat worker/kabar.js
   /api/kelas/*                 Mode Kelas, lihat worker/kelas.js
 */
 
 import { tanganiKabar, periksaKontenBaru } from "./kabar.js";
 import { alihkan } from "./pindah.js";
+import { catatToko } from "./toko.js";
 import { tanganiKelas, bersihkanKelas } from "./kelas.js";
 
 const SKEMA = "CREATE TABLE IF NOT EXISTS hitungan (kunci TEXT PRIMARY KEY, jumlah INTEGER NOT NULL DEFAULT 0)";
@@ -96,6 +98,8 @@ export default {
     }
 
     try {
+      if (url.pathname === "/api/toko") return await catatToko(request, env, url);
+
       await pastikanSkema(env.DB);
 
       if (url.pathname === "/api/statistik" && request.method === "GET") {

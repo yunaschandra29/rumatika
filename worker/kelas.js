@@ -22,6 +22,7 @@
 */
 import KELAS from "../data/kelas.json";
 import { SOAL } from "./kelas-soal.js";
+import { rekapToko } from "./toko.js";
 import { SKEMA_BALON, balonAktif, balonUntuk, balonGuru, balonMurid, hapusBalonKelas } from "./balon.js";
 
 const KARYA = new Map(KELAS.karya.map((k) => [k.id, k]));
@@ -276,17 +277,18 @@ async function guruApi(metode, jalur, request, env, url) {
 
   if (a === "founder" && metode === "GET") {
     if (!founder(env, g)) tolak(403, "Halaman ini khusus Founder.");
-    const [guru, tugas, bulan, total, misi, tes] = await Promise.all([
+    const [guru, tugas, bulan, total, misi, tes, toko] = await Promise.all([
       semua(db.prepare("SELECT g.id, g.nama, g.unit, g.jenjang, g.usia, g.prov, g.kab, g.kec, g.dibuat, (SELECT COUNT(*) FROM k_kelas k WHERE k.guru = g.id) AS kelas, (SELECT COUNT(*) FROM (SELECT m.kelas, m.nomor AS n FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE k.guru = g.id AND m.anggota IS NULL UNION SELECT m.kelas, j.value FROM k_murid m JOIN k_kelas k ON k.id = m.kelas, json_each(m.anggota) j WHERE k.guru = g.id AND m.pin IS NOT NULL)) AS murid FROM k_guru g ORDER BY g.dibuat DESC")),
       semua(db.prepare("SELECT DISTINCT k.guru, t.karya FROM k_tugas t JOIN k_kelas k ON k.id = t.kelas")),
       semua(db.prepare("SELECT bulan, COUNT(*) AS murid FROM k_aktif GROUP BY bulan ORDER BY bulan DESC LIMIT 12")),
       db.prepare("SELECT COUNT(DISTINCT murid) AS murid, COUNT(DISTINCT kelas) AS kelas FROM k_aktif").first(),
       semua(db.prepare("SELECT karya, misi, COUNT(*) AS selesai, SUM(CASE WHEN bintang = 1 OR dibantu = 1 THEN 1 ELSE 0 END) AS sulit FROM k_hasil WHERE selesai = 1 GROUP BY karya, misi")),
-      semua(db.prepare("SELECT a.karya, COUNT(*) AS murid, AVG(a.skor) AS awal, AVG(b.skor) AS akhir FROM k_tes a JOIN k_tes b ON b.murid = a.murid AND b.karya = a.karya AND b.jenis = 'akhir' WHERE a.jenis = 'awal' GROUP BY a.karya"))
+      semua(db.prepare("SELECT a.karya, COUNT(*) AS murid, AVG(a.skor) AS awal, AVG(b.skor) AS akhir FROM k_tes a JOIN k_tes b ON b.murid = a.murid AND b.karya = a.karya AND b.jenis = 'akhir' WHERE a.jenis = 'awal' GROUP BY a.karya")),
+      rekapToko(db)
     ]);
     const milik = {};
     for (const t of tugas) (milik[t.guru] ||= []).push(t.karya);
-    return json({ guru: guru.map(({ id: i, ...x }) => ({ ...x, karya: milik[i] || [] })), bulan: bulan.reverse(), total, misi, tes });
+    return json({ guru: guru.map(({ id: i, ...x }) => ({ ...x, karya: milik[i] || [] })), bulan: bulan.reverse(), total, misi, tes, toko });
   }
 
   if (a === "kelas" && !id) {

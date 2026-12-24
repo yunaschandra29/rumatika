@@ -4,7 +4,7 @@ Dipanggil oleh alat/artikel.py (jangan dijalankan sendiri). Sumber data: data/ko
 bisa diisi dari /admin. Pembayaran dan pengiriman berkas ada di UTAS; tombol "Beli" membuka
 tautan bayar UTAS. Tautan yang masih kosong memunculkan jendela "Segera hadir".
 
-Hasil: toko/index.html, toko/fase-<x>/index.html, data/toko.js (dibaca portal untuk tombol
+Hasil: toko/index.html, toko/fase-<x>/index.html, data/toko-produk.json (dibaca worker/toko.js), data/toko.js (dibaca portal untuk tombol
 di Ruang Fase). Jangan diedit manual.
 """
 
@@ -12,6 +12,7 @@ import json
 import shutil
 from urllib.parse import quote
 
+PRODUK = []  # nama semua produk bertombol; ditulis ke data/toko-produk.json untuk pencatat klik
 KELAS_ROMAWI = {"VII": "7", "VIII": "8", "IX": "9"}
 
 
@@ -42,9 +43,11 @@ def peta_karya(toko):
 
 def tombol_beli(A, nama, tautan, teks="Beli", kelas="tombol tombol-utama"):
     """Tombol ke halaman bayar UTAS. Tautan kosong -> jendela Segera hadir (diatur skrip di halaman)."""
+    if nama not in PRODUK:
+        PRODUK.append(nama)
     if tautan:
-        return f'<a class="{kelas}" href="{A.E(tautan)}" target="_blank" rel="noopener">{A.E(teks)}</a>'
-    return f'<a class="{kelas}" href="#segera" data-segera="{A.E(nama)}">{A.E(teks)}</a>'
+        return f'<a class="{kelas}" data-produk="{A.E(nama)}" href="{A.E(tautan)}" target="_blank" rel="noopener">{A.E(teks)}</a>'
+    return f'<a class="{kelas}" data-produk="{A.E(nama)}" data-minat href="#segera" data-segera="{A.E(nama)}">{A.E(teks)}</a>'
 
 
 def skrip_segera(A, kontak):
@@ -235,6 +238,7 @@ def halaman_fase(A, f, toko, katalog):
              '<p>Founder Rumatika. Kepala SMAIT Nurul Ilmi dan guru Matematika SMPIT Nurul Ilmi, Kabupaten Bekasi. '
              'Pengurus MGMP Matematika SMP Kabupaten Bekasi.</p></section>\n  </div>\n')
     teks += skrip_segera(A, katalog["kontak"])
+    teks += f'<script src="{p}assets/toko-catat.js" defer></script>\n'
     teks += A.kaki_html(p, katalog["kontak"], f"Halo {katalog['kontak'].get('nama', 'Pak Yunas')}, saya ingin bertanya tentang produk Fase {kode} di Toko Rumatika: ")
     return teks
 
@@ -270,11 +274,12 @@ def halaman_utama(A, toko, katalog):
                              + (f'<p class="produk-harga">Paket mulai {rupiah(harga)}</p>' if harga else "") +
                              '<span class="tombol tombol-utama">Lihat perangkat ajar</span></a>')
             else:
+                PRODUK.append(f"Fase {kode}")
                 pesan = quote(f"Halo Pak Yunas, saya menunggu perangkat ajar Matematika Fase {kode} di Toko Rumatika. Mohon kabari saya jika sudah tersedia.")
                 kartu.append(f'<div class="fase-toko fase-toko-segera"><span class="fase-toko-huruf">{kode}</span>'
                              f'<span class="label-segera">Segera hadir</span><h3>Fase {kode} · {A.E(info["kelas"])}</h3>'
                              f'<p>{A.E(info.get("ringkas", ""))}</p>'
-                             f'<a class="tombol tombol-garis" href="https://wa.me/{A.E(wa)}?text={pesan}" target="_blank" rel="noopener">Kabari saya</a></div>')
+                             f'<a class="tombol tombol-garis" data-produk="Fase {kode}" data-minat href="https://wa.me/{A.E(wa)}?text={pesan}" target="_blank" rel="noopener">Kabari saya</a></div>')
         blok.append(f'<section class="toko-bagian"><h2>{A.E(nama_j)}</h2><div class="grid-fase-toko">{"".join(kartu)}</div></section>')
     sorot = [(f, x) for f in toko["fase"] for x in f.get("paket", []) if x.get("sorot")]
     teks += f"""
@@ -299,6 +304,7 @@ def halaman_utama(A, toko, katalog):
   </div>
 """
     teks += skrip_segera(A, katalog["kontak"])
+    teks += f'<script src="{p}assets/toko-catat.js" defer></script>\n'
     teks += A.kaki_html(p, katalog["kontak"], f"Halo {katalog['kontak'].get('nama', 'Pak Yunas')}, saya ingin bertanya tentang Toko Rumatika: ")
     return teks
 
@@ -307,6 +313,7 @@ def tulis(A, katalog):
     """Membuat halaman toko. Mengembalikan daftar alamat untuk sitemap."""
     akar = A.AKAR
     toko = baca(akar)
+    PRODUK.clear()
     folder = akar / "toko"
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(halaman_utama(A, toko, katalog), encoding="utf-8")
@@ -319,6 +326,7 @@ def tulis(A, katalog):
     for lama in folder.iterdir():
         if lama.is_dir() and lama.name not in ada:
             shutil.rmtree(lama)
+    (akar / "data" / "toko-produk.json").write_text(json.dumps(PRODUK, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     # untuk portal (tombol di Ruang Fase)
     (akar / "data" / "toko.js").write_text(
         "/* Dibuat otomatis oleh alat/artikel.py dari data/konten/toko.json. Jangan diedit manual. */\n"
