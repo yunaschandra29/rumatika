@@ -1,5 +1,15 @@
 [
  {
+  "id": "satu-yang-berbohong",
+  "fase": "D",
+  "jenjang": "SMP",
+  "jenis": "Gim",
+  "judul": "Satu yang Berbohong",
+  "topik": "Ulangan lintas bab: persamaan dan pertidaksamaan linear satu variabel, relasi dan fungsi, kesebangunan, pangkat dan akar, volume tabung dan kerucut, serta transformasi geometri",
+  "status": "Tayang",
+  "catatan": "3 MB"
+ },
+ {
   "id": "jembatan-bilangan",
   "fase": "B",
   "jenjang": "SD",

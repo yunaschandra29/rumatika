@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "satu-yang-berbohong",
+   "judul": "Satu yang Berbohong",
+   "jenis": "Gim",
+   "fase": "D",
+   "siap": true
+  },
+  {
    "id": "jembatan-bilangan",
    "judul": "Jembatan Bilangan",
    "jenis": "Gim",

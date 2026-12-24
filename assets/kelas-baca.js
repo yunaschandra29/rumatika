@@ -160,6 +160,14 @@ window.RBACA = (function () {
     "kota-seribu-cara": peta(18, function (s, i) { var b = (s.bin || [])[i]; return b >= 0 ? selesai({ keliru: 3 - b, bintang: Math.max(1, b) }) : null; }),
     "lab-penggaris-neraca": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }).concat([s.terbaik === null || s.terbaik === undefined ? (s.lat && s.lat.i ? { sentuh: true } : null) : selesai({ keliru: Math.round(10 - s.terbaik / 10), bintang: s.terbaik >= 85 ? 3 : s.terbaik >= 60 ? 2 : 1 })]); },
     "kurir-kilat": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }).concat([s.terbaik === null || s.terbaik === undefined ? (s.lat && s.lat.i ? { sentuh: true } : null) : selesai({ keliru: Math.round(10 - s.terbaik / 10), bintang: s.terbaik >= 85 ? 3 : s.terbaik >= 60 ? 2 : 1 })]); },
+    "satu-yang-berbohong": function (s) {
+      return urut(7, function (i) {
+        if (i === 6) return s.tamat ? selesai({ keliru: (s.kl || {}).sidang || 0, bintang: bintangKeliru((s.kl || {}).sidang || 0, 2) }) : (s.kl || {}).sidang ? { sentuh: true } : null;
+        var r = (s.R || {})[["neraca", "kode", "foto", "brankas", "tangki", "pintu"][i]]; if (!r) return null;
+        var k = (r.sr || 0) + (r.s0 || 0), h = (r.h1 || 0) + (r.h2 || 0) + (r.h0 || 0);
+        return r.p2 ? selesai({ keliru: k, bintang: k + h === 0 ? 3 : k + h <= 2 ? 2 : 1, dibantu: h > 0 }) : r["in"] ? { sentuh: true } : null;
+      });
+    },
     "jembatan-bilangan": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }); },
     "duel-kartu-perkalian": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }); },
     "pasar-buah-kecil": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }).concat([s.terbaik === null || s.terbaik === undefined ? (s.lat && s.lat.i ? { sentuh: true } : null) : selesai({ keliru: Math.round(10 - s.terbaik / 10), bintang: s.terbaik >= 85 ? 3 : s.terbaik >= 60 ? 2 : 1 })]); },

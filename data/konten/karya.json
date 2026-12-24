@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "satu-yang-berbohong",
+      "judul": "Satu yang Berbohong",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Ulangan lintas bab: persamaan dan pertidaksamaan linear satu variabel, relasi dan fungsi, kesebangunan, pangkat dan akar, volume tabung dan kerucut, serta transformasi geometri",
+      "tujuan": "Gim escape room dan detektif 3D untuk menguji materi yang sudah dipelajari, tanpa penjelasan materi. Lampu Seribu Malam ciptaan Eyang Wiratma hilang, dan rumahnya mengunci diri bersama empat tersangka. Murid membuka enam ruang: Neraca, Mesin Kode, Foto dan Bayangan, Brankas, Tangki, dan Pintu Utama. Setiap ruang punya dua kunci dan memberi satu bukti. Di akhir, murid mencocokkan bukti dengan pengakuan untuk menemukan satu orang yang berbohong. Waktunya 45 menit, dan mesin pengaman meledak kalau salah tiga kali atau waktu habis. Angka dan pelakunya berganti setiap kasus. Dilengkapi film prolog 3D, petunjuk yang memotong waktu, Buku Kasus, pembahasan, dan laporan belajar A4 yang bisa dicetak. Bisa dimainkan sendiri atau beregu.",
+      "durasi": 45,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3(x + 2) = x + 14",
+      "url": "karya/fase-d/satu-yang-berbohong/",
+      "sampul": "assets/img/satu-yang-berbohong.webp",
+      "ukuran": "3 MB",
+      "video": ""
+    },
+    {
       "id": "jembatan-bilangan",
       "judul": "Jembatan Bilangan",
       "fase": "B",
