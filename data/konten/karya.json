@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "bagi-rata",
+      "judul": "Bagi Rata",
+      "fase": "B",
+      "jenis": "MPI",
+      "topik": "Makna pembagian: membagi sama banyak, pengurangan berulang, dan hubungannya dengan perkalian",
+      "tujuan": "Membantu Bu Lastri dan Dimas membagi kue ke dalam besek untuk syukuran kampung. Apersepsi menilai pembagian yang belum adil, lalu empat meja utama: Bagi Satu-Satu (menggeser kue sampai semua besek sama banyak), Isi Sampai Habis (12 − 4 − 4 − 4 = 0 di garis bilangan), Dua Pertanyaan (membedakan mencari isi dan mencari banyak kelompok), dan Balik ke Perkalian (3 × 4 = 12, maka 12 : 3 = 4). Meja tambahan Kalau Bersisa menjadi pengayaan. Angka merah selalu banyak besek, angka biru selalu isi tiap besek. Lanjutan Kebun Larik. Ditutup 10 soal dengan angka bervariasi dan lima jenis interaksi, petunjuk sesuai jenis kekeliruan, serta rapor per meja.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "12 : 3 = 4",
+      "url": "karya/fase-b/bagi-rata/",
+      "sampul": "assets/img/bagi-rata.webp",
+      "ukuran": "0,2 MB",
+      "video": ""
+    },
+    {
       "id": "kebun-larik",
       "judul": "Kebun Larik",
       "fase": "B",

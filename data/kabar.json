@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "bagi-rata",
+   "judul": "Bagi Rata",
+   "jenis": "MPI",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "kebun-larik",
    "judul": "Kebun Larik",
    "jenis": "Lab Maya",
