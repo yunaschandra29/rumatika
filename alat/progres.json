@@ -1,5 +1,15 @@
 [
  {
+  "id": "galeri-segi-banyak",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "Lab Maya",
+  "judul": "Galeri Segi Banyak",
+  "topik": "Ciri segitiga, segi empat, dan segi banyak, serta menyusun dan mengurai bangun datar",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "duel-kartu-perkalian",
   "fase": "B",
   "jenjang": "SD",

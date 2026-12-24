@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "galeri-segi-banyak",
+   "judul": "Galeri Segi Banyak",
+   "jenis": "Lab Maya",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "duel-kartu-perkalian",
    "judul": "Duel Kartu Perkalian",
    "jenis": "Gim",

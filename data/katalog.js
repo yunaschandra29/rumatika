@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "galeri-segi-banyak",
+      "judul": "Galeri Segi Banyak",
+      "fase": "B",
+      "jenis": "Lab Maya",
+      "topik": "Ciri segitiga, segi empat, dan segi banyak, serta menyusun dan mengurai bangun datar",
+      "tujuan": "Menjadi asisten galeri seni bersama Mbak Lintang dan Bimo, yang suka menamai bangun hanya dari sekali lihat. Pembukanya persegi yang digantung miring: apakah bangunnya berubah? Murid lalu menjelajahi lima ruang: Segi Banyak atau Bukan (tepi lurus dan tertutup), Ruang Segitiga (menarik titik sudut dan melihat jenisnya berubah menurut sisi dan sudut), Ruang Segi Empat (mengenali persegi, persegi panjang, jajargenjang, belah ketupat, trapesium, dan layang-layang dari cirinya), Menyusun Bangun (menutup segi enam dengan keping berbeda dan menempelkan dua segitiga), serta Mengurai Bangun (memotong dengan satu garis). Galeri Bebas dipakai guru untuk membuat bangun apa saja, dengan tombol Tutup nama agar kelas menebak dari cirinya. Ditutup 10 karya dengan bentuk bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per ruang.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3, 4, 5, 6 sisi",
+      "url": "karya/fase-b/galeri-segi-banyak/",
+      "sampul": "assets/img/galeri-segi-banyak.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "duel-kartu-perkalian",
       "judul": "Duel Kartu Perkalian",
       "fase": "B",
