@@ -120,6 +120,11 @@ window.RBACA = (function () {
     "lorong-waktu": peta(7, function (s, i) { var d = (s.doors || {})[i + 1], t = d && jumlah(d.stars || [], Number); return d && sederhana(d.done, ada(d.steps), t >= 7 ? 3 : t >= 4 ? 2 : 1); }),
     "bungkus-lalu-buka": modulKado, "satu-ketuk-lagi": modulKado, "struk-dari-masa-depan": modulKado,
     "lift-nenek-ke-bintang": novelKeluarga, "roti-jam-tiga-pagi": novelKeluarga, "enam-malam-di-pantai-penyu": novelKeluarga, "sehari-bersama-ayah": novelKeluarga,
+    "di-bawah-garis-nol": peta(6, function (s, i) {
+      var e = (s.ep || {})[i]; if (!e) return null; if (!e.done) return { sentuh: true };
+      var q = Object.keys(e.hs || {}).map(function (k) { return e.hs[k]; }), b = jumlah(q, function (x) { return x.s; });
+      return selesai({ keliru: jumlah(q, function (x) { return x.n - (x.x ? 0 : 1); }), bintang: b >= 12 ? 3 : b >= 8 ? 2 : 1, dibantu: q.some(function (x) { return x.x; }) });
+    }),
     "pustaka-keliling": peta(6, function (s, i) {
       var e = (s.ep || {})[i]; if (!e) return null; if (!e.done) return { sentuh: true };
       var q = Object.keys(e.hs || {}).map(function (k) { return e.hs[k]; }), b = jumlah(q, function (x) { return x.s; });

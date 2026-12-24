@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "di-bawah-garis-nol",
+      "judul": "Di Bawah Garis Nol: Penjaga Karang Teluk Arunika",
+      "fase": "D",
+      "jenis": "Gim",
+      "topik": "Bilangan rasional: letak pada garis bilangan, pecahan, desimal, dan persen, membandingkan, serta operasi hitung",
+      "tujuan": "Gim edukasi petualangan menyelam di laut 3D bergaya cat air: murid menjadi juru kemudi kapal selam Si Kerapu untuk memulihkan taman karang yang memutih, bersama Kak Nara, Pak Lodan, Meira, dan Jaka yang sering menebak. Permukaan laut adalah 0 dan kedalaman ditulis dengan bilangan negatif. Murid menghitung kedalaman, memilih sekat 1 meter (seperdua, seperempat, seperlima, seperdelapan, atau sepersepuluh), menyeret kapal ke titik yang tepat pada garis bilangan tegak, lalu menguncinya. Pelatihan membahas bilangan negatif, sekat, dan bentuk bilangan, diakhiri lima soal gerbang. Enam episode menunggu: Turun Pertama (letak bilangan rasional), Satu Titik, Banyak Nama (pecahan, desimal, dan persen), Siapa Lebih Dalam? (membandingkan dan mengurutkan), Arus Naik Turun (penjumlahan dan pengurangan), Laju Menyelam (perkalian dan pembagian), serta Malam Badai (operasi gabungan). Setiap episode memuat cerita, konsep, praktik kemudi, empat soal berlabel Bloom C3–C6 dengan tiga kesempatan dan umpan balik sesuai kekeliruan, akibat, dan refleksi. Taman karang 3D di akhir makin berwarna sesuai bintang yang diperoleh. Tersedia mode mandiri dan kelompok (giliran menjawab, pertukaran peran, dan papan skor), Mode Tantangan dengan angka yang berubah, Mode ringan untuk gawai sederhana, dan laporan belajar A4 siap cetak.",
+      "durasi": "6 × 40",
+      "perangkat": "Proyektor dan HP",
+      "simbol": "−2½",
+      "url": "karya/fase-d/di-bawah-garis-nol/",
+      "sampul": "assets/img/di-bawah-garis-nol.webp",
+      "ukuran": "3,7 MB",
+      "video": ""
+    },
+    {
       "id": "kurir-kilat",
       "judul": "Kurir Kilat",
       "fase": "C",
