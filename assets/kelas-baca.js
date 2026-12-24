@@ -168,6 +168,7 @@ window.RBACA = (function () {
         return r.p2 ? selesai({ keliru: k, bintang: k + h === 0 ? 3 : k + h <= 2 ? 2 : 1, dibantu: h > 0 }) : r["in"] ? { sentuh: true } : null;
       });
     },
+    "benteng-perkalian": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }); },
     "jembatan-bilangan": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }); },
     "duel-kartu-perkalian": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }); },
     "pasar-buah-kecil": function (s) { return urut(5, function (i) { var m = (s.mod || [])[i]; return m && (m.done ? selesai({ keliru: m.salah || 0, bintang: m.bintang || 1 }) : m.s ? { sentuh: true } : null); }).concat([s.terbaik === null || s.terbaik === undefined ? (s.lat && s.lat.i ? { sentuh: true } : null) : selesai({ keliru: Math.round(10 - s.terbaik / 10), bintang: s.terbaik >= 85 ? 3 : s.terbaik >= 60 ? 2 : 1 })]); },

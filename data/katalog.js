@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "benteng-perkalian",
+      "judul": "Benteng Perkalian",
+      "fase": "B",
+      "jenis": "Gim",
+      "topik": "Perkalian dan pembagian bersusun sampai 100",
+      "tujuan": "Membangun benteng laut bersama Pak Buyung dan cucunya, Rani, sebelum air pasang datang. Pembukanya 3 baris batu berisi 24: lebih mudah dihitung kalau dibelah menjadi 20 dan 4. Ada lima dinding dengan 8 tantangan: Belah Batu (menggeser garis belah), Susun Kali (mengisi hasil dan simpanan), Bagi Muatan (membagi puluhan ke gerobak dan menukarnya menjadi satuan), Susun Bagi (porogapit, dengan dan tanpa sisa), serta Pasang Besar (soal cerita dan menafsirkan sisa). Murid juga mencari langkah yang salah pada pekerjaan Rani. Air naik hanya saat jawaban keliru, tanpa batas waktu, dan petunjuknya mengikuti jenis kekeliruan. Menara Pengayaan memakai bilangan ratusan dan tidak masuk rapor. Guru dapat memakai Papan Susun untuk memperagakan soal pilihan sendiri per langkah, dan mode tim untuk 2 sampai 6 tim.",
+      "durasi": 45,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3 × 24 = 72",
+      "url": "karya/fase-b/benteng-perkalian/",
+      "sampul": "assets/img/benteng-perkalian.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "tenun-pola",
       "judul": "Tenun Pola",
       "fase": "B",

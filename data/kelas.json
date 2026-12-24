@@ -1,6 +1,24 @@
 {
  "karya": [
     {
+      "id": "benteng-perkalian",
+      "judul": "Benteng Perkalian",
+      "topik": "Perkalian dan pembagian bersusun sampai 100",
+      "fase": "B",
+      "url": "karya/fase-b/benteng-perkalian/",
+      "sampul": "assets/img/benteng-perkalian.webp",
+      "kunci": [
+        "rumatika:benteng-perkalian"
+      ],
+      "misi": [
+        "Belah Batu",
+        "Susun Kali",
+        "Bagi Muatan",
+        "Susun Bagi",
+        "Pasang Besar"
+      ]
+    },
+    {
       "id": "tenun-pola",
       "judul": "Tenun Pola",
       "topik": "Pola gambar dan pola bilangan sampai 100",

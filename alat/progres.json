@@ -1,5 +1,15 @@
 [
  {
+  "id": "benteng-perkalian",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "Gim",
+  "judul": "Benteng Perkalian",
+  "topik": "Perkalian dan pembagian bersusun sampai 100",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "tenun-pola",
   "fase": "B",
   "jenjang": "SD",

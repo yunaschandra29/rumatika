@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "benteng-perkalian",
+   "judul": "Benteng Perkalian",
+   "jenis": "Gim",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "tenun-pola",
    "judul": "Tenun Pola",
    "jenis": "Lab Maya",
