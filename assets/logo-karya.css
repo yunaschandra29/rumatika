@@ -1,0 +1,9 @@
+/* Logo Rumatika di dalam karya: hanya di halaman muka dan halaman pengembang, tidak saat bermain.
+   Ganti berkas logonya di assets/merek/, semua karya ikut berubah.
+   Pakai: <span class="logo-karya gelap muka" role="img" aria-label="Rumatika"></span>
+   terang = tulisan biru tua, gelap = tulisan putih, alas = alas putih di belakang logo. */
+.logo-karya{display:block;box-sizing:content-box;width:var(--lk,12cqw);aspect-ratio:600/195;background:url(/assets/merek/logo-rumatika.webp) center/contain no-repeat;background-origin:content-box;pointer-events:none}
+.logo-karya.gelap{background-image:url(/assets/merek/logo-rumatika-gelap.webp)}
+.logo-karya.alas{background-color:rgba(255,255,255,.92);padding:calc(var(--lk,12cqw)*.05) calc(var(--lk,12cqw)*.08);border-radius:calc(var(--lk,12cqw)*.08)}
+.logo-karya.muka{position:absolute;left:3cqw;bottom:3cqw;z-index:3}
+.logo-karya.pengembang{--lk:18cqw;margin:.8cqw 0}

@@ -652,6 +652,7 @@ body{
 .modal.kg{max-width:calc(var(--w)*90)}
 </style>
 <script src="/assets/kelas-lapor.js" data-karya="misi-perkemahan"></script>
+<link rel="stylesheet" href="/assets/logo-karya.css">
 </head>
 <body>
 
@@ -2216,6 +2217,10 @@ function gambarHero(){
   var b2 = E("button", "tombol sepi", "Cara bermain");
   b1.addEventListener("click", function(){ RS_JALAN = true; RS_DATA = null; Bunyi.siap(); Bunyi.gerbang(); ulangKeadaan(); Catatan.baris = []; Catatan.tulis("\u2013", "mulai", "permainan dimulai", ""); pergi("peta"); });
   b2.addEventListener("click", function(){ Bunyi.klik(); caraBermain(); });
+  var lg = E("span", "logo-karya gelap");
+  lg.setAttribute("role", "img"); lg.setAttribute("aria-label", "Rumatika");
+  lg.style.cssText = "--lk:calc(var(--w)*12);margin-right:auto;align-self:center";
+  brs.appendChild(lg);
   brs.appendChild(b2);
   if (RS_DATA){
     b1.textContent = "Mulai dari awal"; b1.className = "tombol sepi";
@@ -2225,6 +2230,13 @@ function gambarHero(){
     brs.appendChild(b1); brs.appendChild(b3);
   } else brs.appendChild(b1);
   kaki.appendChild(brs);
+}
+
+function pengembang(){
+  pesan("Pengembang",
+    '<span class="logo-karya gelap" role="img" aria-label="Rumatika" style="--lk:calc(var(--w)*18);margin-bottom:calc(var(--w)*1.2)"></span>' +
+    '<p><b>Yunas Chandra Perdana, M.Pd.</b><br>Founder Rumatika \u00B7 <a href="https://rumatika.id" target="_blank" rel="noopener" style="color:inherit">rumatika.id</a><br>' +
+    'Unit kerja: SMPIT\u2013SMAIT Nurul Ilmi<br>Surel: yunaschandra29@gmail.com</p>');
 }
 
 function caraBermain(){
@@ -2455,6 +2467,7 @@ document.getElementById("b-menu").addEventListener("click", function(){
       '<button class="tombol sepi" id="m-regu">Ubah jumlah kelompok</button>' +
       '<button class="tombol sepi" id="m-kunci">Kunci guru</button>' +
       '<button class="tombol sepi" id="m-cara">Cara bermain</button>' +
+      '<button class="tombol sepi" id="m-pengembang">Pengembang</button>' +
       '<button class="tombol sepi" id="m-log">Lihat log keputusan</button>' +
       '<button class="tombol sepi" id="m-ulang">Mulai dari awal</button>' +
       '<button class="tombol" id="m-tutup2">Tutup</button>' +
@@ -2475,6 +2488,7 @@ document.getElementById("b-menu").addEventListener("click", function(){
     toast("Jumlah kelompok: " + S.jumlahRegu);
   });
   m.querySelector("#m-cara").addEventListener("click", function(){ Bunyi.klik(); caraBermain(); });
+  m.querySelector("#m-pengembang").addEventListener("click", function(){ Bunyi.klik(); pengembang(); });
   m.querySelector("#m-kunci").addEventListener("click", function(){ Bunyi.klik(); kunciGuru(); });
   m.querySelector("#m-log").addEventListener("click", function(){ Bunyi.klik(); Catatan.unduh(); });
   m.querySelector("#m-ulang").addEventListener("click", function(){
