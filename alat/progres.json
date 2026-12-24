@@ -1,5 +1,15 @@
 [
  {
+  "id": "pasar-buah-kecil",
+  "fase": "A",
+  "jenjang": "SD",
+  "jenis": "Gim",
+  "judul": "Pasar Buah Kecil",
+  "topik": "Membilang 1 sampai 20, mencocokkan banyak benda dengan angka, dan penjumlahan sampai 20",
+  "status": "Tayang",
+  "catatan": "0,5 MB"
+ },
+ {
   "id": "galeri-segi-banyak",
   "fase": "B",
   "jenjang": "SD",

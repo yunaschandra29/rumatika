@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "pasar-buah-kecil",
+   "judul": "Pasar Buah Kecil",
+   "jenis": "Gim",
+   "fase": "A",
+   "siap": true
+  },
+  {
    "id": "galeri-segi-banyak",
    "judul": "Galeri Segi Banyak",
    "jenis": "Lab Maya",

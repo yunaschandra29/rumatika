@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "pasar-buah-kecil",
+      "judul": "Pasar Buah Kecil",
+      "fase": "A",
+      "jenis": "Gim",
+      "topik": "Membilang 1 sampai 20, mencocokkan banyak benda dengan angka, dan penjumlahan sampai 20",
+      "tujuan": "Membantu Lala dan Mang Ujang di lapak buah. Setiap pos dibuka contoh yang dimainkan animasi tangan, dan petunjuk di layar paling banyak tiga kata, sehingga murid yang belum lancar membaca tetap bisa bermain. Ada lima pos: Hitung (menggeser angka ke nampan yang sesuai), Sama Banyak (memilih kelompok yang banyaknya sama walaupun susunan dan ukurannya berbeda), Satu Peti (13 adalah satu peti berisi 10 dan 3 lebihnya), Gabungkan (menuang dua nampan menjadi satu), serta Penuhi Peti (8 + 5 dihitung dengan memenuhi 10 lebih dulu). Tidak ada nyawa dan batas waktu. Jika keliru, buahnya dihitung ulang satu per satu. Ditutup 10 pesanan campuran. Tersedia mode Berdua untuk layar kelas tanpa adu cepat, dan Halaman Guru yang menunjukkan kekeliruan tersering beserta saran bantuannya. Gim ini tidak bersuara, jadi guru dapat membacakan petunjuknya.",
+      "durasi": 30,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "8 + 5 = 13",
+      "url": "karya/fase-a/pasar-buah-kecil/",
+      "sampul": "assets/img/pasar-buah-kecil.webp",
+      "ukuran": "0,5 MB",
+      "video": ""
+    },
+    {
       "id": "galeri-segi-banyak",
       "judul": "Galeri Segi Banyak",
       "fase": "B",
