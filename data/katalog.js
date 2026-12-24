@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "survei-kelas",
+      "judul": "Survei Kelas",
+      "fase": "B",
+      "jenis": "Lab Maya",
+      "topik": "Analisis data: turus, tabel, piktogram, dan diagram batang skala satu",
+      "tujuan": "Menjadi petugas survei bersama Tono dan Bu Wulan untuk memilih jajanan yang dijual di bazar kelas. Murid menanyai 20 anak dan mencatatnya dengan turus, lalu menyajikan datanya di lima papan mading: Tanya dan Catat, Tabel, Piktogram (menempel gambar sejajar), Diagram Batang (menarik batang setinggi datanya), serta Baca dan Putuskan (mengurutkan, selisih, dan jumlah). Setiap jajanan punya warna tetap di semua papan. Survei Sungguhan dipakai guru untuk data kelas yang nyata: turus, tabel, piktogram, dan diagram batang terbentuk bersamaan, tanpa mencatat nama murid. Ditutup 10 tugas dengan data bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per papan.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "1 gambar = 1 anak",
+      "url": "karya/fase-b/survei-kelas/",
+      "sampul": "assets/img/survei-kelas.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "ke-mana-kunang-kunang",
       "judul": "Ke Mana Kunang-Kunang?",
       "fase": "F",

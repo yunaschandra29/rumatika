@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "survei-kelas",
+   "judul": "Survei Kelas",
+   "jenis": "Lab Maya",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "ke-mana-kunang-kunang",
    "judul": "Ke Mana Kunang-Kunang?",
    "jenis": "MPI",

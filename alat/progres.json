@@ -1,5 +1,15 @@
 [
  {
+  "id": "survei-kelas",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "Lab Maya",
+  "judul": "Survei Kelas",
+  "topik": "Analisis data: turus, tabel, piktogram, dan diagram batang skala satu",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "ke-mana-kunang-kunang",
   "fase": "F",
   "jenjang": "SMA",
