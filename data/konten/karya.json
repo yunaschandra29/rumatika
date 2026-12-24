@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "tenun-pola",
+      "judul": "Tenun Pola",
+      "fase": "B",
+      "jenis": "Lab Maya",
+      "topik": "Pola gambar berulang serta pola bilangan membesar dan mengecil sampai 100",
+      "tujuan": "Belajar menenun bersama Bu Ratna dan Dimas, yang suka menebak aturan dari dua baris pertama saja. Pembukanya kain yang sobek di ujung: motif apa yang seharusnya ada di sana? Murid lalu memakai lima alat tenun: Motif Berulang (mencari bagian yang berulang dan meneruskannya), Pola Membesar dan Pola Mengecil (menenun baris berikutnya, panjang kain mengikuti bilangannya), Motif yang Tumbuh (mengubah gambar menjadi bilangan), serta Perbaiki Kain (mencari baris yang salah dan bilangan yang hilang). Tenun Bebas dipakai guru untuk mengatur bilangan awal dan aturannya, dengan tombol Tutup baris agar kelas menebak. Ditutup 10 kain dengan pola acak, petunjuk sesuai jenis kekeliruan, dan rapor per alat tenun.",
+      "durasi": 65,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3, 7, 11, 15, ?",
+      "url": "karya/fase-b/tenun-pola/",
+      "sampul": "assets/img/tenun-pola.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "satu-yang-berbohong",
       "judul": "Satu yang Berbohong",
       "fase": "D",

@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "tenun-pola",
+   "judul": "Tenun Pola",
+   "jenis": "Lab Maya",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "satu-yang-berbohong",
    "judul": "Satu yang Berbohong",
    "jenis": "Gim",

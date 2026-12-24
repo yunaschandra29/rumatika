@@ -1,5 +1,24 @@
 {
  "karya": [
+    {
+      "id": "tenun-pola",
+      "judul": "Tenun Pola",
+      "topik": "Pola gambar dan pola bilangan sampai 100",
+      "fase": "B",
+      "url": "karya/fase-b/tenun-pola/",
+      "sampul": "assets/img/tenun-pola.webp",
+      "kunci": [
+        "rumatika:tenun-pola"
+      ],
+      "misi": [
+        "Motif Berulang",
+        "Pola Membesar",
+        "Pola Mengecil",
+        "Motif yang Tumbuh",
+        "Perbaiki Kain",
+        "10 Kain"
+      ]
+    },
   {"id": "satu-yang-berbohong", "judul": "Satu yang Berbohong", "topik": "Ulangan lintas bab Fase D", "fase": "D", "url": "karya/fase-d/satu-yang-berbohong/", "sampul": "assets/img/satu-yang-berbohong.webp", "kunci": ["rumatika:satu-yang-berbohong"], "misi": ["Ruang Neraca", "Ruang Mesin Kode", "Ruang Foto dan Bayangan", "Ruang Brankas", "Ruang Tangki", "Pintu Utama", "Tuduhan"]},
   {"id": "jembatan-bilangan", "judul": "Jembatan Bilangan", "topik": "Penjumlahan dan pengurangan sampai 1.000", "fase": "B", "url": "karya/fase-b/jembatan-bilangan/", "sampul": "assets/img/jembatan-bilangan.webp", "kunci": ["rumatika:jembatan-bilangan"], "misi": ["Sungai Lompat", "Sungai Genap", "Sungai Mundur", "Sungai Susun", "Muara Besar"]},
   {"id": "pasar-buah-kecil", "judul": "Pasar Buah Kecil", "topik": "Membilang sampai 20 dan penjumlahan sederhana", "fase": "A", "url": "karya/fase-a/pasar-buah-kecil/", "sampul": "assets/img/pasar-buah-kecil.webp", "kunci": ["rumatika:pasar-buah-kecil"], "misi": ["Hitung", "Sama banyak", "Satu peti", "Gabungkan", "Penuhi peti", "10 pesanan"]},
