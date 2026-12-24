@@ -87,7 +87,8 @@ window.RBACA = (function () {
   function peta(n, f) { return function (s) { return urut(n, function (i) { return f(s, i); }); }; }
 
   return {
-    "museum-terkunci": museum, "langkah-penyusup": penyusup, "pelita-di-perut-gua": peta(8, function (s, i) { var b = (s.b || {})[i + 1], n = [3, 4, 4, 3, 3, 3, 3, 4][i] * 3, t = b && jumlah(b.st || [], Number); return b && sederhana(b.done, (b.k || []).length || ((s.main || {}).n === i + 1), t >= n * .75 ? 3 : t >= n * .45 ? 2 : 1); }),
+    "museum-terkunci": museum, "langkah-penyusup": penyusup, "kunci-yang-tersisa": peta(7, function (s, i) { var b = (s.b || {})[i + 1], n = [4, 4, 4, 4, 4, 4, 5][i] * 3, t = b && jumlah(b.st || [], Number); return b && sederhana(b.done, (b.k || []).length || ((s.main || {}).n === i + 1), t >= n * .75 ? 3 : t >= n * .45 ? 2 : 1); }),
+    "pelita-di-perut-gua": peta(8, function (s, i) { var b = (s.b || {})[i + 1], n = [3, 4, 4, 3, 3, 3, 3, 4][i] * 3, t = b && jumlah(b.st || [], Number); return b && sederhana(b.done, (b.k || []).length || ((s.main || {}).n === i + 1), t >= n * .75 ? 3 : t >= n * .45 ? 2 : 1); }),
     "dalang-empat-angka": peta(8, function (s, i) { var b = (s.b || {})[i + 1], n = [3, 5, 3, 3, 3, 3, 3, 7][i] * 3, t = b && jumlah(b.st || [], Number); return b && sederhana(b.done, (b.k || []).length || ((s.main || {}).n === i + 1), t >= n * .75 ? 3 : t >= n * .45 ? 2 : 1); }),
     "lekuk-guci": wahana(6), "lima-lapis-angin": wahana(5), "rel-terakhir-ke-puncak": wahana(5), "mekar-sampai-batas": wahana(6), "menara-kelereng": wahana(5), "tiga-mercusuar": wahana(5), "bianglala-tepi-laut": wahana(4),
     "lorong-waktu": peta(7, function (s, i) { var d = (s.doors || {})[i + 1], t = d && jumlah(d.stars || [], Number); return d && sederhana(d.done, ada(d.steps), t >= 7 ? 3 : t >= 4 ? 2 : 1); }),

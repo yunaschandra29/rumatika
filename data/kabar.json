@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "kunci-yang-tersisa",
+   "judul": "Kunci yang Tersisa",
+   "jenis": "Gim",
+   "fase": "F",
+   "siap": true
+  },
+  {
    "id": "arsitek-kota-balok",
    "judul": "Arsitek Kota Balok",
    "jenis": "Lab Maya",

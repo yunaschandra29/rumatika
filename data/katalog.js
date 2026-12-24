@@ -50,6 +50,20 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "kunci-yang-tersisa",
+      "judul": "Kunci yang Tersisa",
+      "fase": "F",
+      "jenis": "Gim",
+      "topik": "Peluang bersyarat: tabel dua arah, diagram pohon, kejadian saling bebas, peluang dengan permutasi dan kombinasi, serta alarm palsu",
+      "tujuan": "Gim escape room bercerita di rumah tua 3D. Saat berteduh dari hujan, murid bersama Puspa dan Panji terkunci di rumah Kakek Sagara, seorang tukang kunci. Dari 120 kunci di dinding, hanya satu yang membuka pintu keluar. Murid memeriksa benda-benda di setiap ruangan, menyaring kunci dengan petunjuk, lalu menghitung peluangnya untuk memutar kunci pintu. Ruangnya: Dinding Kunci, Lemari Laci, Lorong Bercabang, Petunjuk Palsu, Brankas, Alat Uji, dan Pintu Utama. Setiap benda berisi latihan yang bisa diutak-atik, dan setiap teka-teki memberi tiga kesempatan dengan petunjuk bertahap. Angkanya berganti setiap kali dimainkan. Dilengkapi papan 2D, buku catatan, musik latar, dan laporan belajar A4 yang bisa dicetak. Bisa dimainkan sendiri atau berdua.",
+      "durasi": 120,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "P(A | B)",
+      "url": "karya/fase-f/kunci-yang-tersisa/",
+      "sampul": "assets/img/kunci-yang-tersisa.webp",
+      "video": ""
+    },
+    {
       "id": "arsitek-kota-balok",
       "judul": "Arsitek Kota Balok",
       "fase": "C",
