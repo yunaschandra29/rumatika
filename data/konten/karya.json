@@ -1,6 +1,21 @@
 {
   "karya": [
     {
+      "id": "kebun-larik",
+      "judul": "Kebun Larik",
+      "fase": "B",
+      "jenis": "Lab Maya",
+      "topik": "Makna perkalian: penjumlahan berulang dan larik, pertukaran, pembelahan, kelipatan, dan faktor",
+      "tujuan": "Berkebun bersama Kakek Darma dan burung pipit Cipi di kebun 3D. Murid menanam bibit dalam baris dan kolom untuk memahami bahwa 3 × 4 berarti 3 baris berisi 4, lalu menjelajahi lima bedeng: Bedeng Sama Banyak (penjumlahan berulang), Putar Kebun (3 × 5 dan 5 × 3 hasilnya sama, artinya berbeda), Belah Kebun (menarik pagar agar 7 × 6 menjadi 5 × 6 dan 2 × 6), Panen Berbaris (kelipatan di garis bilangan), dan Semua Susunan (faktor dari 12 dan 7). Angka merah selalu banyak baris, angka biru selalu isi tiap baris. Kebun Bebas dengan tombol Tutup jawaban siap dipakai untuk demonstrasi di depan kelas. Ditutup 10 pesanan dengan angka bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per bedeng.",
+      "durasi": 70,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3 × 4 = 4 + 4 + 4",
+      "url": "karya/fase-b/kebun-larik/",
+      "sampul": "assets/img/kebun-larik.webp",
+      "ukuran": "0,8 MB",
+      "video": ""
+    },
+    {
       "id": "kunci-yang-tersisa",
       "judul": "Kunci yang Tersisa",
       "fase": "F",

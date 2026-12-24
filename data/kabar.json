@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "kebun-larik",
+   "judul": "Kebun Larik",
+   "jenis": "Lab Maya",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "kunci-yang-tersisa",
    "judul": "Kunci yang Tersisa",
    "jenis": "Gim",

@@ -1,5 +1,6 @@
 {
  "karya": [
+  {"id": "kebun-larik", "judul": "Kebun Larik", "topik": "Makna perkalian, kelipatan, dan faktor", "fase": "B", "url": "karya/fase-b/kebun-larik/", "sampul": "assets/img/kebun-larik.webp", "kunci": ["rumatika:kebun-larik"], "misi": ["Bedeng Sama Banyak", "Putar Kebun", "Belah Kebun", "Panen Berbaris", "Semua Susunan", "10 pesanan"]},
   {
    "id": "arsitek-kota-balok",
    "judul": "Arsitek Kota Balok",
