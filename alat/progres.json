@@ -1,5 +1,15 @@
 [
  {
+  "id": "gudang-ribuan",
+  "fase": "B",
+  "jenjang": "SD",
+  "jenis": "MPI",
+  "judul": "Gudang Ribuan",
+  "topik": "Bilangan cacah sampai 10.000: nilai tempat, bentuk panjang, membandingkan, dan mengurutkan",
+  "status": "Tayang",
+  "catatan": "0,1 MB"
+ },
+ {
   "id": "pustaka-keliling",
   "fase": "D",
   "jenjang": "SMP",

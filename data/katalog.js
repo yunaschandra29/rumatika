@@ -50,6 +50,21 @@ window.RUMATIKA_KATALOG = {
   ],
   "karya": [
     {
+      "id": "gudang-ribuan",
+      "judul": "Gudang Ribuan",
+      "fase": "B",
+      "jenis": "MPI",
+      "topik": "Bilangan cacah sampai 10.000: nilai tempat, bentuk panjang, membandingkan, dan mengurutkan",
+      "tujuan": "Bekerja di gudang pelabuhan bersama Pak Umar dan Rani. Kaleng sarden dikemas sepuluh-sepuluh: 10 kaleng menjadi 1 dus, 10 dus menjadi 1 peti, 10 peti menjadi 1 kontainer. Ada lima pos: Kemas Sepuluh, Rak Nilai Tempat (membaca dan menulis bilangan, termasuk yang memuat nol seperti 3.052), Bongkar Muat (1.300 sama dengan 13 ratusan), Dua Kiriman (membuka pintu rak dari kiri untuk membandingkan), dan Antrean Kapal (mengurutkan dan menaruh bilangan di garis bilangan). Setiap nilai tempat punya warna tetap. Ditutup 10 kiriman dengan angka bervariasi, petunjuk sesuai jenis kekeliruan, dan rapor per pos.",
+      "durasi": 75,
+      "perangkat": "Proyektor dan HP",
+      "simbol": "3.452 = 3.000 + 400 + 50 + 2",
+      "url": "karya/fase-b/gudang-ribuan/",
+      "sampul": "assets/img/gudang-ribuan.webp",
+      "ukuran": "0,1 MB",
+      "video": ""
+    },
+    {
       "id": "pustaka-keliling",
       "judul": "Pustaka Keliling: Jalur Seribu Buku",
       "fase": "D",

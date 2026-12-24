@@ -1,6 +1,13 @@
 {
  "karya": [
   {
+   "id": "gudang-ribuan",
+   "judul": "Gudang Ribuan",
+   "jenis": "MPI",
+   "fase": "B",
+   "siap": true
+  },
+  {
    "id": "pustaka-keliling",
    "judul": "Pustaka Keliling: Jalur Seribu Buku",
    "jenis": "Gim",
