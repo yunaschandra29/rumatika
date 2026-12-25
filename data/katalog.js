@@ -151,7 +151,7 @@ window.RUMATIKA_KATALOG = {
       "simbol": "7 × 8",
       "url": "karya/fase-b/duel-kartu-perkalian/",
       "sampul": "assets/img/duel-kartu-perkalian.webp",
-      "ukuran": "0,1 MB",
+      "ukuran": "0,5 MB",
       "video": ""
     },
     {
