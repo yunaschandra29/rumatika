@@ -61,7 +61,7 @@ window.RUMATIKA_KATALOG = {
       "simbol": "3 × 24 = 72",
       "url": "karya/fase-b/benteng-perkalian/",
       "sampul": "assets/img/benteng-perkalian.webp",
-      "ukuran": "0,1 MB",
+      "ukuran": "0,3 MB",
       "video": ""
     },
     {
