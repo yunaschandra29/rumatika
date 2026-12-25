@@ -181,7 +181,7 @@ window.RUMATIKA_KATALOG = {
       "simbol": "km/jam",
       "url": "karya/fase-c/kurir-kilat/",
       "sampul": "assets/img/kurir-kilat.webp",
-      "ukuran": "0,3 MB",
+      "ukuran": "0,8 MB",
       "video": ""
     },
     {
