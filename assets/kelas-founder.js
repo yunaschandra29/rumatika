@@ -1,4 +1,4 @@
-/* RUMATIKA — Dasbor Founder: Mode Kelas (/kelas/founder/) dan TKA Bisa! (/kelas/founder/#tka). Kelas CSS berawalan "f-" ada di kelas.css. */
+/* RUMATIKA — Dasbor Founder: Mode Kelas (/kelas/founder/), TKA Bisa! (/kelas/founder/#tka), dan Toko (/kelas/founder/#toko). Kelas CSS berawalan "f-" ada di kelas.css. */
 (function () {
   "use strict";
   var $ = RK.$, esc = RK.esc, akar = $("#k-akar"), K = {}, D = null;
@@ -168,7 +168,7 @@
     var n = rentang;
     return RK.api("GET", "founder/tka/" + n).then(function (d) { if (n === rentang && location.hash === "#tka") { T = d; gambarTka(); } }, function (e) { RK.kabar(e.message); });
   }
-  function pilihBagian(b) { return '<nav class="f-bagian" aria-label="Bagian dasbor"><a href="#kelas"' + (b ? "" : ' aria-current="page"') + '>Mode Kelas</a><a href="#tka"' + (b ? ' aria-current="page"' : "") + ">TKA Bisa!</a></nav>"; }
+  function pilihBagian(b) { return '<nav class="f-bagian" aria-label="Bagian dasbor">' + [["kelas", "Mode Kelas"], ["tka", "TKA Bisa!"], ["toko", "Toko"]].map(function (x, i) { return '<a href="#' + x[0] + '"' + (b === i ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("") + "</nav>"; }
   function halamanTka() {
     akar.innerHTML = pilihBagian(1) + '<div class="k-papan f-atas"><div class="f-judul"><div><h1>TKA Bisa!</h1><p>Kunjungan dan pemakaian per ' + tanggal(Date.now()) + '</p></div><div class="f-alat"><select class="k-pilih" id="f-t-rentang" aria-label="Rentang waktu">' + [7, 30, 90].map(function (n) { return '<option value="' + n + '"' + (n === rentang ? " selected" : "") + ">" + n + " hari terakhir</option>"; }).join("") + '</select><button type="button" class="tombol k-kuning" id="f-t-salin">Salin rekap</button></div></div><div class="f-angka" id="f-angka"></div><p class="f-sejak" id="f-t-sejak" role="status">Memuat…</p></div>' +
       '<div class="f-kisi">' + kartu("t-hari", "Kunjungan per hari", "lebar") + kartu("t-corong", "Sampai mana mereka belajar", "sempit") + kartu("t-topik", "Topik materi", "lebar") + kartu("t-paket", "Paket simulasi", "sempit") + kartu("t-akun", "Murid yang menyimpan progres", "penuh") + "</div>";
@@ -177,7 +177,43 @@
     $("#f-t-topik").onclick = function (e) { var b = e.target.closest("[data-urut]"); if (b) { urutTopik = b.dataset.urut; topikTka(); $('[data-urut="' + urutTopik + '"]').focus(); } };
     muatTka();
   }
-  function tampil() { document.title = (location.hash === "#tka" ? "TKA Bisa! · " : "") + "Dasbor Founder · Rumatika"; if (location.hash === "#tka") halamanTka(); else kerangka(); }
+
+  /* ---------- Toko (/kelas/founder/#toko): kunjungan dan klik tombol produk, lihat rekapToko di worker/toko.js ---------- */
+  var ASAL = { mgmp: "MGMP", wa: "WhatsApp", ig: "Instagram", yt: "YouTube", fb: "Facebook", tiktok: "TikTok", google: "Google", situs: "Halaman lain di Rumatika", langsung: "Langsung atau tidak diketahui", lain: "Situs lain" };
+  function persen(a, b) { return b ? nilai(a / b * 100) + "%" : "0%"; }
+  function hariToko(id, H, k, pesan) {
+    var m = Math.max.apply(null, H.map(function (h) { return h[k]; })), r = H.reduce(function (a, b) { return b[k] > a[k] ? b : a; });
+    $(id).innerHTML = !m ? kosong(pesan) : '<ol class="f-bulan f-hari">' + H.map(function (h, i) {
+      var t = tgl(h.hari) + ": " + angka(h[k]) + " kunjungan";
+      return '<li title="' + t + '"><div><u style="height:' + h[k] / m * 100 + '%"></u></div><span><span class="f-samar">' + t + "</span>" + ((H.length - 1 - i) % 7 === 0 ? '<i aria-hidden="true">' + tgl(h.hari) + "</i>" : "") + "</span></li>";
+    }).join("") + '</ol><p class="kecil">Paling ramai ' + tgl(r.hari) + ": " + angka(m) + " kunjungan. Hari ini masih berjalan.</p>";
+  }
+  function gambarToko(R) {
+    var H = R.harian, kini = H[H.length - 1], semuaKlik = R.barang.reduce(function (n, b) { return n + b.beli + b.minat; }, 0);
+    $("#f-angka").innerHTML = [[angka(R.buka), "kunjungan Toko", "hari ini " + angka(kini.toko)], [angka(R.klik), "kunjungan dengan klik produk", "dihitung sekali per kunjungan"], [persen(R.klik, R.buka), "dari kunjungan Toko", "menekan tombol produk"], [angka(semuaKlik), "klik tombol produk", "satu orang bisa beberapa kali"]].map(function (x) {
+      return "<div><b>" + x[0] + "</b><strong>" + x[1] + "</strong><span>" + x[2] + "</span></div>";
+    }).join("");
+    $("#f-k-sejak").textContent = (R.sejak ? "Dihitung sejak " + tanggal(R.sejak + "T00:00:00") + ". Kunjungan Toko sebelum tanggal itu tidak tercatat." : "Pencatat sudah menyala dan menunggu kunjungan pertama.") + " Jumlah yang terjual dilihat di UTAS.";
+    hariToko("#f-k-toko", H, "toko", "Muncul setelah ada yang membuka Toko.");
+    hariToko("#f-k-situs", H, "situs", "Muncul setelah ada kunjungan.");
+    var P = R.barang.map(function (b) { return [b.nama, b.beli + b.minat, b]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], "id"); });
+    $("#f-k-produk").innerHTML = P.length ? '<ol class="f-daftar">' + P.slice(0, 10).map(function (x) {
+      return '<li><span class="f-nama">' + esc(x[0]) + "<small>" + [x[2].beli ? angka(x[2].beli) + " ke halaman bayar" : "", x[2].minat ? angka(x[2].minat) + " saat belum dijual" : ""].filter(Boolean).join(" · ") + "</small></span><b>" + angka(x[1]) + " klik</b>" + garis(x[1], P[0][1]) + "</li>";
+    }).join("") + "</ol>" + (P.length > 10 ? '<p class="kecil">Ditampilkan 10 teratas dari ' + P.length + " produk.</p>" : "") : kosong("Muncul setelah ada yang menekan tombol produk.");
+    var A = R.dari.slice().sort(function (a, b) { return b.jumlah - a.jumlah; });
+    $("#f-k-asal").innerHTML = (A.length ? '<ol class="f-daftar">' + A.map(function (a) { return baris(ASAL[a.asal] || a.asal, a.jumlah, A[0].jumlah); }).join("") + "</ol>" : kosong("Muncul setelah ada yang membuka Toko.")) +
+      '<p class="kecil">Supaya asalnya tercatat, bagikan tautan rumatika.id/toko/?dari=wa. Ganti wa dengan ig, tiktok, mgmp, yt, atau fb sesuai tempatnya.</p>';
+  }
+  function halamanToko() {
+    akar.innerHTML = pilihBagian(2) + '<div class="k-papan f-atas"><div class="f-judul"><div><h1>Toko</h1><p>30 hari terakhir, per ' + tanggal(Date.now()) + '</p></div></div><div class="f-angka" id="f-angka"></div><p class="f-sejak" id="f-k-sejak" role="status">Memuat…</p></div>' +
+      '<div class="f-kisi">' + kartu("k-toko", "Kunjungan Toko per hari", "lebar") + kartu("k-asal", "Asal pengunjung Toko", "sempit") + kartu("k-produk", "Produk paling sering diklik", "lebar") + kartu("k-situs", "Kunjungan seluruh situs per hari", "sempit") + "</div>";
+    RK.api("GET", "founder/toko").then(function (d) { if (location.hash === "#toko") gambarToko(d); }, function (e) { RK.kabar(e.message); });
+  }
+  function tampil() {
+    var h = location.hash;
+    document.title = (h === "#tka" ? "TKA Bisa! · " : h === "#toko" ? "Toko · " : "") + "Dasbor Founder · Rumatika";
+    if (h === "#tka") halamanTka(); else if (h === "#toko") halamanToko(); else kerangka();
+  }
 
   function isi() {
     var G = saring();
