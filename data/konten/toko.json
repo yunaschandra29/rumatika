@@ -11,7 +11,6 @@
       "kelas": "1",
       "isi": "Bilangan 1 sampai 10; Menyusun dan Mengurai; Penjumlahan sampai 10; Pengurangan sampai 10; Bilangan 11 sampai 20; Hitung sampai 20; Pola, Bentuk, dan Letak; Pengukuran dan Data",
       "sampul": "assets/img/toko/worksheet-kelas-1.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-1.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-1-50-lembar--kunci-pdf-un7whw41"
     },
     {
@@ -20,7 +19,6 @@
       "kelas": "2",
       "isi": "Bilangan sampai 100; Loncat Bilangan dan Pola; Hitung sampai 20; Hitung sampai 100; Setengah dan Seperempat; Bentuk dan Letak; Ukuran dan Waktu; Mengolah Data",
       "sampul": "assets/img/toko/worksheet-kelas-2.webp",
-      "contoh": "",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-2-50-lembar--kunci-pdf-evxhmlyf"
     },
     {
@@ -29,7 +27,6 @@
       "kelas": "3",
       "isi": "Bilangan sampai 1.000; Tambah dan Kurang; Perkalian; Pembagian; Pola; Pecahan; Pengukuran; Bangun Datar; Mengolah Data",
       "sampul": "assets/img/toko/worksheet-kelas-3.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-3.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-3-50-lembar--kunci-pdf-mjmulxvi"
     },
     {
@@ -38,7 +35,6 @@
       "kelas": "4",
       "isi": "Bilangan sampai 10.000; Tambah, Kurang, dan Uang; Perkalian dan Pembagian; Faktor dan Kelipatan; Pecahan; Desimal dan Persen; Pola; Pengukuran; Bangun Datar; Mengolah Data",
       "sampul": "assets/img/toko/worksheet-kelas-4.webp",
-      "contoh": "",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-4-50-lembar--kunci-pdf-i86jzohp"
     },
     {
@@ -47,7 +43,6 @@
       "kelas": "5",
       "isi": "Bilangan sampai 100.000; Operasi Hitung; Bilangan Hilang dan Pola; KPK dan FPB; Pecahan; Keliling dan Luas; Sudut dan Waktu; Bangun Datar dan Denah; Mengolah Data",
       "sampul": "assets/img/toko/worksheet-kelas-5.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-5.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-5-50-lembar--kunci-pdf-obuzaco0"
     },
     {
@@ -56,7 +51,6 @@
       "kelas": "6",
       "isi": "Bilangan sampai 1.000.000; Operasi Hitung dan Pola; Kali dan Bagi Pecahan; Desimal dan Persen; Rasio; Bangun Ruang; Luas dan Denah; Data dan Peluang",
       "sampul": "assets/img/toko/worksheet-kelas-6.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-6.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-6-50-lembar--kunci-pdf-96joiwd2"
     },
     {
@@ -65,7 +59,6 @@
       "kelas": "VII",
       "isi": "Bilangan Bulat; Bilangan Rasional; Rasio dan Aritmetika Sosial; Bentuk Aljabar; Persamaan dan Pertidaksamaan; Garis dan Sudut; Data dan Penyajiannya; Populasi dan Sampel",
       "sampul": "assets/img/toko/worksheet-kelas-7.webp",
-      "contoh": "",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-smpmts-kelas-vii-50-lembar--kunci-pdf-8lsscwf4"
     },
     {
@@ -74,7 +67,6 @@
       "kelas": "VIII",
       "isi": "Bilangan Berpangkat; Teorema Pythagoras; Pola Bilangan; Relasi dan Fungsi; Fungsi Linear dan Nonlinear; Persamaan Garis Lurus; Lingkaran; Pemusatan dan Penyebaran Data",
       "sampul": "assets/img/toko/worksheet-kelas-8.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-8.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-smpmts-kelas-viii-50-lembar--kunci-pdf-kterfyz2"
     },
     {
@@ -83,8 +75,114 @@
       "kelas": "IX",
       "isi": "Bentuk Akar dan Notasi Ilmiah; Sistem Persamaan Linear; Transformasi Geometri; Kekongruenan dan Kesebangunan; Bangun Ruang; Peluang; Siap TKA",
       "sampul": "assets/img/toko/worksheet-kelas-9.webp",
-      "contoh": "assets/img/toko/contoh-worksheet-kelas-9.webp",
       "tautan": "https://utas.me/rumatika.id/worksheet-matematika-smpmts-kelas-ix-50-lembar--kunci-pdf-dgzsbceo"
+    }
+  ],
+  "contoh": [
+    {
+      "fase": "A",
+      "kelas": "1",
+      "judul": "Warnai Bangun Datar",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-1.webp",
+      "utama": true
+    },
+    {
+      "fase": "A",
+      "kelas": "1",
+      "judul": "Rumah Bilangan",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-1b.webp",
+      "utama": false
+    },
+    {
+      "fase": "A",
+      "kelas": "2",
+      "judul": "Pola Gambar",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-2.webp",
+      "utama": false
+    },
+    {
+      "fase": "A",
+      "kelas": "2",
+      "judul": "Seperempat",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-2b.webp",
+      "utama": false
+    },
+    {
+      "fase": "B",
+      "kelas": "3",
+      "judul": "Mewarnai Pecahan",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-3.webp",
+      "utama": true
+    },
+    {
+      "fase": "B",
+      "kelas": "3",
+      "judul": "Dari Penjumlahan ke Perkalian",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-3b.webp",
+      "utama": false
+    },
+    {
+      "fase": "B",
+      "kelas": "4",
+      "judul": "Membandingkan Pecahan",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-4b.webp",
+      "utama": false
+    },
+    {
+      "fase": "B",
+      "kelas": "4",
+      "judul": "Mengenal Persen",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-4.webp",
+      "utama": false
+    },
+    {
+      "fase": "C",
+      "kelas": "5",
+      "judul": "Luas Jajargenjang",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-5.webp",
+      "utama": true
+    },
+    {
+      "fase": "C",
+      "kelas": "5",
+      "judul": "Membaca Busur Derajat",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-5b.webp",
+      "utama": false
+    },
+    {
+      "fase": "C",
+      "kelas": "6",
+      "judul": "Denah dan Jarak",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-6.webp",
+      "utama": true
+    },
+    {
+      "fase": "C",
+      "kelas": "6",
+      "judul": "Jaring-jaring Kubus",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-6b.webp",
+      "utama": false
+    },
+    {
+      "fase": "D",
+      "kelas": "VII",
+      "judul": "Mengukur dan Menentukan Jenis Sudut",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-7.webp",
+      "utama": false
+    },
+    {
+      "fase": "D",
+      "kelas": "VIII",
+      "judul": "Mengenal Teorema Pythagoras",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-8.webp",
+      "utama": true
+    },
+    {
+      "fase": "D",
+      "kelas": "IX",
+      "judul": "Translasi",
+      "gambar": "assets/img/toko/contoh-worksheet-kelas-9.webp",
+      "utama": true
     }
   ],
   "paketWorksheet": [
@@ -183,8 +281,8 @@
   "fase": [
     {
       "kode": "A",
-      "judul": "Worksheet Matematika untuk Kelas 1 dan 2",
-      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "judul": "50 lembar latihan Matematika untuk Kelas 1 dan 2",
+      "ringkas": "Worksheet berwarna dengan petunjuk singkat dan banyak gambar, lengkap dengan kunci jawaban. Cetak lembar yang dibutuhkan, lalu dampingi anak berlatih.",
       "paket": [],
       "bukuMurid": [],
       "bukuGuru": [],
@@ -193,8 +291,8 @@
     },
     {
       "kode": "B",
-      "judul": "Worksheet Matematika untuk Kelas 3 dan 4",
-      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "judul": "50 lembar latihan Matematika untuk Kelas 3 dan 4",
+      "ringkas": "Perkalian, pembagian, dan pecahan dilatih sedikit demi sedikit, lengkap dengan kunci jawaban. Cetak lembar yang dibutuhkan saja.",
       "paket": [],
       "bukuMurid": [],
       "bukuGuru": [],
@@ -203,8 +301,8 @@
     },
     {
       "kode": "C",
-      "judul": "Worksheet Matematika untuk Kelas 5 dan 6",
-      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "judul": "50 lembar latihan Matematika untuk Kelas 5 dan 6",
+      "ringkas": "Pecahan, luas, sudut, dan bangun ruang dilatih satu per satu, lengkap dengan kunci jawaban. Cetak lembar yang dibutuhkan saja.",
       "paket": [],
       "bukuMurid": [],
       "bukuGuru": [],
@@ -213,8 +311,8 @@
     },
     {
       "kode": "D",
-      "judul": "Satu paket per kelas untuk mengajar Matematika SMP setahun penuh",
-      "ringkas": "Buku Murid, Paket Lengkap (Buku, PPT, LKM, dan Modul Ajar), dan worksheet Kelas VII, VIII, IX yang terhubung dengan gim dan MPI gratis di rumatika.id.",
+      "judul": "Bahan mengajar Matematika SMP untuk satu tahun",
+      "ringkas": "Buku Murid, PPT, LKM, dan Modul Ajar yang memakai tokoh, cerita, dan urutan bab yang sama. Setiap bab terhubung ke gim atau media belajar gratis di rumatika.id.",
       "bukuMurid": [
         {
           "kelas": "VII",
@@ -260,7 +358,7 @@
           "isi": [
             "Buku Murid Kelas VII",
             "8 PPT",
-            "8 LKM/LKPD",
+            "8 LKM",
             "8 Modul Ajar",
             "Kunci Guru"
           ],
@@ -276,7 +374,7 @@
           "isi": [
             "Buku Murid Kelas VIII",
             "8 PPT",
-            "8 LKM/LKPD",
+            "8 LKM",
             "8 Modul Ajar",
             "Kunci Guru"
           ],
@@ -292,7 +390,7 @@
           "isi": [
             "Buku Murid Kelas IX",
             "7 PPT (6 bab dan Siap TKA)",
-            "6 LKM/LKPD",
+            "6 LKM",
             "6 Modul Ajar",
             "Kunci Guru"
           ],
@@ -310,7 +408,7 @@
             "Ketiga Paket Lengkap sekaligus",
             "3 Buku Murid",
             "23 PPT",
-            "22 LKM/LKPD",
+            "22 LKM",
             "22 Modul Ajar",
             "Kunci Guru tiap kelas"
           ],
@@ -644,8 +742,8 @@
     },
     {
       "kode": "E",
-      "judul": "Satu paket untuk mengajar Matematika Kelas X setahun penuh",
-      "ringkas": "Buku Murid dan Paket Lengkap Kelas X (Buku, PPT, LKPD, dan Kunci Guru), ditambah bundel LKPD untuk gim dan MPI gratis di rumatika.id.",
+      "judul": "Bahan mengajar Matematika Kelas X untuk satu tahun",
+      "ringkas": "Buku Murid, PPT, dan LKPD yang memakai tokoh, cerita, dan urutan bab yang sama. Setiap bab terhubung ke gim atau media belajar gratis di rumatika.id.",
       "paket": [
         {
           "nama": "Paket Lengkap Kelas X",
@@ -776,8 +874,8 @@
     },
     {
       "kode": "F",
-      "judul": "LKPD untuk gim, MPI, dan lab maya Kelas XI dan XII",
-      "ringkas": "34 LKPD yang mendampingi karya gratis di rumatika.id, lengkap dengan Kunci Guru.",
+      "judul": "Lembar kerja untuk gim dan MPI Kelas XI dan XII",
+      "ringkas": "34 LKPD bercerita yang mendampingi gim, MPI, dan lab maya gratis di rumatika.id, lengkap dengan Kunci Guru.",
       "paket": [],
       "bukuMurid": [],
       "bukuGuru": [],

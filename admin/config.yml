@@ -204,8 +204,19 @@ collections:
               - { name: kelas, label: Kelas, widget: string }
               - { name: isi, label: Materi, widget: text }
               - { name: sampul, label: Sampul (alamat gambar), widget: string }
-              - { name: contoh, label: Contoh lembar (alamat gambar), widget: string, required: false }
               - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+          - name: contoh
+            label: Contoh lembar worksheet
+            label_singular: contoh lembar
+            widget: list
+            collapsed: true
+            summary: 'Kelas {{fields.kelas}} · {{fields.judul}}'
+            fields:
+              - { name: fase, label: Fase, widget: select, options: [A, B, C, D, E, F] }
+              - { name: kelas, label: Kelas, widget: string }
+              - { name: judul, label: Judul lembar, widget: string }
+              - { name: gambar, label: Alamat gambar, widget: string }
+              - { name: utama, label: Tampil di halaman depan Toko, widget: boolean, default: false, required: false }
           - name: paketWorksheet
             label: Paket worksheet
             label_singular: paket worksheet
