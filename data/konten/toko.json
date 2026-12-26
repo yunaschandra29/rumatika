@@ -874,12 +874,87 @@
     },
     {
       "kode": "F",
-      "judul": "Lembar kerja untuk gim dan MPI Kelas XI dan XII",
-      "ringkas": "34 LKPD bercerita yang mendampingi gim, MPI, dan lab maya gratis di rumatika.id, lengkap dengan Kunci Guru.",
-      "paket": [],
-      "bukuMurid": [],
+      "judul": "Bahan mengajar Matematika Kelas XI, dan LKPD untuk Kelas XI dan XII",
+      "ringkas": "Buku Murid, PPT, dan LKPD Matematika umum Kelas XI dengan tokoh dan urutan bab yang sama, serta 34 LKPD untuk mendampingi gim, MPI, dan lab maya gratis di rumatika.id.",
+      "paket": [
+        {
+          "nama": "Paket Lengkap Kelas XI",
+          "harga": 99000,
+          "isi": [
+            "Buku Murid Kelas XI",
+            "4 PPT",
+            "4 LKPD",
+            "Kunci Guru untuk Buku Murid dan LKPD"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-11.webp"
+          ],
+          "sorot": false,
+          "tautan": ""
+        }
+      ],
+      "bukuMurid": [
+        {
+          "kelas": "XI",
+          "keterangan": "4 bab · 140 halaman",
+          "sampul": "assets/img/toko/buku-murid-kelas-11.webp",
+          "tautan": ""
+        }
+      ],
+      "bab": [
+        {
+          "kelas": "XI",
+          "no": 1,
+          "judul": "Komposisi Fungsi dan Fungsi Invers",
+          "karya": [
+            "bungkus-lalu-buka"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ]
+        },
+        {
+          "kelas": "XI",
+          "no": 2,
+          "judul": "Barisan dan Deret",
+          "karya": [
+            "satu-ketuk-lagi",
+            "brankas-menara-pola"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ]
+        },
+        {
+          "kelas": "XI",
+          "no": 3,
+          "judul": "Lingkaran",
+          "karya": [
+            "potong-pas"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ]
+        },
+        {
+          "kelas": "XI",
+          "no": 4,
+          "judul": "Analisis Data Bivariat",
+          "karya": [
+            "ke-mana-kunang-kunang",
+            "lab-regresi",
+            "meja-redaksi"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ]
+        }
+      ],
       "bukuGuru": [],
-      "bab": [],
       "bundel": [
         {
           "nama": "Bundel LKPD Gim dan MPI Fase F",

@@ -491,7 +491,7 @@ def halaman_karya(k, katalog, artikel):
     guru = ""
     for kode, b in TOKO_KARYA.get(k["id"], [])[:1]:
         guru = (f'<div class="untuk-guru"><p class="alis">Untuk guru</p><p>Karya ini dipakai di <b>Buku Murid Kelas {E(b["kelas"])} '
-                f'{"Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else ""}: {E(b["judul"])}</b>. {"PPT dan LKPD" if kode == "E" else "PPT, LKM, dan Modul Ajar"} bab ini '
+                f'{"Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else ""}: {E(b["judul"])}</b>. {"PPT dan LKPD" if kode in ("E", "F") else "PPT, LKM, dan Modul Ajar"} bab ini '
                 f'ada di Paket Lengkap Kelas {E(b["kelas"])} di Toko Rumatika.</p><a class="tombol tombol-garis" href="{p}toko/fase-{kode.lower()}/#paket">'
                 f'Lihat Paket Lengkap</a></div>')
     if bacaan:

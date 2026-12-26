@@ -96,7 +96,7 @@ def paket_worksheet(toko, kode=None):
 def jenis_bab(f):
     """Jenis berkas per bab yang dijual di fase ini, dengan sebutan yang dipakai di jenjangnya."""
     ada = {j for b in f.get("bab", []) for j in b.get("jenis", [])}
-    lkm = "LKPD" if f["kode"] == "E" else "LKM"
+    lkm = "LKPD" if f["kode"] in ("E", "F") else "LKM"
     return [n for k, n in (("PPT", "PPT"), ("LKM/LKPD", lkm), ("Modul Ajar", "Modul Ajar")) if k in ada]
 
 
@@ -211,10 +211,12 @@ def bagian_perangkat(A, p, toko, buku, kode, judul, lead, ke_paket="#paket"):
                    for b in buku)
     ada = f'<a class="tombol tombol-garis" href="{ke_paket}">Ada di Paket Lengkap</a>'
     harga = f'<p class="tk-harga">{rupiah(toko["harga"].get("bukuMurid", 0))}<small class="tk-ket">per kelas, PDF</small></p>'
-    if kode == "E":
-        isi = [(s + "buku-murid-10.webp", 1273, "Buku Murid", "Murid menyelidiki, menemukan konsep, melihat contoh, lalu berlatih bertingkat. Ada Cara Cepat dan Awas, Jebakan!", harga + f'<div class="tk-aksi">{beli}</div>'),
-               (s + "ppt-10.webp", 506, "PPT", "46 sampai 64 salindia per bab, bisa disunting. Ada latihan beserta jawabannya, kuis, dan tiket keluar.", ada),
-               (s + "lkpd-10.webp", 1273, "LKPD", "Lembar kerja bercerita dengan tokoh yang sama, untuk dikerjakan sendiri atau berkelompok.", ada)]
+    if kode in ("E", "F"):
+        n = "10" if kode == "E" else "11"
+        salindia = "46 sampai 64" if kode == "E" else "47 sampai 57"
+        isi = [(s + f"buku-murid-{n}.webp", 1273, "Buku Murid", "Murid menyelidiki, menemukan konsep, melihat contoh, lalu berlatih bertingkat. Ada Cara Cepat dan Awas, Jebakan!", harga + f'<div class="tk-aksi">{beli}</div>'),
+               (s + f"ppt-{n}.webp", 506, "PPT", f"{salindia} salindia per bab, bisa disunting. Ada latihan beserta jawabannya, kuis, dan tiket keluar.", ada),
+               (s + f"lkpd-{n}.webp", 1273, "LKPD", "Lembar kerja bercerita dengan tokoh yang sama, untuk dikerjakan sendiri atau berkelompok.", ada)]
     else:
         isi = [(s + "buku-murid-7.webp", 1272, "Buku Murid", "Murid menyelidiki, menemukan konsep, melihat contoh, lalu berlatih bertingkat. Ada Cara Cepat dan Awas, Jebakan!", harga + f'<div class="tk-aksi">{beli}</div>'),
                (s + "ppt-7.webp", 506, "PPT", "Salindia untuk setiap bab, bisa disunting. Ada latihan beserta jawabannya, kuis, dan tiket keluar.", ada),
@@ -298,6 +300,10 @@ TANYA_GURU = [("Berkasnya dalam bentuk apa?", "Buku, LKM, dan LKPD dalam PDF, PP
               ("Boleh dicetak?", "Boleh, untuk dipakai di kelas sendiri.")]
 
 
+TANYA_XI = [("Paket Kelas XI untuk Matematika Tingkat Lanjut?", "Bukan. Buku Murid dan Paket Lengkap Kelas XI membahas Matematika umum."),
+            ("Apa beda Paket Lengkap Kelas XI dan Bundel LKPD Fase F?", "Paket Lengkap berisi buku, PPT, LKPD, dan kunci untuk mengajar Kelas XI. Bundel hanya berisi 34 LKPD Kelas XI dan XII beserta kuncinya. Delapan LKPD di dalam Paket Lengkap juga ada di bundel.")]
+
+
 def data_produk(A, f, toko, kanonik):
     """Data terstruktur Product untuk Google."""
     h = toko["harga"]
@@ -360,11 +366,13 @@ def halaman_fase(A, f, toko, katalog):
         tombol = utama("bundel", "Lihat bundel") + kedua("contoh", "Lihat contoh isinya")
         rak = [(f"assets/img/toko/sampul-lkpd-{n}.webp", "Sampul LKPD") for n in SAMPUL_LKPD]
     if len(rak) == 1 and f.get("bukuMurid"):
-        rak = [("assets/img/toko/contoh-lkpd-10.webp", "Contoh LKPD")] + rak + [("assets/img/toko/contoh-buku-murid-10.webp", "Contoh halaman Buku Murid")]
+        n = "11" if kode == "F" else "10"
+        rak = [(f"assets/img/toko/contoh-lkpd-{n}.webp", "Contoh LKPD")] + rak + [(f"assets/img/toko/contoh-buku-murid-{n}.webp", "Contoh halaman Buku Murid")]
     teks += '<div class="tk">\n' + pembuka(A, remah, f.get("judul", ""), f.get("ringkas", ""), tombol, "".join(gambar(A, p, g, a, malas=False) for g, a in rak))
     if f.get("bukuMurid"):
         awal = {"D": ("Contoh dari Bab 1 Kelas VII, Bilangan Bulat", "Tokohnya Regu Elang di perkemahan. Cerita yang sama muncul di buku, salindia, lembar kerja, dan gimnya. Ketuk gambar untuk memperbesar."),
-                "E": ("Contoh dari Bab 1, Bilangan Berpangkat dan Bentuk Akar", "Tokohnya Nara dan Nenek di planetarium. Cerita yang sama muncul di buku, salindia, lembar kerja, dan MPI-nya. Ketuk gambar untuk memperbesar.")}
+                "E": ("Contoh dari Bab 1, Bilangan Berpangkat dan Bentuk Akar", "Tokohnya Nara dan Nenek di planetarium. Cerita yang sama muncul di buku, salindia, lembar kerja, dan MPI-nya. Ketuk gambar untuk memperbesar."),
+                "F": ("Contoh dari Bab 1 Kelas XI, Komposisi Fungsi dan Fungsi Invers", "Tokohnya Boneka dan Bibi di toko kado. Cerita yang sama muncul di buku, salindia, lembar kerja, dan MPI-nya. Ketuk gambar untuk memperbesar.")}
         teks += bagian_perangkat(A, p, toko, f["bukuMurid"], kode, *awal.get(kode, ("Lihat dulu isinya", "")))
         teks += bagian_paket(A, p, "Ambil lengkap untuk satu kelas", "Semua bahan untuk satu tahun dalam satu pembelian. Worksheet dijual terpisah." if lembar else "Semua bahan untuk satu tahun dalam satu pembelian.", f.get("paket", []), "paket")
         teks += bagian_bab(A, p, f, karya)
@@ -373,7 +381,7 @@ def halaman_fase(A, f, toko, katalog):
     teks += bagian_worksheet(A, p, toko, kode)
     teks += bagian_paket(A, p, "Punya anak atau murid di beberapa kelas?", "Isi paket sama dengan worksheet satuan, lengkap dengan kunci tiap kelas.", paket_worksheet(toko, kode), "paket-worksheet")
     if kode == "F":
-        teks += bagian(kepala_bagian("Lihat dulu isinya", "Halaman asli dari empat LKPD. Ketuk untuk memperbesar.") +
+        teks += bagian(kepala_bagian("Contoh isi bundel LKPD", "Halaman asli dari empat LKPD. Ketuk untuk memperbesar.") +
                        contoh_lembar(A, p, [(f"assets/img/toko/contoh-lkpd-{g}.webp", k) for g, k in CONTOH_LKPD]) +
                        keunggulan([("Dibuka dengan cerita", "Tokoh dan masalahnya sama dengan yang ada di gim atau MPI."),
                                    ("Amati, temukan, terapkan", "Murid menemukan aturannya sendiri sebelum berlatih."),
@@ -381,7 +389,7 @@ def halaman_fase(A, f, toko, katalog):
     teks += bagian_bundel(A, p, f)
     teks += bagian_gim(A, p, karya, GIM_FASE.get(kode, []), "Gimnya gratis, dan bisa dicoba sekarang", "Buka dulu gim dan media belajarnya sebelum membeli. Murid memainkannya tanpa akun.",
                        f"{p}fase/{kode.lower()}/", f"Semua karya Fase {A.E(kode)}")
-    teks += bagian_tanya(A, katalog, TANYA_GURU if f.get("bukuMurid") else TANYA_WORKSHEET if lembar else [("Berkasnya dalam bentuk apa?", "PDF ukuran A4 di dalam ZIP."), ("Boleh dicetak?", "Boleh, untuk dipakai di kelas sendiri.")])
+    teks += bagian_tanya(A, katalog, TANYA_GURU + (TANYA_XI if kode == "F" else []) if f.get("bukuMurid") else TANYA_WORKSHEET if lembar else [("Berkasnya dalam bentuk apa?", "PDF ukuran A4 di dalam ZIP."), ("Boleh dicetak?", "Boleh, untuk dipakai di kelas sendiri.")])
     teks += bagian_fase(A, p, katalog, kode) + "</div>\n"
     teks += skrip_segera(A, katalog["kontak"])
     teks += f'<script src="{p}assets/toko-catat.js" defer></script>\n'
@@ -407,7 +415,7 @@ def halaman_utama(A, toko, katalog):
     remah = f'<a href="{p}#beranda">Beranda</a><span aria-hidden="true">/</span><span>Toko</span>'
     teks += '<div class="tk">\n' + pembuka(
         A, remah, "Latihan untuk murid, bahan mengajar untuk guru",
-        "Worksheet Kelas 1 sampai IX untuk berlatih di rumah atau di kelas, dan Paket Lengkap Kelas VII sampai X untuk mengajar satu tahun. Semuanya terhubung ke gim gratis di rumatika.id.",
+        "Worksheet Kelas 1 sampai IX untuk berlatih di rumah atau di kelas, dan Paket Lengkap Kelas VII sampai " + lengkap[-1]["nama"].split()[-1] + " untuk mengajar satu tahun. Semuanya terhubung ke gim gratis di rumatika.id.",
         '<a class="tombol tombol-utama" href="#worksheet">Cari worksheet</a><a class="tombol tombol-garis" href="#isi-paket">Lihat bahan mengajar</a>',
         "".join(gambar(A, p, g, a, malas=False) for g, a in rak))
     teks += bagian_contoh_worksheet(A, p, toko)
