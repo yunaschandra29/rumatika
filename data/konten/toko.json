@@ -4,19 +4,229 @@
     "bukuGuru": 50000,
     "ppt": 15000,
     "lkm": 10000,
-    "modul": 10000
+    "modul": 10000,
+    "worksheet": 25000
   },
+  "worksheet": [
+    {
+      "fase": "A",
+      "jenjang": "SD/MI",
+      "kelas": "1",
+      "isi": "Bilangan 1 sampai 10; Menyusun dan Mengurai; Penjumlahan sampai 10; Pengurangan sampai 10; Bilangan 11 sampai 20; Hitung sampai 20; Pola, Bentuk, dan Letak; Pengukuran dan Data",
+      "sampul": "assets/img/toko/worksheet-kelas-1.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-1.webp",
+      "tautan": "https://utas.me/rumatika.id/worksheet-matematika-sdmi-kelas-1-50-lembar--kunci-pdf-un7whw41"
+    },
+    {
+      "fase": "A",
+      "jenjang": "SD/MI",
+      "kelas": "2",
+      "isi": "Bilangan sampai 100; Loncat Bilangan dan Pola; Hitung sampai 20; Hitung sampai 100; Setengah dan Seperempat; Bentuk dan Letak; Ukuran dan Waktu; Mengolah Data",
+      "sampul": "assets/img/toko/worksheet-kelas-2.webp",
+      "contoh": "",
+      "tautan": ""
+    },
+    {
+      "fase": "B",
+      "jenjang": "SD/MI",
+      "kelas": "3",
+      "isi": "Bilangan sampai 1.000; Tambah dan Kurang; Perkalian; Pembagian; Pola; Pecahan; Pengukuran; Bangun Datar; Mengolah Data",
+      "sampul": "assets/img/toko/worksheet-kelas-3.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-3.webp",
+      "tautan": ""
+    },
+    {
+      "fase": "B",
+      "jenjang": "SD/MI",
+      "kelas": "4",
+      "isi": "Bilangan sampai 10.000; Tambah, Kurang, dan Uang; Perkalian dan Pembagian; Faktor dan Kelipatan; Pecahan; Desimal dan Persen; Pola; Pengukuran; Bangun Datar; Mengolah Data",
+      "sampul": "assets/img/toko/worksheet-kelas-4.webp",
+      "contoh": "",
+      "tautan": ""
+    },
+    {
+      "fase": "C",
+      "jenjang": "SD/MI",
+      "kelas": "5",
+      "isi": "Bilangan sampai 100.000; Operasi Hitung; Bilangan Hilang dan Pola; KPK dan FPB; Pecahan; Keliling dan Luas; Sudut dan Waktu; Bangun Datar dan Denah; Mengolah Data",
+      "sampul": "assets/img/toko/worksheet-kelas-5.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-5.webp",
+      "tautan": ""
+    },
+    {
+      "fase": "C",
+      "jenjang": "SD/MI",
+      "kelas": "6",
+      "isi": "Bilangan sampai 1.000.000; Operasi Hitung dan Pola; Kali dan Bagi Pecahan; Desimal dan Persen; Rasio; Bangun Ruang; Luas dan Denah; Data dan Peluang",
+      "sampul": "assets/img/toko/worksheet-kelas-6.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-6.webp",
+      "tautan": ""
+    },
+    {
+      "fase": "D",
+      "jenjang": "SMP/MTs",
+      "kelas": "VII",
+      "isi": "Bilangan Bulat; Bilangan Rasional; Rasio dan Aritmetika Sosial; Bentuk Aljabar; Persamaan dan Pertidaksamaan; Garis dan Sudut; Data dan Penyajiannya; Populasi dan Sampel",
+      "sampul": "assets/img/toko/worksheet-kelas-7.webp",
+      "contoh": "",
+      "tautan": ""
+    },
+    {
+      "fase": "D",
+      "jenjang": "SMP/MTs",
+      "kelas": "VIII",
+      "isi": "Bilangan Berpangkat; Teorema Pythagoras; Pola Bilangan; Relasi dan Fungsi; Fungsi Linear dan Nonlinear; Persamaan Garis Lurus; Lingkaran; Pemusatan dan Penyebaran Data",
+      "sampul": "assets/img/toko/worksheet-kelas-8.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-8.webp",
+      "tautan": ""
+    },
+    {
+      "fase": "D",
+      "jenjang": "SMP/MTs",
+      "kelas": "IX",
+      "isi": "Bentuk Akar dan Notasi Ilmiah; Sistem Persamaan Linear; Transformasi Geometri; Kekongruenan dan Kesebangunan; Bangun Ruang; Peluang; Siap TKA",
+      "sampul": "assets/img/toko/worksheet-kelas-9.webp",
+      "contoh": "assets/img/toko/contoh-worksheet-kelas-9.webp",
+      "tautan": ""
+    }
+  ],
+  "paketWorksheet": [
+    {
+      "nama": "Paket Worksheet SD/MI Kelas 1–3",
+      "harga": 50000,
+      "hargaCoret": 75000,
+      "isi": [
+        "150 lembar kerja berwarna",
+        "Kunci jawaban tiap kelas",
+        "Piagam tiap kelas",
+        "PDF A4 siap cetak"
+      ],
+      "sampul": [
+        "assets/img/toko/worksheet-kelas-1.webp",
+        "assets/img/toko/worksheet-kelas-2.webp",
+        "assets/img/toko/worksheet-kelas-3.webp"
+      ],
+      "fase": [
+        "A",
+        "B"
+      ],
+      "sorot": false,
+      "tautan": ""
+    },
+    {
+      "nama": "Paket Worksheet SD/MI Kelas 4–6",
+      "harga": 50000,
+      "hargaCoret": 75000,
+      "isi": [
+        "150 lembar kerja berwarna",
+        "Kunci jawaban tiap kelas",
+        "Piagam tiap kelas",
+        "PDF A4 siap cetak"
+      ],
+      "sampul": [
+        "assets/img/toko/worksheet-kelas-4.webp",
+        "assets/img/toko/worksheet-kelas-5.webp",
+        "assets/img/toko/worksheet-kelas-6.webp"
+      ],
+      "fase": [
+        "B",
+        "C"
+      ],
+      "sorot": false,
+      "tautan": ""
+    },
+    {
+      "nama": "Paket Worksheet SD/MI Kelas 1–6",
+      "harga": 99000,
+      "hargaCoret": 150000,
+      "isi": [
+        "300 lembar kerja berwarna",
+        "Kunci jawaban tiap kelas",
+        "Piagam tiap kelas",
+        "PDF A4 siap cetak"
+      ],
+      "sampul": [
+        "assets/img/toko/worksheet-kelas-1.webp",
+        "assets/img/toko/worksheet-kelas-2.webp",
+        "assets/img/toko/worksheet-kelas-3.webp",
+        "assets/img/toko/worksheet-kelas-4.webp",
+        "assets/img/toko/worksheet-kelas-5.webp",
+        "assets/img/toko/worksheet-kelas-6.webp"
+      ],
+      "fase": [
+        "A",
+        "B",
+        "C"
+      ],
+      "sorot": true,
+      "tautan": ""
+    },
+    {
+      "nama": "Paket Worksheet SMP/MTs Kelas VII–IX",
+      "harga": 50000,
+      "hargaCoret": 75000,
+      "isi": [
+        "150 lembar kerja berwarna",
+        "Kunci jawaban tiap kelas",
+        "Piagam tiap kelas",
+        "PDF A4 siap cetak"
+      ],
+      "sampul": [
+        "assets/img/toko/worksheet-kelas-7.webp",
+        "assets/img/toko/worksheet-kelas-8.webp",
+        "assets/img/toko/worksheet-kelas-9.webp"
+      ],
+      "fase": [
+        "D"
+      ],
+      "sorot": false,
+      "tautan": ""
+    }
+  ],
   "fase": [
+    {
+      "kode": "A",
+      "judul": "Worksheet Matematika untuk Kelas 1 dan 2",
+      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "paket": [],
+      "bukuMurid": [],
+      "bukuGuru": [],
+      "bab": [],
+      "pengantarBab": "",
+      "bundel": []
+    },
+    {
+      "kode": "B",
+      "judul": "Worksheet Matematika untuk Kelas 3 dan 4",
+      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "paket": [],
+      "bukuMurid": [],
+      "bukuGuru": [],
+      "bab": [],
+      "pengantarBab": "",
+      "bundel": []
+    },
+    {
+      "kode": "C",
+      "judul": "Worksheet Matematika untuk Kelas 5 dan 6",
+      "ringkas": "50 lembar latihan berwarna tiap kelas, lengkap dengan kunci jawaban. Bisa dipakai di kelas maupun di rumah.",
+      "paket": [],
+      "bukuMurid": [],
+      "bukuGuru": [],
+      "bab": [],
+      "pengantarBab": "",
+      "bundel": []
+    },
     {
       "kode": "D",
       "judul": "Satu paket untuk mengajar Matematika SMP setahun penuh",
-      "ringkas": "Buku Murid, Buku Guru, PPT, LKM, dan Modul Ajar Kelas VII, VIII, IX yang saling terhubung dengan gim dan MPI gratis di rumatika.id.",
+      "ringkas": "Buku Murid, Buku Guru, PPT, LKM, Modul Ajar, dan worksheet Kelas VII, VIII, IX yang terhubung dengan gim dan MPI gratis di rumatika.id.",
       "bukuMurid": [
         {
           "kelas": "VII",
           "keterangan": "8 bab · 212 halaman",
           "sampul": "assets/img/toko/buku-murid-kelas-7.webp",
-          "tautan": ""
+          "tautan": "https://utas.me/rumatika.id/buku-murid-matematika-smpmts-kelas-vii-e-book-pdf-ewmuheju"
         },
         {
           "kelas": "VIII",
@@ -490,6 +700,230 @@
           "tautanPpt": "",
           "tautanLkm": "",
           "tautanModul": ""
+        }
+      ],
+      "pengantarBab": "PPT 42 sampai 72 salindia per bab, bisa disunting, jawaban dan kuis muncul saat diklik. LKM bergaya komik dengan tokoh dari gim. Modul Ajar disusun sesuai Buku Murid, kolom nama guru dan sekolah dikosongkan.",
+      "bundel": [
+        {
+          "nama": "Bundel LKPD Gim dan MPI Fase D",
+          "harga": 39000,
+          "keterangan": "5 LKPD dan Kunci Guru (PDF)",
+          "judul": [
+            "Akademi SIGAP",
+            "Di Bawah Garis Nol",
+            "PORSENIKA",
+            "Pustaka Keliling",
+            "Satu yang Berbohong"
+          ],
+          "gambar": "assets/img/toko/bundel-lkpd-fase-d.webp",
+          "tautan": ""
+        }
+      ]
+    },
+    {
+      "kode": "E",
+      "judul": "Satu paket untuk mengajar Matematika Kelas X setahun penuh",
+      "ringkas": "Buku Murid, PPT, dan LKPD Kelas X, ditambah bundel LKPD untuk gim dan MPI gratis di rumatika.id.",
+      "paket": [
+        {
+          "nama": "Paket Lengkap Kelas X",
+          "harga": 99000,
+          "hargaCoret": 200000,
+          "isi": [
+            "Buku Murid Kelas X",
+            "6 PPT",
+            "6 LKPD",
+            "Kunci Guru untuk Buku Murid dan LKPD"
+          ],
+          "sampul": [
+            "assets/img/toko/buku-murid-kelas-10.webp"
+          ],
+          "sorot": false,
+          "tautan": ""
+        }
+      ],
+      "bukuMurid": [
+        {
+          "kelas": "X",
+          "keterangan": "6 bab · 188 halaman",
+          "sampul": "assets/img/toko/buku-murid-kelas-10.webp",
+          "tautan": ""
+        }
+      ],
+      "bukuGuru": [],
+      "bab": [
+        {
+          "kelas": "X",
+          "no": 1,
+          "judul": "Bilangan Berpangkat dan Bentuk Akar",
+          "karya": [
+            "lift-nenek-ke-bintang",
+            "power-core"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "X",
+          "no": 2,
+          "judul": "Persamaan dan Fungsi Eksponensial",
+          "karya": [
+            "roti-jam-tiga-pagi",
+            "pulau-senja"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "X",
+          "no": 3,
+          "judul": "Sistem Pertidaksamaan Linear Dua Variabel",
+          "karya": [
+            "konsultan-muda",
+            "mekar-sampai-batas"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "X",
+          "no": 4,
+          "judul": "Persamaan dan Fungsi Kuadrat",
+          "karya": [
+            "titik-puncak",
+            "sonar-teluk"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "X",
+          "no": 5,
+          "judul": "Perbandingan Trigonometri",
+          "karya": [
+            "sehari-bersama-ayah",
+            "lab-trigonometri",
+            "delapan-sudut-kota"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        },
+        {
+          "kelas": "X",
+          "no": 6,
+          "judul": "Analisis Data",
+          "karya": [
+            "enam-malam-di-pantai-penyu",
+            "museum-terkunci"
+          ],
+          "jenis": [
+            "PPT",
+            "LKM/LKPD"
+          ],
+          "tautanPpt": "",
+          "tautanLkm": "",
+          "tautanModul": ""
+        }
+      ],
+      "pengantarBab": "PPT 46 sampai 64 salindia per bab, bisa disunting, dengan latihan beserta jawabannya, kuis, dan tiket keluar. LKPD bercerita dikerjakan sendiri atau berkelompok; kuncinya hanya ada di Paket Lengkap.",
+      "bundel": [
+        {
+          "nama": "Bundel LKPD Gim dan MPI Fase E",
+          "harga": 59000,
+          "keterangan": "9 LKPD dan Kunci Guru (PDF)",
+          "judul": [
+            "Arena Juara",
+            "Delapan Sudut Kota",
+            "Escape Room Statistik",
+            "Lab Trigonometri",
+            "Mekar Sampai Batas",
+            "Misi Pulau Senja",
+            "Museum Terkunci",
+            "POWER CORE",
+            "Sonar Teluk"
+          ],
+          "gambar": "assets/img/toko/bundel-lkpd-fase-e.webp",
+          "tautan": ""
+        }
+      ]
+    },
+    {
+      "kode": "F",
+      "judul": "LKPD untuk gim, MPI, dan lab maya Kelas XI dan XII",
+      "ringkas": "34 LKPD yang mendampingi karya gratis di rumatika.id, lengkap dengan Kunci Guru.",
+      "paket": [],
+      "bukuMurid": [],
+      "bukuGuru": [],
+      "bab": [],
+      "pengantarBab": "",
+      "bundel": [
+        {
+          "nama": "Bundel LKPD Gim dan MPI Fase F",
+          "harga": 79000,
+          "keterangan": "34 LKPD dan Kunci Guru (PDF)",
+          "judul": [
+            "Bengkel Kemas",
+            "Bianglala di Tepi Laut",
+            "Bilik Debit",
+            "Brankas Menara Pola",
+            "Bungkus Lalu Buka",
+            "Dalang Empat Angka",
+            "Jangka dan Benang",
+            "Jaring Andal",
+            "Juragan Stok",
+            "Kalkir dan Cermin",
+            "Ke Mana Kunang-Kunang",
+            "Kota Seribu Cara",
+            "Kunci yang Tersisa",
+            "Lab Anuitas",
+            "Lab Regresi",
+            "Langkah Penyusup",
+            "Lapis Lereng",
+            "Lekuk Guci",
+            "Lima Lapis Angin",
+            "Lorong Waktu",
+            "Meja Redaksi",
+            "Menara Kelereng",
+            "Misteri Transaksi",
+            "Panah Kendali",
+            "Pelita di Perut Gua",
+            "Piksel Tak Hingga",
+            "Potong Pas",
+            "Ragam Susun",
+            "Rel Terakhir ke Puncak",
+            "Satu Ketuk Lagi",
+            "Simpang Kendali",
+            "Struk dari Masa Depan",
+            "Tiga Mercusuar",
+            "Warisan Cicilan"
+          ],
+          "gambar": "assets/img/toko/bundel-lkpd-fase-f.webp",
+          "tautan": ""
         }
       ]
     }

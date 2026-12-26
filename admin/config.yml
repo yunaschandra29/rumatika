@@ -194,6 +194,36 @@ collections:
               - { name: ppt, label: PPT per bab, widget: number, value_type: int }
               - { name: lkm, label: LKM/LKPD per bab, widget: number, value_type: int }
               - { name: modul, label: Modul Ajar per bab, widget: number, value_type: int }
+              - { name: worksheet, label: Worksheet per kelas, widget: number, value_type: int }
+          - name: worksheet
+            label: Worksheet per kelas
+            label_singular: worksheet
+            widget: list
+            collapsed: true
+            summary: '{{fields.jenjang}} Kelas {{fields.kelas}}'
+            fields:
+              - { name: fase, label: Fase, widget: select, options: [A, B, C, D, E, F] }
+              - { name: jenjang, label: Jenjang, widget: string }
+              - { name: kelas, label: Kelas, widget: string }
+              - { name: isi, label: Materi, widget: text }
+              - { name: sampul, label: Sampul (alamat gambar), widget: string }
+              - { name: contoh, label: Contoh lembar (alamat gambar), widget: string, required: false }
+              - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+          - name: paketWorksheet
+            label: Paket worksheet
+            label_singular: paket worksheet
+            widget: list
+            collapsed: true
+            summary: '{{fields.nama}} · {{fields.harga}}'
+            fields:
+              - { name: nama, label: Nama paket, widget: string }
+              - { name: harga, label: Harga, widget: number, value_type: int }
+              - { name: hargaCoret, label: Harga coret (jika dibeli terpisah), widget: number, value_type: int, required: false }
+              - { name: isi, label: Isi paket, widget: list, field: { name: baris, label: Baris, widget: string } }
+              - { name: sampul, label: Sampul (alamat gambar), widget: list, required: false, field: { name: gambar, label: Gambar, widget: string } }
+              - { name: fase, label: Tampil di halaman fase, widget: select, multiple: true, options: [A, B, C, D, E, F] }
+              - { name: sorot, label: Tandai Paling hemat, widget: boolean, default: false }
+              - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
           - name: fase
             label: Fase yang sudah dijual
             label_singular: fase
@@ -262,6 +292,21 @@ collections:
                   - { name: tautanPpt, label: Tautan bayar PPT, widget: string, required: false }
                   - { name: tautanLkm, label: Tautan bayar LKM/LKPD, widget: string, required: false }
                   - { name: tautanModul, label: Tautan bayar Modul Ajar, widget: string, required: false }
+              - { name: pengantarBab, label: Pengantar bagian per bab, widget: text, required: false }
+              - name: bundel
+                label: Bundel LKPD gim dan MPI
+                label_singular: bundel
+                widget: list
+                collapsed: true
+                required: false
+                summary: '{{fields.nama}} · {{fields.harga}}'
+                fields:
+                  - { name: nama, label: Nama bundel, widget: string }
+                  - { name: harga, label: Harga, widget: number, value_type: int }
+                  - { name: keterangan, label: Keterangan, widget: string, required: false }
+                  - { name: judul, label: Judul LKPD, widget: list, field: { name: baris, label: Judul, widget: string } }
+                  - { name: gambar, label: Gambar (alamat gambar), widget: string }
+                  - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
 
   # ------------------------------------------------------------------ POJOK BACA
   - name: artikel

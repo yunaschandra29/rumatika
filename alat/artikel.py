@@ -491,7 +491,7 @@ def halaman_karya(k, katalog, artikel):
     guru = ""
     for kode, b in TOKO_KARYA.get(k["id"], [])[:1]:
         guru = (f'<div class="untuk-guru"><p class="alis">Untuk guru</p><p>Karya ini dipakai di <b>Buku Murid Kelas {E(b["kelas"])} '
-                f'{"Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else ""}: {E(b["judul"])}</b>. PPT, LKM, dan Modul Ajar bab ini '
+                f'{"Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else ""}: {E(b["judul"])}</b>. {"PPT dan LKPD" if kode == "E" else "PPT, LKM, dan Modul Ajar"} bab ini '
                 f'tersedia di Toko Rumatika.</p><a class="tombol tombol-garis" href="{p}toko/fase-{kode.lower()}/#bab-{b["kelas"].lower()}-{b["no"]}">'
                 f'Lihat perangkat ajarnya</a></div>')
     if bacaan:
@@ -611,7 +611,7 @@ def halaman_fase(f, katalog, artikel):
         nav.append(f'<a href="../{urut[i+1].lower()}/">Ruang Fase {urut[i+1]} →</a>')
     nav.append(f'<a href="{p}#fase-{kode.lower()}">Buka di portal Rumatika</a>')
     if kode in TOKO_FASE:
-        nav.append(f'<a href="{p}toko/fase-{kode.lower()}/">Perangkat ajar Fase {kode} di Toko</a>')
+        nav.append(f'<a href="{p}toko/fase-{kode.lower()}/">{"Worksheet" if kode in "ABC" else "LKPD" if kode == "F" else "Perangkat ajar"} Fase {kode} di Toko</a>')
     pisah = '<span aria-hidden="true">·</span>'
     teks += f'    <div class="karya-aksi-kedua">{pisah.join(nav)}</div>\n  </div>\n'
     sapa = katalog["kontak"].get("nama", "Pak Yunas")

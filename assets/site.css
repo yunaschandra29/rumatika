@@ -1219,6 +1219,19 @@ a.fase-toko:hover { border-color: var(--biru); transform: translateY(-2px); }
   .toko-isi { gap: 48px; }
 }
 .fase-toko-tautan[hidden] { display: none; }
+.paket-sampul:has(img:nth-child(5)) img { width: 50px; }
+.paket-sampul:has(img:nth-child(5)) img + img { margin-left: -23px; }
+.toko-sub { font: 700 1.15rem/1.2 var(--f-tampil); margin: 28px 0 12px; }
+.lihat-contoh { display: inline-block; margin-top: 6px; font-size: .88rem; }
+.toko-rak img.rak-lebar { width: 100%; max-width: 460px; border-radius: var(--r); transform: none; }
+.paket-sampul img.rak-lebar { width: 132px; border-radius: 8px; }
+.bundel { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 24px; align-items: center; background: var(--permukaan); border: 1px solid var(--garis); border-radius: var(--r); padding: 18px; max-width: 900px; }
+.bundel img { width: 100%; height: auto; border-radius: calc(var(--r) - 4px); }
+.bundel h3 { font: 700 1.2rem/1.25 var(--f-tampil); margin: 2px 0 4px; }
+.bundel p { margin: 0; color: var(--tinta-2); font-size: .94rem; }
+.bundel summary { cursor: pointer; padding: 8px 0; font-weight: 600; font-size: .94rem; }
+.bundel .paket-harga { margin: 8px 0 14px; font-size: 1.9rem; color: var(--tinta); }
+@media (max-width: 700px) { .bundel { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- tur pengenalan (slide setelah sambutan) ---------- */
 .tur-ajakan { margin: 16px 0 0; font-size: .95rem; color: var(--tinta-2); }

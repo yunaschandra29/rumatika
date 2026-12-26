@@ -265,7 +265,7 @@
     var tautanToko = $("#fase-toko");
     if (tautanToko) {
       tautanToko.hidden = !toko;
-      if (toko) { tautanToko.href = toko; tautanToko.textContent = "Perangkat ajar Fase " + f.kode + " untuk guru"; }
+      if (toko) { tautanToko.href = toko; tautanToko.textContent = "ABC".indexOf(f.kode) >= 0 ? "Worksheet Fase " + f.kode + " di Toko" : (f.kode === "F" ? "LKPD" : "Perangkat ajar") + " Fase " + f.kode + " untuk guru"; }
     }
 
     var semua = K.karya.filter(function (k) { return k.fase === kode; });
