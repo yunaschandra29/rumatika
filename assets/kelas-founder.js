@@ -1,4 +1,4 @@
-/* RUMATIKA — Dasbor Founder Mode Kelas (/kelas/founder/). Kelas CSS berawalan "f-" ada di kelas.css. */
+/* RUMATIKA — Dasbor Founder: Mode Kelas (/kelas/founder/) dan TKA Bisa! (/kelas/founder/#tka). Kelas CSS berawalan "f-" ada di kelas.css. */
 (function () {
   "use strict";
   var $ = RK.$, esc = RK.esc, akar = $("#k-akar"), K = {}, D = null;
@@ -111,6 +111,74 @@
     $("#f-jumlah").textContent = G.length === S.length ? S.length + " guru" : G.length + " dari " + S.length + " guru";
   }
 
+  /* ---------- TKA Bisa! (/kelas/founder/#tka): kunjungan dan pemakaian, lihat rekapTka di worker/tka.js ---------- */
+  var T = null, rentang = 30, urutTopik = "materi";
+  var URUT = { materi: "Paling sering dibuka", latihan: "Paling sering dilatih", sulit: "Paling banyak keliru" };
+  function ambilT(j, b) { return (T.jumlah[j] || {})[b || ""] || 0; }
+  function semuaT(j) { var o = T.jumlah[j] || {}; return Object.keys(o).reduce(function (n, k) { return n + o[k]; }, 0); }
+  function nilai(n) { return n.toLocaleString("id-ID", { maximumFractionDigits: 1 }); }
+  function tgl(h) { var p = h.split("-"); return +p[2] + " " + BLN[p[1] - 1]; }
+  function rerata() { var s = semuaT("selesai"); return s ? nilai(semuaT("selesai-benar") / s / 30 * 100) : ""; }
+
+  function hariTka() {
+    var H = T.harian, m = Math.max.apply(null, H.map(function (h) { return h.kunjungan; })), r = H.reduce(function (a, b) { return b.kunjungan > a.kunjungan ? b : a; }), jarak = rentang === 7 ? 1 : rentang === 30 ? 7 : 21;
+    $("#f-t-hari").innerHTML = !m ? kosong("Belum ada kunjungan dalam " + rentang + " hari ini.") : '<ol class="f-bulan f-hari f-hari-' + rentang + '">' + H.map(function (h, i) {
+      var t = tgl(h.hari) + ": " + angka(h.kunjungan) + " kunjungan";
+      return '<li title="' + t + '"><div>' + (rentang === 7 ? '<b aria-hidden="true">' + angka(h.kunjungan) + "</b>" : "") + '<u style="height:' + h.kunjungan / m * (rentang === 7 ? 86 : 100) + '%"></u></div><span><span class="f-samar">' + t + "</span>" + ((H.length - 1 - i) % jarak === 0 ? '<i aria-hidden="true">' + tgl(h.hari) + "</i>" : "") + "</span></li>";
+    }).join("") + '</ol><p class="kecil">Paling ramai ' + tgl(r.hari) + ": " + angka(m) + " kunjungan. Hari ini masih berjalan.</p>";
+  }
+  function corongTka() {
+    var n = ambilT("buka"), L = [["Membuka TKA Bisa!", n]].concat([["Membuka materi", "materi"], ["Menyelesaikan latihan", "latihan"], ["Memulai simulasi", "mulai"], ["Menyelesaikan simulasi", "selesai"]].map(function (x) { return [x[0], ambilT("sesi", x[1])]; }));
+    $("#f-t-corong").innerHTML = !n ? kosong("Muncul setelah ada kunjungan.") : '<ol class="f-daftar">' + L.map(function (x, i) { return baris(x[0], x[1], Math.max(n, x[1]), i ? angka(x[1]) + " · " + Math.round(x[1] / n * 100) + "%" : ""); }).join("") + '</ol><p class="kecil">Dihitung per kunjungan. Simulasi yang dimulai dan diselesaikan di kunjungan berbeda bisa tercatat di dua kunjungan.</p>';
+  }
+  function topikTka() {
+    var N = RK.TOPIK_TKA, A = Object.keys(N).map(function (t) {
+      var l = ambilT("latihan", t);
+      return { n: N[t], materi: ambilT("materi", t), latihan: l, sulit: l >= 5 ? 100 - ambilT("latihan-benar", t) / l / 5 * 100 : 0 };
+    }).filter(function (x) { return x[urutTopik] > 0; }).sort(function (a, b) { return b[urutTopik] - a[urutTopik] || a.n.localeCompare(b.n, "id"); }), m = urutTopik === "sulit" ? 100 : A.length ? A[0][urutTopik] : 1;
+    $("#f-t-topik").innerHTML = '<div class="f-pilih" role="group" aria-label="Urutkan topik menurut">' + Object.keys(URUT).map(function (k) { return '<button type="button" data-urut="' + k + '" aria-pressed="' + (k === urutTopik) + '">' + URUT[k] + "</button>"; }).join("") + "</div>" +
+      (A.length ? '<ol class="f-daftar">' + A.slice(0, 8).map(function (x) {
+        return baris(x.n, x[urutTopik], m, urutTopik === "sulit" ? Math.round(x.sulit) + "% keliru" : angka(x[urutTopik]) + (urutTopik === "materi" ? " kali dibuka" : " latihan"));
+      }).join("") + "</ol>" : kosong(urutTopik === "sulit" ? "Muncul setelah satu topik dilatih minimal 5 kali." : "Belum ada yang tercatat.")) +
+      (A.length > 8 || urutTopik !== "sulit" && A.length ? '<p class="kecil">' + (A.length > 8 ? "Ditampilkan 8 teratas dari " + A.length + " topik." : A.length + " dari 18 topik sudah tercatat.") + "</p>" : "");
+  }
+  function paketTka() {
+    var A = [0, 1, 2, 3, 4].map(function (i) { return { i: i, m: ambilT("mulai", i + ""), s: ambilT("selesai", i + ""), b: ambilT("selesai-benar", i + "") }; }), m = Math.max.apply(null, [1].concat(A.map(function (x) { return Math.max(x.m, x.s); })));
+    $("#f-t-paket").innerHTML = '<ol class="f-daftar">' + A.map(function (x) {
+      return '<li><span class="f-nama">Paket ' + (x.i + 1) + "<small>" + (x.s ? "rata-rata nilai " + nilai(x.b / x.s / 30 * 100) : "belum ada nilai") + "</small></span><b>" + angka(x.s) + " selesai<small>" + angka(x.m) + " dimulai</small></b>" + garis(x.s, m) + "</li>";
+    }).join("") + "</ol>";
+  }
+  function akunTka() {
+    var a = T.akun;
+    $("#f-t-akun").innerHTML = '<ul class="f-daftar">' + baris("Murid kelas", a.murid, Math.max(a.murid, a.pribadi)) + baris("Kode pribadi", a.pribadi, Math.max(a.murid, a.pribadi)) + '</ul><p class="kecil">' + (a.kelas ? "Murid kelas berasal dari " + angka(a.kelas) + " kelas. " : "") + "Angka ini sejak awal, tidak mengikuti rentang waktu. Selebihnya memakai TKA Bisa! tanpa masuk.</p>";
+  }
+  function gambarTka() {
+    var t = T.total, hari = T.harian[T.harian.length - 1].kunjungan, r = rerata(), l = semuaT("latihan"), s = semuaT("selesai");
+    $("#f-angka").innerHTML = [[ambilT("buka"), "kunjungan", "hari ini " + angka(hari)], [ambilT("baru"), "perangkat baru", "pertama kali membuka"], [l, "latihan selesai", l ? "rata-rata " + nilai(semuaT("latihan-benar") / l) + " dari 5 benar" : "Belum ada"], [s, "simulasi selesai", r ? "rata-rata nilai " + r : "Belum ada"]].map(function (x) {
+      return "<div><b>" + angka(x[0]) + "</b><strong>" + x[1] + "</strong><span>" + x[2] + "</span></div>";
+    }).join("");
+    $("#f-t-sejak").textContent = t.sejak ? "Dihitung sejak " + tanggal(t.sejak + "T00:00:00") + ". Totalnya " + angka(t.buka) + " kunjungan dan " + angka(t.selesai) + " simulasi selesai. Pemakaian sebelum tanggal itu tidak tercatat." : "Penghitung sudah menyala dan menunggu kunjungan pertama.";
+    hariTka(); corongTka(); topikTka(); paketTka(); akunTka();
+  }
+  function salinTka() {
+    var r = rerata();
+    RK.salin("TKA Bisa! Matematika SMP/MTs, " + tgl(T.harian[0].hari) + " sampai " + tanggal(Date.now()) + ": " + angka(ambilT("buka")) + " kunjungan (" + angka(ambilT("baru")) + " di antaranya perangkat baru), " + angka(semuaT("latihan")) + " latihan topik dan " + angka(semuaT("selesai")) + " simulasi diselesaikan" + (r ? ", dengan rata-rata nilai simulasi " + r : "") + ".", "Rekap TKA Bisa! tersalin.");
+  }
+  function muatTka() {
+    var n = rentang;
+    return RK.api("GET", "founder/tka/" + n).then(function (d) { if (n === rentang && location.hash === "#tka") { T = d; gambarTka(); } }, function (e) { RK.kabar(e.message); });
+  }
+  function pilihBagian(b) { return '<nav class="f-bagian" aria-label="Bagian dasbor"><a href="#kelas"' + (b ? "" : ' aria-current="page"') + '>Mode Kelas</a><a href="#tka"' + (b ? ' aria-current="page"' : "") + ">TKA Bisa!</a></nav>"; }
+  function halamanTka() {
+    akar.innerHTML = pilihBagian(1) + '<div class="k-papan f-atas"><div class="f-judul"><div><h1>TKA Bisa!</h1><p>Kunjungan dan pemakaian per ' + tanggal(Date.now()) + '</p></div><div class="f-alat"><select class="k-pilih" id="f-t-rentang" aria-label="Rentang waktu">' + [7, 30, 90].map(function (n) { return '<option value="' + n + '"' + (n === rentang ? " selected" : "") + ">" + n + " hari terakhir</option>"; }).join("") + '</select><button type="button" class="tombol k-kuning" id="f-t-salin">Salin rekap</button></div></div><div class="f-angka" id="f-angka"></div><p class="f-sejak" id="f-t-sejak" role="status">Memuat…</p></div>' +
+      '<div class="f-kisi">' + kartu("t-hari", "Kunjungan per hari", "lebar") + kartu("t-corong", "Sampai mana mereka belajar", "sempit") + kartu("t-topik", "Topik materi", "lebar") + kartu("t-paket", "Paket simulasi", "sempit") + kartu("t-akun", "Murid yang menyimpan progres", "penuh") + "</div>";
+    $("#f-t-rentang").onchange = function () { rentang = +this.value; muatTka(); };
+    $("#f-t-salin").onclick = function () { if (T) salinTka(); };
+    $("#f-t-topik").onclick = function (e) { var b = e.target.closest("[data-urut]"); if (b) { urutTopik = b.dataset.urut; topikTka(); $('[data-urut="' + urutTopik + '"]').focus(); } };
+    muatTka();
+  }
+  function tampil() { document.title = (location.hash === "#tka" ? "TKA Bisa! · " : "") + "Dasbor Founder · Rumatika"; if (location.hash === "#tka") halamanTka(); else kerangka(); }
+
   function isi() {
     var G = saring();
     angkaUtama(G); langkah(G); sebaran(G); karyaTeratas(G); daftarGuru();
@@ -125,7 +193,7 @@
 
   function kerangka() {
     var P = Array.from(new Set(D.guru.map(function (g) { return g.prov; }))).sort();
-    var atas = '<div class="k-papan f-atas"><div class="f-judul"><div><h1>Dasbor Founder</h1><p>Pemakaian Mode Kelas per ' + tanggal(Date.now()) + "</p></div>" +
+    var atas = pilihBagian(0) + '<div class="k-papan f-atas"><div class="f-judul"><div><h1>Dasbor Founder</h1><p>Pemakaian Mode Kelas per ' + tanggal(Date.now()) + "</p></div>" +
       (D.guru.length ? '<div class="f-alat"><select class="k-pilih" id="f-prov" aria-label="Pilih provinsi"><option value="">Semua provinsi</option>' + P.map(function (p) { return "<option>" + esc(p) + "</option>"; }).join("") + '</select><button type="button" class="tombol k-kuning" id="f-rekap">Salin rekap untuk naskah lomba</button></div>' : "") + '</div><div class="f-angka" id="f-angka"></div></div>';
     if (!D.guru.length) {
       akar.innerHTML = atas + '<div class="k-kosong" style="margin-top:20px"><h2>Belum ada guru yang mendaftar</h2><p>Bagikan halaman Kelas kepada rekan guru. Rekapnya muncul di sini begitu ada yang mendaftar.</p><a class="tombol tombol-utama" href="/kelas/">Buka halaman Kelas</a></div>';
@@ -153,7 +221,11 @@
     grafikBulan(); misiSulit(); tes(); isi();
   }
 
-  Promise.all([RK.karya(), RK.api("GET", "founder")]).then(function (r) { K = r[0]; D = r[1]; kerangka(); }, function (e) {
+  Promise.all([RK.karya(), RK.api("GET", "founder")]).then(function (r) { 
+    K = r[0]; D = r[1];
+    try { localStorage.setItem("rumatika:founder", "1"); } catch (e) { /* abaikan */ }   /* pemakaian Founder sendiri tidak ikut dihitung */
+    tampil(); addEventListener("hashchange", function () { prov = cari = tahap = ""; semuaGuru = false; tampil(); });
+  }, function (e) {
     akar.innerHTML = '<div class="k-kosong"><h2>Khusus Founder</h2><p>' + esc(e.message) + '</p><a class="tombol tombol-utama" href="/kelas/guru/">Ke halaman masuk</a></div>';
   });
 })();

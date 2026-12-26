@@ -24,7 +24,7 @@
 import KELAS from "../data/kelas.json";
 import { SOAL } from "./kelas-soal.js";
 import { SKEMA_BALON, balonAktif, balonUntuk, balonGuru, balonMurid, hapusBalonKelas } from "./balon.js";
-import { SKEMA_TKA, hapusTkaKelas, bersihkanTka, tkaGuru, tkaApi } from "./tka.js";
+import { SKEMA_TKA, hapusTkaKelas, bersihkanTka, tkaGuru, rekapTka, tkaApi } from "./tka.js";
 
 const KARYA = new Map(KELAS.karya.map((k) => [k.id, k]));
 const VERSI_PRIVASI = "2026-12-26";
@@ -281,6 +281,7 @@ async function guruApi(metode, jalur, request, env, url) {
 
   if (a === "founder" && metode === "GET") {
     if (!founder(env, g)) tolak(403, "Halaman ini khusus Founder.");
+    if (id === "tka") return json(await rekapTka(db, [7, 30, 90].includes(Number(b)) ? Number(b) : 30));
     const [guru, tugas, bulan, total, misi, tes] = await Promise.all([
       semua(db.prepare("SELECT g.id, g.nama, g.unit, g.jenjang, g.usia, g.prov, g.kab, g.kec, g.dibuat, (SELECT COUNT(*) FROM k_kelas k WHERE k.guru = g.id) AS kelas, (SELECT COUNT(*) FROM (SELECT m.kelas, m.nomor AS n FROM k_murid m JOIN k_kelas k ON k.id = m.kelas WHERE k.guru = g.id AND m.anggota IS NULL UNION SELECT m.kelas, j.value FROM k_murid m JOIN k_kelas k ON k.id = m.kelas, json_each(m.anggota) j WHERE k.guru = g.id AND m.pin IS NOT NULL)) AS murid FROM k_guru g ORDER BY g.dibuat DESC")),
       semua(db.prepare("SELECT DISTINCT k.guru, t.karya FROM k_tugas t JOIN k_kelas k ON k.id = t.kelas")),

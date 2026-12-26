@@ -66,5 +66,8 @@ window.RK = (function () {
   function ruang(j, judul, teks, isi) {
     return '<div class="k-ruang k-r-' + j + '"><div class="k-r-papan"><div><h1>' + judul + "</h1><p>" + teks + "</p></div>" + pintu(j) + '</div><div class="k-r-isi">' + isi + "</div></div>";
   }
-  return { pintu: pintu, ruang: ruang, $: $, esc: esc, kabar: kabar, api: api, karya: daftarKarya, dialog: dialog, yakin: yakin, salin: salin };
+  /* nama topik TKA Bisa!, dipakai halaman guru dan Dasbor Founder */
+  var TOPIK_TKA = {"b1": "Bilangan Real dan Estimasi", "b2": "Faktorisasi Prima, FPB, dan KPK", "b3": "Rasio, Skala, dan Laju", "b4": "Perbandingan Senilai dan Berbalik Nilai", "a1": "Bentuk Aljabar", "a2": "Persamaan dan Pertidaksamaan Linear", "a3": "Sistem Persamaan Linear Dua Variabel", "a4": "Relasi dan Fungsi", "a5": "Barisan dan Deret", "g1": "Hubungan Antarsudut", "g2": "Teorema Pythagoras", "g3": "Kekongruenan dan Kesebangunan", "g4": "Jaring-jaring Bangun Ruang", "g5": "Transformasi Geometri", "g6": "Keliling, Luas, dan Volume", "d1": "Penyajian Data", "d2": "Pemusatan dan Penyebaran Data", "d3": "Peluang"};
+
+  return { TOPIK_TKA: TOPIK_TKA, pintu: pintu, ruang: ruang, $: $, esc: esc, kabar: kabar, api: api, karya: daftarKarya, dialog: dialog, yakin: yakin, salin: salin };
 })();

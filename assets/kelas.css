@@ -142,6 +142,18 @@ button.k-r:hover { background: var(--biru-muda); }
 .f-bulan u { width: min(48px, 78%); flex: none; border-radius: 4px 4px 0 0; background: var(--biru); }
 .f-bulan span { padding-top: 6px; line-height: 1.2; color: var(--tinta-2); border-top: 1px solid var(--garis); margin-inline: -3px; }
 
+.f-hari { gap: 2px; }
+.f-hari u { width: 82%; min-height: 1px; }
+.f-hari li > span { position: relative; margin-inline: -1px; }
+.f-hari i { position: absolute; top: 6px; left: 50%; translate: -50%; font-style: normal; white-space: nowrap; }
+.f-hari:not(.f-hari-7) li:last-child i { left: auto; right: 0; translate: none; }
+.f-hari-90 { gap: 1px; }
+.f-samar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.f-bagian { display: flex; gap: 8px; margin-bottom: 16px; }
+.f-bagian a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border: 1.5px solid var(--garis); border-radius: 22px; color: var(--tinta); font-weight: 600; text-decoration: none; }
+.f-bagian a:hover { border-color: var(--biru); }
+.f-bagian [aria-current] { background: var(--biru); border-color: var(--biru); color: var(--di-biru); }
+.k-hal .f-sejak { font-size: .92rem; }
 .f-pilih { display: flex; flex-wrap: wrap; gap: 6px; }
 .f-pilih button { min-height: 40px; padding: 0 13px; border: 1.5px solid var(--garis); border-radius: 20px; background: none; color: var(--tinta); font: 500 .9rem var(--f-teks); cursor: pointer; }
 .f-pilih button:hover { border-color: var(--biru); }

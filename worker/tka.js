@@ -5,6 +5,7 @@
     kode pribadi   kode acak + PIN, tanpa nama, email, atau nomor HP
   t_akun      kode pribadi
   t_progres   isi progres. pemilik = "m:<id k_murid>" atau "a:<id t_akun>"
+  t_hitung    pencatat pemakaian: hanya jumlah per hari, tanpa tanda pengenal (lihat catat dan rekapTka)
   Isi progres disaring ketat (saring) supaya hanya angka dan id topik yang tersimpan, bukan teks bebas.
 */
 const HARI = 86400000;
@@ -12,7 +13,8 @@ const MAKS_PIN = 5;
 
 export const SKEMA_TKA = [
   "CREATE TABLE IF NOT EXISTS t_akun (id TEXT PRIMARY KEY, kode TEXT NOT NULL UNIQUE, garam TEXT NOT NULL, pin TEXT NOT NULL, gagal INTEGER NOT NULL DEFAULT 0, kunci INTEGER NOT NULL DEFAULT 0, dibuat INTEGER NOT NULL, aktif INTEGER NOT NULL)",
-  "CREATE TABLE IF NOT EXISTS t_progres (pemilik TEXT PRIMARY KEY, data TEXT NOT NULL, versi INTEGER NOT NULL, waktu INTEGER NOT NULL)"
+  "CREATE TABLE IF NOT EXISTS t_progres (pemilik TEXT PRIMARY KEY, data TEXT NOT NULL, versi INTEGER NOT NULL, waktu INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS t_hitung (hari TEXT NOT NULL, jenis TEXT NOT NULL, barang TEXT NOT NULL, jumlah INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (hari, jenis, barang))"
 ];
 export const hapusTkaKelas = (syarat) => [
   `DELETE FROM t_progres WHERE pemilik IN (SELECT 'm:' || id FROM k_murid WHERE kelas IN (${syarat}))`
@@ -53,6 +55,42 @@ export function saring(d) {
   return h;
 }
 
+/* ---------- pencatat pemakaian ----------
+  POST /api/kelas/tka/catat, dikirim tka/smp/app.js baik murid masuk maupun tidak:
+    {"jenis":"buka","baru":true}               sekali per sesi browser; baru = perangkat ini belum pernah membuka
+    {"jenis":"materi","topik":"b1"}            sekali per sesi untuk tiap topik
+    {"jenis":"latihan","topik":"b1","benar":4} latihan 5 soal selesai
+    {"jenis":"mulai","paket":0}                simulasi dimulai
+    {"jenis":"selesai","paket":0,"benar":18}   simulasi selesai
+  "pertama": true = pertama kali di sesi itu, untuk menghitung berapa kunjungan yang sampai ke tahap tersebut. */
+const TAMBAH = "INSERT INTO t_hitung (hari, jenis, barang, jumlah) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(hari, jenis, barang) DO UPDATE SET jumlah = jumlah + ?4";
+/* Tanggal menurut WIB (UTC+7), mundur n hari. */
+const tanggal = (n = 0) => new Date(Date.now() + 7 * 3600000 - n * HARI).toISOString().slice(0, 10);
+export function barisCatat(d) {
+  d = obj(d);
+  const bulat = (v, maks) => Number.isInteger(v) && v >= 0 && v <= maks, topik = typeof d.topik === "string" && TOPIK.test(d.topik), b = [];
+  if (d.jenis === "buka") return d.baru === true ? [["buka", "", 1], ["baru", "", 1]] : [["buka", "", 1]];
+  if (d.jenis === "materi" && topik) b.push(["materi", d.topik, 1]);
+  else if (d.jenis === "latihan" && topik && bulat(d.benar, 5)) b.push(["latihan", d.topik, 1], ["latihan-benar", d.topik, d.benar]);
+  else if (d.jenis === "mulai" && bulat(d.paket, 4)) b.push(["mulai", String(d.paket), 1]);
+  else if (d.jenis === "selesai" && bulat(d.paket, 4) && bulat(d.benar, 30)) b.push(["selesai", String(d.paket), 1], ["selesai-benar", String(d.paket), d.benar]);
+  if (b.length && d.pertama === true) b.push(["sesi", d.jenis, 1]);
+  return b;
+}
+/* Rekap untuk Dasbor Founder: n hari terakhir termasuk hari ini, ditambah jumlah sejak awal. */
+export async function rekapTka(db, n) {
+  const awal = tanggal(n - 1);
+  const [h, r, t, p] = await db.batch([
+    db.prepare("SELECT hari, jumlah FROM t_hitung WHERE jenis = 'buka' AND hari >= ?1").bind(awal),
+    db.prepare("SELECT jenis, barang, SUM(jumlah) AS jumlah FROM t_hitung WHERE hari >= ?1 GROUP BY jenis, barang").bind(awal),
+    db.prepare("SELECT MIN(hari) AS sejak, SUM(CASE WHEN jenis = 'buka' THEN jumlah ELSE 0 END) AS buka, SUM(CASE WHEN jenis = 'selesai' THEN jumlah ELSE 0 END) AS selesai FROM t_hitung"),
+    db.prepare("SELECT (SELECT COUNT(*) FROM t_progres WHERE pemilik LIKE 'm:%') AS murid, (SELECT COUNT(DISTINCT m.kelas) FROM t_progres p JOIN k_murid m ON p.pemilik = 'm:' || m.id) AS kelas, (SELECT COUNT(*) FROM t_akun) AS pribadi")
+  ]);
+  const isi = Object.fromEntries(h.results.map((x) => [x.hari, x.jumlah])), jumlah = {};
+  for (const x of r.results) (jumlah[x.jenis] ||= {})[x.barang] = x.jumlah;
+  return { harian: Array.from({ length: n }, (_, i) => tanggal(n - 1 - i)).map((x) => ({ hari: x, kunjungan: isi[x] || 0 })), jumlah, total: t.results[0], akun: p.results[0] };
+}
+
 /* Ringkasan untuk halaman guru: nilai tiap paket, nilai latihan, dan topik yang masih keliru; tanpa lembar jawaban. */
 export async function tkaGuru(db, kelas) {
   const { results } = await db.prepare("SELECT m.id, p.data FROM k_murid m JOIN t_progres p ON p.pemilik = 'm:' || m.id WHERE m.kelas = ?1").bind(kelas).all();
@@ -77,6 +115,13 @@ export async function tkaApi(metode, jalur, request, env, alat) {
     if (env.BATAS_MASUK && ip && !(await env.BATAS_MASUK.limit({ key: ip })).success) tolak(429, "Terlalu banyak percobaan. Tunggu satu menit, ya.");
   };
   const cekPin = (p) => (/^\d{4}$/.test(String(p || "")) ? String(p) : tolak(400, "PIN harus 4 angka."));
+
+  if (metode === "POST" && a === "catat") {
+    const b = barisCatat(await isi(request));
+    if (!b.length) tolak(400, "Catatan tidak dikenal.");
+    await db.batch(b.map((x) => db.prepare(TAMBAH).bind(tanggal(), ...x)));
+    return json({ ok: true });
+  }
 
   if (metode === "POST" && a === "daftar") {
     await batasi();

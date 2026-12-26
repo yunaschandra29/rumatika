@@ -140,7 +140,7 @@
       '<section class="k-seksi"><h2>Pindahkan ke daftar nilai</h2><p class="kecil">Berkas Excel berisi hasil semua tugas di kelas ini. Karena memuat hasil belajar murid, simpan dan bagikan seperlunya.</p><div><button type="button" class="tombol tombol-garis" data-a="excel">Unduh Excel</button></div></section>';
   }
   /* ---------- TKA Bisa!: nilai simulasi dan topik yang masih keliru, selalu per murid ---------- */
-  var TOPIK_TKA = {"b1": "Bilangan Real dan Estimasi", "b2": "Faktorisasi Prima, FPB, dan KPK", "b3": "Rasio, Skala, dan Laju", "b4": "Perbandingan Senilai dan Berbalik Nilai", "a1": "Bentuk Aljabar", "a2": "Persamaan dan Pertidaksamaan Linear", "a3": "Sistem Persamaan Linear Dua Variabel", "a4": "Relasi dan Fungsi", "a5": "Barisan dan Deret", "g1": "Hubungan Antarsudut", "g2": "Teorema Pythagoras", "g3": "Kekongruenan dan Kesebangunan", "g4": "Jaring-jaring Bangun Ruang", "g5": "Transformasi Geometri", "g6": "Keliling, Luas, dan Volume", "d1": "Penyajian Data", "d2": "Pemusatan dan Penyebaran Data", "d3": "Peluang"};
+  var TOPIK_TKA = RK.TOPIK_TKA;
   function angkaTka(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
   function topikTka(x) { var o = {}; Object.keys(x.p).forEach(function (i) { x.p[i].e.forEach(function (t) { o[t] = 1; }); }); return Object.keys(TOPIK_TKA).filter(function (t) { return o[t]; }); }
   function barisTka() { return C.murid.filter(function (m) { return !m.anggota; }).map(function (m) { var x = C.tka.find(function (y) { return y.murid === m.id; }); return x && { m: m, m_: x.m, p: x.p, ulang: topikTka(x), latih: Object.keys(x.m).filter(function (t) { return x.m[t].l !== undefined; }) }; }).filter(Boolean); }
