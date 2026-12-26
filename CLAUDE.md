@@ -41,6 +41,7 @@ Rumatika adalah portal statis (HTML + CSS + JS tanpa build) berisi MPI, gim eduk
 - Huruf: Bricolage Grotesque (judul), Lexend (teks), IBM Plex Mono (label & angka).
 - Setiap perubahan dicek di lebar HP (±400 px) dan lebar proyektor (1280 × 720).
 - Urutan pembuka beranda: intro, sambutan Founder (sekali per pengunjung), lalu tur singkat 6 slide (`#tur`, diatur di `assets/site.js`) lewat tombol "Mulai Jelajahi". Tur bisa dibuka lagi dari tombol mana pun yang diberi atribut `data-buka-tur`. Jika nama tombol atau fitur berubah, perbarui juga isi slidenya. Panduan memakai Mode Kelas ada di `#panduan-kelas` pada halaman Panduan Guru; sesuaikan bila langkah atau nama tombol di `/kelas/guru/` berubah.
+- Navigasi HP (permintaan pemilik, 26 Desember 2026): di lebar sampai 820 px menu atas diganti navigasi bawah (Beranda, Karya, TKA Bisa!, Kelas, Lainnya) dan lembar bawah, dibuat `assets/navigasi.js` dari isi `nav.menu`; jadi menu tetap diubah di `nav.menu` saja. Halaman baru yang memakai `nav.menu` wajib memuat skrip ini tepat setelah `</header>`. Saringan Semua Karya pindah ke lembar bawah di HP. Navigasi bawah tidak tampil di dalam karya, di TKA Bisa!, dan saat gim dimuat di halaman karya. Tanda "Uji coba" Kelas juga ada di blok navigasi bawah pada akhir `assets/site.css`.
 
 ## Rilis
 - Situs (https://rumatika.id; alamat lama https://rumatika.yunaschandra29.workers.dev tetap aktif) dirilis otomatis oleh Cloudflare Workers setiap kali ada push ke cabang `main`.

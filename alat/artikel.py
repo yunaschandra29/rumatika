@@ -206,6 +206,7 @@ def kepala_html(p, judul, desk, kanonik, og_gambar, rumus, jenis_og="article", t
     ) + """    </nav>
   </div>
 </header>
+<script src="""+f'"{p}assets/navigasi.js"'+"""></script>
 <script>(function(){var m=document.querySelector(".menu"),a=m&&m.querySelector("[aria-current]");if(a&&m.scrollWidth>m.clientWidth)m.scrollLeft=a.offsetLeft-(m.clientWidth-a.offsetWidth)/2;})();</script>
 
 <main id="isi">
