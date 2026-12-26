@@ -86,11 +86,15 @@ def kartu_paket(A, p, paket):
     isi = "".join(f"<li>{A.E(x)}</li>" for x in paket.get("isi", []))
     coret = (f'<p class="paket-coret"><s>{rupiah(paket["hargaCoret"])}</s> jika dibeli terpisah</p>'
              if paket.get("hargaCoret") else "")
-    sorot = " paket-sorot" if paket.get("sorot") else ""
-    pita = '<span class="paket-pita">Paling hemat</span>' if paket.get("sorot") else ""
+    sorot = " paket-sorot" if paket.get("sorot") and paket.get("tautan") else ""
+    pita = '<span class="paket-pita">Paling hemat</span>' if sorot else ""
     return (f'<article class="paket{sorot}">{pita}<div class="paket-sampul">{sampul}</div>'
             f'<h3>{A.E(paket["nama"])}</h3><p class="paket-harga">{rupiah(paket["harga"])}</p>{coret}'
             f'<ul>{isi}</ul>{tombol_beli(A, paket["nama"], paket.get("tautan", ""), "Beli paket")}</article>')
+
+
+def buku_guru(f):
+    return f.get("bukuGuru", []) if f.get("tampilBukuGuru", True) else []
 
 
 def paket_worksheet(toko, kode=None):
@@ -176,7 +180,7 @@ def data_produk(A, f, toko, kanonik):
         tambah(x["nama"], x["harga"], x.get("tautan"), (x.get("sampul") or [None])[0])
     for b in f.get("bundel", []):
         tambah(b["nama"], b["harga"], b.get("tautan"), b.get("gambar"))
-    for b in f.get("bukuGuru", []):
+    for b in buku_guru(f):
         tambah(f"MASTERCLASS MATEMATIKA: {b['elemen']}", h.get("bukuGuru", 0), b.get("tautan"))
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": o} for i, o in enumerate(barang)]},
@@ -192,7 +196,7 @@ def halaman_fase(A, f, toko, katalog):
     kanonik = f"{A.SITUS}/toko/fase-{kode.lower()}/"
     karya = {k["id"]: k for k in katalog["karya"]}
     lembar = [w for w in toko.get("worksheet", []) if w["fase"] == kode]
-    jenis = (["Buku"] if f.get("bukuMurid") else []) + jenis_bab(f) + (["Worksheet"] if lembar else [])
+    jenis = (["Buku Murid"] if f.get("bukuMurid") else []) + jenis_bab(f) + (["Worksheet"] if lembar else [])
     judul = f"Toko Rumatika Fase {kode}: {gabung(jenis or ['LKPD'])} Matematika {info['jenjang']} {info['kelas']}"
     desk = A.ringkas(f.get("ringkas", ""))
     data = data_produk(A, f, toko, kanonik)
@@ -265,43 +269,38 @@ def halaman_fase(A, f, toko, katalog):
                  "Tugas Kelompok, Proyek, Latihan TKA, dan Cermin Diri.") + '</p>'
                  '<div class="grid-produk">' + "".join(kartu) + "</div></section>\n")
     # buku guru
-    if f.get("bukuGuru"):
+    if buku_guru(f):
         baris = "".join(
             f'<li><span><b>{A.E(b["elemen"])}</b></span><span class="produk-harga">{rupiah(h.get("bukuGuru", 0))}</span>'
             f'{tombol_beli(A, "MASTERCLASS MATEMATIKA: " + b["elemen"], b.get("tautan", ""), "Beli", "tombol tombol-utama tombol-kecil")}</li>'
-            for b in f["bukuGuru"])
+            for b in buku_guru(f))
         teks += ('    <section class="toko-bagian" id="buku-guru"><p class="alis">Buku Guru per elemen</p>'
                  "<h2>MASTERCLASS MATEMATIKA</h2>"
                  "<p class=\"lead\">Teacher's Complete Teaching Companion: CP, peta konsep, miskonsepsi murid, desain pembelajaran, "
                  "skenario mengajar siap pakai, aktivitas, asesmen, dan refleksi.</p>"
                  f'<ul class="daftar-beli">{baris}</ul></section>\n')
-    # per bab
+    # isi paket per bab (tidak dijual satuan; keputusan pemilik, 26 Desember 2026)
     if f.get("bab"):
-        jenis_info = [("PPT", "tautanPpt", "ppt"), ("LKM/LKPD", "tautanLkm", "lkm"), ("Modul Ajar", "tautanModul", "modul")]
         kelompok = {}
         for b in f["bab"]:
             kelompok.setdefault(b["kelas"], []).append(b)
+        lkm = "LKPD" if kode == "E" else "LKM"
         blok = []
         for i, (kelas, daftar) in enumerate(kelompok.items()):
             baris = []
             for b in daftar:
                 gim = ", ".join(f'<a href="{p}k/{A.E(k)}/">{A.E(karya[k]["judul"])}</a>' for k in b.get("karya", []) if k in karya)
-                tombol = []
-                for label, kolom, kunci in jenis_info:
-                    if label in b.get("jenis", []):
-                        nama = f"{'LKPD' if kunci == 'lkm' and kode == 'E' else label} Kelas {kelas} Bab {b['no']}: {b['judul']}"
-                        tombol.append(tombol_beli(A, nama, b.get(kolom, ""), f"{'LKPD' if kunci == 'lkm' and kode == 'E' else label} · {rupiah(h.get(kunci, 0))}",
-                                                  "tombol tombol-garis tombol-kecil"))
                 nomor = "Bab " + str(b["no"]) if b["judul"] != "Siap TKA" else "Tambahan"
+                berkas = " · ".join(lkm if x == "LKM/LKPD" else x for x in b.get("jenis", []))
                 baris.append(f'<li id="{id_bab(b)}"><div class="bab-judul"><span class="bab-no">{A.E(nomor)}</span>'
                              f'<b>{A.E(b["judul"])}</b>' + (f'<span class="bab-gim">Gim: {gim}</span>' if gim else "") +
-                             f'</div><div class="bab-tombol">{"".join(tombol)}</div></li>')
+                             f'</div><span class="bab-berkas">{A.E(berkas)}</span></li>')
             n_bab = sum(1 for b in daftar if b["judul"] != "Siap TKA")
             ket = f"{n_bab} bab" + (" dan Siap TKA" if n_bab < len(daftar) else "")
-            blok.append(f'<details class="kelas-bab"{" open" if i == 0 else ""}><summary>Kelas {A.E(kelas)} '
+            blok.append(f'<details class="kelas-bab"{" open" if len(kelompok) == 1 else ""}><summary>Kelas {A.E(kelas)} '
                         f'<span>{ket}</span></summary><ul class="daftar-bab">{"".join(baris)}</ul></details>')
-        teks += ('    <section class="toko-bagian" id="per-bab"><p class="alis">Satuan per bab</p><h2>' + gabung(jenis_bab(f)) + ' per bab</h2>'
-                 f'<p class="lead">{A.E(f.get("pengantarBab", ""))}</p>'
+        teks += ('    <section class="toko-bagian" id="per-bab"><p class="alis">Isi paket</p><h2>Yang didapat di tiap bab</h2>'
+                 f'<p class="lead">{A.E(gabung(jenis_bab(f)))} tersedia di dalam Paket Lengkap tiap kelas dan tidak dijual satuan.</p>'
                  + "".join(blok) + "</section>\n")
     teks += bagian_worksheet(A, p, toko, kode)
     teks += bagian_bundel(A, p, f)
@@ -329,7 +328,7 @@ def halaman_utama(A, toko, katalog):
     p = "../"
     kanonik = f"{A.SITUS}/toko/"
     ada = {f["kode"]: f for f in toko["fase"]}
-    desk = "Worksheet SD dan SMP, Buku Murid, PPT, LKM, dan Modul Ajar Matematika yang terhubung dengan gim dan MPI gratis di rumatika.id."
+    desk = "Worksheet SD dan SMP, Buku Murid, dan Paket Lengkap Matematika per kelas (Buku, PPT, LKM atau LKPD) yang terhubung dengan gim dan MPI gratis di rumatika.id."
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Toko Rumatika", "description": desk, "url": kanonik, "inLanguage": "id"},
         A.remah_json([("Beranda", f"{A.SITUS}/"), ("Toko", kanonik)])]}
@@ -373,8 +372,8 @@ def halaman_utama(A, toko, katalog):
                              f'<p>{A.E(info.get("ringkas", ""))}</p>'
                              f'<a class="tombol tombol-garis" href="https://wa.me/{A.E(wa)}?text={pesan}" target="_blank" rel="noopener">Kabari saya</a></div>')
         blok.append(f'<section class="toko-bagian"><h2>{A.E(nama_j)}</h2><div class="grid-fase-toko">{"".join(kartu)}</div></section>')
-    sorot = [x for x in toko.get("paketWorksheet", []) if x.get("sorot")]
-    sorot += [x for f in toko["fase"] for x in f.get("paket", []) if x.get("sorot")]
+    sorot = [x for x in toko.get("paketWorksheet", []) if x.get("sorot") and x.get("tautan")]
+    sorot += [x for f in toko["fase"] for x in f.get("paket", []) if x.get("tautan")]
     teks += f"""
   <div class="kepala-halaman">
     <div class="wrap">
@@ -389,12 +388,12 @@ def halaman_utama(A, toko, katalog):
   <div class="wrap isi-halaman toko-isi">
 """
     if sorot:
-        teks += ('    <section class="toko-bagian"><p class="alis">Paling hemat</p><h2>Paket pilihan</h2><div class="grid-paket">' +
+        teks += ('    <section class="toko-bagian"><p class="alis">Paket</p><h2>Paket pilihan</h2><div class="grid-paket">' +
                  "".join(kartu_paket(A, p, x) for x in sorot) + "</div></section>\n")
     teks += '    <div id="per-fase" class="toko-isi">' + "\n    ".join(blok) + "</div>\n"
     teks += bagian_worksheet(A, p, toko)
     teks += """    <section class="toko-bagian"><p class="alis">Cara membeli</p><h2>Tiga langkah</h2>
-      <ol class="toko-alur"><li><b>Pilih produk</b><span>Worksheet per kelas, paket, bundel, atau satuan per bab.</span></li>
+      <ol class="toko-alur"><li><b>Pilih produk</b><span>Worksheet, Buku Murid, atau Paket Lengkap per kelas.</span></li>
       <li><b>Bayar di UTAS</b><span>Tombol Beli membuka halaman bayar: QRIS, e-wallet, atau transfer bank.</span></li>
       <li><b>Terima berkas</b><span>Tautan berkas dikirim otomatis ke email Bapak/Ibu.</span></li></ol></section>
   </div>

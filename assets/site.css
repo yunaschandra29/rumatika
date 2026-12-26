@@ -1181,7 +1181,7 @@ button.video-layar:hover .video-putar { transform: scale(1.08); }
 .bab-judul { display: grid; gap: 2px; }
 .bab-no { font: 500 .72rem var(--f-ukur); color: var(--biru); text-transform: uppercase; letter-spacing: .06em; }
 .bab-gim { font-size: .84rem; color: var(--tinta-2); }
-.bab-tombol { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.bab-berkas { font: 400 .82rem var(--f-ukur); color: var(--tinta-2); }
 .tanya-jawab { display: grid; gap: 8px; max-width: 820px; }
 .tanya-jawab details { background: var(--permukaan); border: 1px solid var(--garis); border-radius: var(--r); padding: 2px 18px; }
 .tanya-jawab summary { cursor: pointer; font-weight: 600; padding: 14px 0; }
@@ -1213,7 +1213,6 @@ a.fase-toko:hover { border-color: var(--biru); transform: translateY(-2px); }
 @media (max-width: 560px) {
   .toko-alur, .grid-fase-toko { grid-template-columns: minmax(0, 1fr); }
   .daftar-bab li { grid-template-columns: minmax(0, 1fr); }
-  .bab-tombol { justify-content: flex-start; }
   .daftar-beli li { grid-template-columns: 1fr auto; }
   .daftar-beli .tombol { grid-column: 1 / -1; }
   .toko-isi { gap: 48px; }

@@ -191,9 +191,6 @@ collections:
             fields:
               - { name: bukuMurid, label: Buku Murid per kelas, widget: number, value_type: int }
               - { name: bukuGuru, label: Buku Guru per elemen, widget: number, value_type: int }
-              - { name: ppt, label: PPT per bab, widget: number, value_type: int }
-              - { name: lkm, label: LKM/LKPD per bab, widget: number, value_type: int }
-              - { name: modul, label: Modul Ajar per bab, widget: number, value_type: int }
               - { name: worksheet, label: Worksheet per kelas, widget: number, value_type: int }
           - name: worksheet
             label: Worksheet per kelas
@@ -263,6 +260,7 @@ collections:
                   - { name: keterangan, label: Keterangan, widget: string, required: false }
                   - { name: sampul, label: Sampul (alamat gambar), widget: string, required: false }
                   - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
+              - { name: tampilBukuGuru, label: Tampilkan Buku Guru di Toko, widget: boolean, default: true, required: false }
               - name: bukuGuru
                 label: Buku Guru
                 label_singular: buku guru
@@ -273,7 +271,7 @@ collections:
                   - { name: elemen, label: Elemen, widget: string }
                   - { name: tautan, label: Tautan bayar UTAS, widget: string, required: false }
               - name: bab
-                label: Per bab (PPT, LKM, Modul Ajar)
+                label: Isi paket per bab (tidak dijual satuan)
                 label_singular: bab
                 widget: list
                 collapsed: true
@@ -284,15 +282,11 @@ collections:
                   - { name: judul, label: Judul bab, widget: string }
                   - { name: karya, label: ID karya terkait, widget: list, required: false, field: { name: id, label: ID karya, widget: string } }
                   - name: jenis
-                    label: Yang dijual
+                    label: Berkas yang ada
                     widget: select
                     multiple: true
                     options: [PPT, LKM/LKPD, Modul Ajar]
                     default: [PPT, LKM/LKPD, Modul Ajar]
-                  - { name: tautanPpt, label: Tautan bayar PPT, widget: string, required: false }
-                  - { name: tautanLkm, label: Tautan bayar LKM/LKPD, widget: string, required: false }
-                  - { name: tautanModul, label: Tautan bayar Modul Ajar, widget: string, required: false }
-              - { name: pengantarBab, label: Pengantar bagian per bab, widget: text, required: false }
               - name: bundel
                 label: Bundel LKPD gim dan MPI
                 label_singular: bundel
