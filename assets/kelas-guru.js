@@ -139,6 +139,32 @@
         (k.saran ? '<div class="k-saran"><h3>Bahas di awal pertemuan berikutnya</h3><p><b>Kekeliruan yang umum di bagian ini:</b> ' + esc(kecil1(k.keliru[H[0].i])) + ".</p><p>" + esc(k.saran[H[0].i]) + "</p></div>" : '<p class="kecil">Tanyakan pada murid langkah mana yang membuat mereka ragu di bagian ini.</p>') + "</section>" : "") + tesKelas() +
       '<section class="k-seksi"><h2>Pindahkan ke daftar nilai</h2><p class="kecil">Berkas Excel berisi hasil semua tugas di kelas ini. Karena memuat hasil belajar murid, simpan dan bagikan seperlunya.</p><div><button type="button" class="tombol tombol-garis" data-a="excel">Unduh Excel</button></div></section>';
   }
+  /* ---------- TKA Bisa!: nilai simulasi dan topik yang masih keliru, selalu per murid ---------- */
+  var TOPIK_TKA = {"b1": "Bilangan Real dan Estimasi", "b2": "Faktorisasi Prima, FPB, dan KPK", "b3": "Rasio, Skala, dan Laju", "b4": "Perbandingan Senilai dan Berbalik Nilai", "a1": "Bentuk Aljabar", "a2": "Persamaan dan Pertidaksamaan Linear", "a3": "Sistem Persamaan Linear Dua Variabel", "a4": "Relasi dan Fungsi", "a5": "Barisan dan Deret", "g1": "Hubungan Antarsudut", "g2": "Teorema Pythagoras", "g3": "Kekongruenan dan Kesebangunan", "g4": "Jaring-jaring Bangun Ruang", "g5": "Transformasi Geometri", "g6": "Keliling, Luas, dan Volume", "d1": "Penyajian Data", "d2": "Pemusatan dan Penyebaran Data", "d3": "Peluang"};
+  function angkaTka(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
+  function topikTka(x) { var o = {}; Object.keys(x.p).forEach(function (i) { x.p[i].e.forEach(function (t) { o[t] = 1; }); }); return Object.keys(TOPIK_TKA).filter(function (t) { return o[t]; }); }
+  function barisTka() { return C.murid.filter(function (m) { return !m.anggota; }).map(function (m) { var x = C.tka.find(function (y) { return y.murid === m.id; }); return x && { m: m, m_: x.m, p: x.p, ulang: topikTka(x), latih: Object.keys(x.m).filter(function (t) { return x.m[t].l !== undefined; }) }; }).filter(Boolean); }
+  function tka() {
+    var B = barisTka();
+    if (!B.length) return '<div class="k-kosong"><h3>Belum ada murid di TKA Bisa!</h3><p>Minta murid membuka rumatika.id/tka/smp, menekan <b>Masuk</b>, lalu mengisi kode ' + esc(C.kelas.kode) + ', nomor absen, dan PIN. Nilainya muncul di sini.</p><a class="tombol tombol-utama" href="/tka/smp/" target="_blank" rel="noopener">Lihat TKA Bisa!</a></div>';
+    var N = [], hit = {}, uji = B.filter(function (b) { return Object.keys(b.p).length; });
+    uji.forEach(function (b) { Object.keys(b.p).forEach(function (i) { N.push(b.p[i].n); }); b.ulang.forEach(function (t) { hit[t] = (hit[t] || 0) + 1; }); });
+    var H = Object.keys(hit).sort(function (a, b) { return hit[b] - hit[a]; }).slice(0, 5);
+    return '<div class="k-angka"><div><b>' + B.length + "</b><span>murid memakai TKA Bisa!</span></div><div><b>" + uji.length + "</b><span>murid sudah menyelesaikan simulasi</span></div><div><b>" + (N.length ? angkaTka(N.reduce(function (a, b) { return a + b; }, 0) / N.length) : "–") + "</b><span>rata-rata nilai simulasi</span></div></div>" +
+      '<div class="k-peta k-peta-tka" style="--n:5"><div class="k-r k-kepala"><b class="kecil">Absen</b>' + [1, 2, 3, 4, 5].map(function (i) { return "<i>Paket " + i + "</i>"; }).join("") + "</div>" +
+      B.map(function (b) { return '<button type="button" class="k-r" data-a="tka:' + b.m.id + '"><b>No. ' + b.m.nomor + "</b>" + [0, 1, 2, 3, 4].map(function (i) { var x = b.p[i]; return x ? '<i class="' + (x.n < 50 ? "k-sulit" : "k-ok") + '">' + Math.round(x.n) + "</i>" : '<i aria-label="belum">–</i>'; }).join("") + "</button>"; }).join("") +
+      '<div class="k-ket"><span style="--w:#A9C1F8">50 ke atas</span><span style="--w:#FFD240">di bawah 50</span><span style="--w:var(--garis)">– belum</span></div></div>' +
+      '<p class="kecil" style="margin-top:8px">Angka adalah nilai terakhir tiap paket, dibulatkan. Ketuk satu baris untuk melihat topik yang perlu diulang murid itu.</p>' +
+      (H.length ? '<section class="k-seksi"><h2>Topik yang paling banyak keliru</h2><div class="k-batang" style="--w:#FFD240">' + H.map(function (t) { return '<div><div class="k-jd"><span>' + TOPIK_TKA[t] + "</span><b>" + hit[t] + " dari " + uji.length + ' murid</b></div><div class="k-g"><u style="width:' + hit[t] / uji.length * 100 + '%"></u></div></div>'; }).join("") + "</div></section>" : "");
+  }
+  function rinciTka(id) {
+    var b = barisTka().find(function (x) { return x.m.id === id; });
+    if (!b) return;
+    var P = Object.keys(b.p);
+    RK.dialog("<h2>Nomor absen " + b.m.nomor + "</h2>" + (P.length ? "<p>" + P.map(function (i) { return "Paket " + (+i + 1) + ": <b>" + angkaTka(b.p[i].n) + "</b>" + (b.p[i].b > b.p[i].n ? " (terbaik " + angkaTka(b.p[i].b) + ")" : ""); }).join("<br>") + "</p>" : "<p>Belum menyelesaikan simulasi.</p>") +
+      (b.ulang.length ? "<h3>Topik yang masih keliru</h3><p>" + b.ulang.map(function (t) { return TOPIK_TKA[t]; }).join("<br>") + "</p>" : "") +
+      "<h3>Latihan topik</h3><p>" + (b.latih.length ? b.latih.map(function (t) { return TOPIK_TKA[t] + ": " + b.m_[t].l + "/5"; }).join("<br>") : "Belum ada latihan yang diselesaikan.") + '</p><button type="button" class="tombol tombol-garis" data-tutup>Tutup</button>');
+  }
   function tesKelas() {
     var t = C.tugas.find(function (x) { return x.karya === lihat; });
     if (!t || !t.tes) return "";
@@ -223,8 +249,8 @@
     akar.innerHTML = (C ? '<div class="k-papan"><div class="k-atas"><select class="k-pilih" id="pk" aria-label="Pilih kelas">' + daftar.map(function (k) { return '<option value="' + k.id + '"' + (k.id === aktif ? " selected" : "") + ">" + esc(k.nama) + "</option>"; }).join("") + '</select><button type="button" class="tombol tombol-garis" data-a="baru">Buat kelas</button></div>' +
       '<div><p>Kode masuk murid di rumatika.id/kelas</p><p class="k-kode">' + esc(C.kelas.kode) + '</p></div><div class="k-baris"><button type="button" class="tombol k-kuning" data-a="layar">Tampilkan di layar kelas</button><button type="button" class="tombol tombol-garis" data-a="salin">Salin undangan</button><button type="button" class="tombol tombol-garis" data-a="jeda" aria-pressed="' + !!C.kelas.jeda + '">' + (C.kelas.jeda ? "Lanjutkan permainan" : "Jeda semua gawai") + "</button></div>" + (C.kelas.jeda ? "<p><b>Permainan sedang dijeda.</b> Layar murid meminta mereka meletakkan gawai.</p>" : "") + "</div>"
       : '<div class="k-papan"><h1>Selamat datang, ' + esc(G.nama) + '</h1><p>Mulai dengan membuat kelas pertama. Kodenya langsung bisa dibagikan ke murid.</p><div><button type="button" class="tombol k-kuning" data-a="baru">Buat kelas pertama</button></div></div>') +
-      '<div class="k-tab" role="tablist">' + (C ? [["pantau", "Pantau"], ["tugas", "Tugas"], ["balon", "Pembuka"], ["murid", kel() ? "Kelompok" : "Murid"], ["akun", "Akun"]] : [["pantau", "Mulai"], ["akun", "Akun"]]).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="tab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
-      '<div role="tabpanel">' + (tab === "akun" ? akun() : !C ? '<ol class="k-tumpuk" style="padding-left:1.2em;margin:0"><li>Buat kelas dan ambil kodenya.</li><li>Pilih gim atau MPI sebagai tugas.</li><li>Bagi kelompok, atau biarkan murid masuk dengan nomor absen masing-masing.</li><li>Pantau hasilnya di sini.</li></ol>' : tab === "tugas" ? tugas() : tab === "murid" ? murid() : tab === "balon" ? '<div id="balon"></div>' : pantau()) + "</div>";
+      '<div class="k-tab" role="tablist">' + (C ? [["pantau", "Pantau"], ["tugas", "Tugas"], ["balon", "Pembuka"], ["tka", "TKA"], ["murid", kel() ? "Kelompok" : "Murid"], ["akun", "Akun"]] : [["pantau", "Mulai"], ["akun", "Akun"]]).map(function (x) { return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" data-a="tab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div role="tabpanel">' + (tab === "akun" ? akun() : !C ? '<ol class="k-tumpuk" style="padding-left:1.2em;margin:0"><li>Buat kelas dan ambil kodenya.</li><li>Pilih gim atau MPI sebagai tugas.</li><li>Bagi kelompok, atau biarkan murid masuk dengan nomor absen masing-masing.</li><li>Pantau hasilnya di sini.</li></ol>' : tab === "tugas" ? tugas() : tab === "murid" ? murid() : tab === "tka" ? tka() : tab === "balon" ? '<div id="balon"></div>' : pantau()) + "</div>";
     if ($("#balon")) RBALON.tab($("#balon"), { kelas: C.kelas, jenjang: G.jenjang, kelompok: function () { return C ? C.murid.filter(function (m) { return m.anggota; }).length : 0; }, segar: function () { if (C && G) muatKelas().catch(galat); } });
   }
 
@@ -235,6 +261,7 @@
     tab: function (x) { tab = x; gambar(); if (x !== "akun" && x !== "balon" && C) muatKelas().catch(galat); },
     pantaukan: function (x) { lihat = x; tab = "pantau"; gambar(); scrollTo(0, 0); },
     salin: function () { RK.salin("Masuk " + C.kelas.nama + " di https://rumatika.id/kelas/#" + C.kelas.kode + " dengan kode " + C.kelas.kode + (kel() ? " dan pilih kelompokmu." : " dan nomor absenmu."), "Undangan tersalin. Tempel di grup kelas."); },
+    tka: rinciTka,
     excel: function () { muatKelas().then(function () { if (C) unduhExcel(); }).catch(galat); },
     layar: function () {
       var q = qrcode(0, "M"); q.addData("https://rumatika.id/kelas/#" + C.kelas.kode); q.make();

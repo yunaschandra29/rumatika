@@ -502,3 +502,6 @@ button.k-r:hover { background: var(--biru-muda); }
 /* Balap Kelas: jenjang dan materi berdampingan */
 .b-materi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: .6em; }
 .b-materi select { width: 100%; }
+
+/* tab TKA di halaman guru: lima kolom paket */
+.k-peta-tka .k-kepala i { font-size: .78rem; white-space: nowrap; }

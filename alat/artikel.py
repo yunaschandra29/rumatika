@@ -159,7 +159,7 @@ def ikon_situs(p):
             '<link rel="manifest" href="/manifest.webmanifest">\n'
             '<meta name="theme-color" content="#2554D6">\n')
 
-MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("Kelas", "kelas/"), ("Teras Trik", "#teras-trik"),
+MENU = [("Beranda", "#beranda"), ("Semua Karya", "#semua-karya"), ("TKA Bisa!", "tka/smp/"), ("Kelas", "kelas/"), ("Teras Trik", "#teras-trik"),
         ("Pojok Baca", "artikel/"), ("Toko", "toko/"), ("Panduan Guru", "#panduan-guru"), ("Tentang", "#tentang"), ("Kontak", "#kontak")]
 
 
@@ -726,6 +726,7 @@ def main():
     url += [(f"{SITUS}/artikel/{a['slug']}/", a.get("diperbarui") or a["tgl"].isoformat()) for a in semua]
     url += [(f"{SITUS}/fase/{f['kode'].lower()}/", None) for f in katalog["fase"]]
     url += [(u, None) for u in alamat_toko]
+    url += [(f"{SITUS}/tka/smp/", None)]
     url += [(f"{SITUS}/k/{k['id']}/", None) for k in katalog["karya"]]
     (AKAR / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
