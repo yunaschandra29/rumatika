@@ -209,7 +209,7 @@ kbd {
   .menu a { padding: 7px 11px; }
 }
 /* sepuluh menu muat dalam satu baris */
-@media (min-width: 821px) and (max-width: 1360px) { .menu { gap: 0; } .menu a { padding-inline: 9px; font-size: .92rem; } }
+@media (min-width: 821px) { .menu { gap: 0; } .menu a { padding-inline: 9px; font-size: .92rem; } }
 
 /* ---------- hero + denah ---------- */
 .hero, .kepala-halaman {
