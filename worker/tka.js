@@ -50,7 +50,7 @@ export function saring(d) {
   }
   if (d.u && Number.isInteger(d.u.p) && d.u.p >= 0 && d.u.p <= 4) {
     const u = d.u, no = (v) => Number.isInteger(v) && v >= 0 && v < 30;
-    h.u = { p: u.p, i: jam(u.i), t: jam(u.t), q: no(u.q) ? u.q : 0, s: angka(u.s, 4500), r: [...new Set(Array.isArray(u.r) ? u.r : [])].filter(no), a: jawaban(u.a) };
+    h.u = { p: u.p, i: jam(u.i), t: jam(u.t), q: no(u.q) ? u.q : 0, s: angka(u.s, 4500), ...(angka(u.d, Date.now() + 4560000) ? { d: Math.floor(u.d) } : {}), r: [...new Set(Array.isArray(u.r) ? u.r : [])].filter(no), a: jawaban(u.a) };
   }
   return h;
 }

@@ -17,6 +17,21 @@ const benar=(s,a)=>{if(!lengkap(s,a))return false;if(s.j=='P')return a===s.k[0];
 const kat=n=>n>=95?'Istimewa':n>=76.66?'Baik':n>=50?'Memadai':'Kurang';
 let jam_=null,jw=null; // pewaktu dan jawaban latihan
 
+// Waktu ujian berjalan terus sejak Mulai (D.u.d = batas akhir), juga saat halaman ditutup. Saat habis, jawaban yang ada langsung dinilai.
+const sisa=u=>{if(!u.d)u.d=Date.now()+u.s*1000;return u.s=Math.min(WAKTU,Math.max(0,(u.d-Date.now())/1000))}; // tanpa d: ujian dari versi lama, lanjut dengan sisa waktunya
+const nilaiUjian=()=>{const U=D.u,S=PAKET[U.p],s=sisa(U),b=S.filter((x,i)=>benar(x,U.a[i])).length,n=b/30*100,h=D.p[U.p];D.p[U.p]={n,b:Math.max(n,h?h.b:0),a:U.a,w:WAKTU-s,i:U.i||0,t:Date.now(),e:[...new Set(S.filter((x,i)=>!benar(x,U.a[i])).map(x=>x.t))]};D.u=null;simpan(300);if(S.some((x,i)=>!kosong(x,U.a[i])))catat('selesai',{paket:U.p,benar:b});return U.p};
+// Dijalankan tiap detik di luar halaman ujian
+function cekWaktu(){
+  const U=D.u;if(!U||document.body.classList.contains('uj'))return;
+  if(sisa(U)>0){const e=$('#sisa');if(e)e.textContent=jam(U.s);return}
+  if(dl.open)return;
+  const ada=PAKET[U.p].some((x,i)=>!kosong(x,U.a[i])),p=U.p;
+  if(ada)nilaiUjian();else{D.u=null;simpan(300)} // belum menjawab apa pun: tidak direkam sebagai nilai 0
+  if(/^(#(beranda|simulasi)?)?$/.test(location.hash))rute();
+  if(ada)tanya(`Waktu Paket ${p+1} habis`,`Jawabanmu dinilai otomatis. Nilaimu <b>${rp(D.p[p].n)}</b>.`,'Lihat hasil',()=>{location.hash='hasil-'+(p+1)},'Tutup');
+  else tanya(`Waktu Paket ${p+1} habis`,'Belum ada soal yang dijawab, jadi tidak ada nilai yang direkam.','Ke simulasi',()=>{location.hash='simulasi'},'Tutup');
+}
+
 function soal(s,a,kunci){ // kunci=true: tampilkan hasil
   const m=kunci?'disabled':'';let o;
   if(s.j=='K')o=`<table class="ks"><tr><th scope="col">Pernyataan</th><th scope="col">Benar</th><th scope="col">Salah</th></tr>${s.o.map((t,i)=>`<tr role="radiogroup" aria-label="Pernyataan ${i+1}"><td>${mk(t)}</td>${[1,0].map(v=>{const p=a&&a[i]===v,c=kunci?(s.k[i]==v?'be':p?'sa':''):'';return`<td><button id="o${i}${v}" data-i="${i}" data-v="${v}" role="radio" aria-checked="${!!p}" aria-label="${v?'Benar':'Salah'}" class="${c}" ${m}>${p?(kunci?(s.k[i]==v?'✓':'✗'):'✓'):v?'B':'S'}</button></td>`}).join('')}</tr>`).join('')}</table>`;
@@ -61,22 +76,24 @@ topik(t){
   isi();
 },
 simulasi(){
-  app.innerHTML=`<div class="w s" style="padding-top:28px"><h1>Simulasi</h1><p style="margin-top:12px">Setiap paket berisi 30 soal untuk 75 menit: 16 pilihan ganda, 7 soal dengan jawaban lebih dari satu, dan 7 soal Benar atau Salah. Susunan topiknya mengikuti simulasi resmi Pusmendik 2026. Soalnya baru, bukan salinan.</p><div class="pk">${PAKET.map((p,i)=>{const h=D.p[i],r=D.u&&D.u.p==i;return`<div><div><h2>Paket ${i+1}</h2><p class="m">${r?'Sedang dikerjakan, sisa '+jam(D.u.s):h?`Nilai terakhir ${rp(h.n)}, terbaik ${rp(h.b)}`:'Belum dikerjakan'}</p></div><div class="br">${h&&!r?`<a class="t" href="#hasil-${i+1}">Pembahasan</a>`:''}<button class="t u" data-p="${i}">${r?'Lanjutkan':h?'Ulangi':'Mulai'}</button></div></div>`}).join('')}</div><p class="m" style="margin-top:18px">Waktu berhenti saat kamu keluar dari halaman ujian dan berjalan lagi saat kamu melanjutkan. Saat TKA sebenarnya, waktu terus berjalan.</p></div>`;
+  app.innerHTML=`<div class="w s" style="padding-top:28px"><h1>Simulasi</h1><p style="margin-top:12px">Setiap paket berisi 30 soal untuk 75 menit: 16 pilihan ganda, 7 soal dengan jawaban lebih dari satu, dan 7 soal Benar atau Salah. Susunan topiknya mengikuti simulasi resmi Pusmendik 2026. Soalnya baru, bukan salinan.</p><div class="pk">${PAKET.map((p,i)=>{const h=D.p[i],r=D.u&&D.u.p==i;return`<div><div><h2>Paket ${i+1}</h2><p class="m">${r?'Sedang dikerjakan, sisa <b id="sisa">'+jam(sisa(D.u))+'</b>':h?`Nilai terakhir ${rp(h.n)}, terbaik ${rp(h.b)}`:'Belum dikerjakan'}</p></div><div class="br">${h&&!r?`<a class="t" href="#hasil-${i+1}">Pembahasan</a>`:''}<button class="t u" data-p="${i}">${r?'Lanjutkan':h?'Ulangi':'Mulai'}</button></div></div>`}).join('')}</div><p class="m" style="margin-top:18px">Waktu berjalan terus sejak kamu menekan Mulai, juga saat kamu keluar dari halaman ujian. Saat waktu habis, jawabanmu dinilai otomatis dan nilainya tersimpan.</p></div>`;
   app.onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const i=+b.dataset.p;
     if(D.u&&D.u.p==i)return location.hash='ujian';
-    const mulai=()=>{D.u={p:i,a:Array(30).fill(null),r:[],q:0,s:WAKTU,i:Date.now(),t:Date.now()};simpan(300);catat('mulai',{paket:i});location.hash='ujian'};
-    if(D.u)tanya(`Paket ${D.u.p+1} belum selesai`,`Memulai Paket ${i+1} akan menghapus jawaban Paket ${D.u.p+1}.`,`Mulai Paket ${i+1}`,mulai);else mulai()};
+    const mulai=()=>{D.u={p:i,a:Array(30).fill(null),r:[],q:0,s:WAKTU,d:Date.now()+WAKTU*1000,i:Date.now(),t:Date.now()};simpan(300);catat('mulai',{paket:i});location.hash='ujian'};
+    const a='Waktunya 75 menit dan berjalan terus, juga saat kamu keluar dari halaman ini. Saat waktu habis, jawabanmu dinilai otomatis.';
+    if(D.u)tanya(`Paket ${D.u.p+1} belum selesai`,`Memulai Paket ${i+1} akan menghapus jawaban Paket ${D.u.p+1}. ${a}`,`Mulai Paket ${i+1}`,mulai);else tanya(`Mulai Paket ${i+1}?`,a,'Mulai',mulai)};
 },
 ujian(){
   if(!D.u)return location.replace('#simulasi');
-  const U=D.u,S=PAKET[U.p];document.body.classList.add('uj');let lalu=Date.now(),t5=0;
+  const U=D.u,S=PAKET[U.p];if(sisa(U)<=0)return location.replace('#simulasi'); // dinilai oleh cekWaktu
+  document.body.classList.add('uj');let t5=0;
   app.innerHTML=`<div class="ub"><div class="w"><button data-x>Keluar</button><strong>Paket ${U.p+1}</strong><time id="wk" role="timer"></time><button class="ds" data-d>Nomor</button></div></div><div class="w uk"><section><h1 id="no" style="font-size:22px;margin-bottom:12px"></h1><div id="so"></div><div class="nv"><button class="t" data-g="-1">Sebelumnya</button><button class="t" data-r></button><button class="t u" data-g="1"></button></div></section><aside><h2 style="margin:0;font-size:20px">Nomor soal</h2><div id="pe"></div></aside></div>`;
   const peta=()=>`<div class="pt">${S.map((s,i)=>`<button data-k="${i}" class="${U.r.includes(i)?'r':kosong(s,U.a[i])?'':'i'}" ${i==U.q?'aria-current="true"':''} aria-label="Soal ${i+1}${U.r.includes(i)?', ragu-ragu':kosong(s,U.a[i])?', belum dijawab':', sudah dijawab'}">${i+1}</button>`).join('')}</div><p class="m">Biru sudah dijawab, kuning ragu-ragu.</p><button class="t u" data-f style="width:100%">Selesai ujian</button>`;
   const isi=()=>{const s=S[U.q];$('#no').textContent=`Soal ${U.q+1} dari 30`;$('#so').innerHTML=soal(s,U.a[U.q]);$('#pe').innerHTML=peta();$('[data-g="-1"]').disabled=!U.q;$('[data-g="1"]').textContent=U.q<29?'Berikutnya':'Selesai';const r=$('[data-r]'),y=U.r.includes(U.q);r.textContent=y?'Hapus ragu':'Ragu-ragu';r.classList.toggle('k',y);U.t=Date.now();simpan()};
   const ke=i=>{U.q=i;isi();scrollTo(0,0);fokus()};
-  const akhir=()=>{clearInterval(jam_);const b=S.filter((s,i)=>benar(s,U.a[i])).length,n=b/30*100,h=D.p[U.p];D.p[U.p]={n,b:Math.max(n,h?h.b:0),a:U.a,w:WAKTU-U.s,i:U.i||0,t:Date.now(),e:[...new Set(S.filter((s,i)=>!benar(s,U.a[i])).map(s=>s.t))]};const p=U.p;D.u=null;simpan(300);if(S.some((s,i)=>!kosong(s,U.a[i])))catat('selesai',{paket:p,benar:b});if(dl.open)dl.close();location.replace('#hasil-'+(p+1))};
+  const akhir=()=>{clearInterval(jam_);if(D.u!==U)return;const p=nilaiUjian();if(dl.open)dl.close();location.replace('#hasil-'+(p+1))};
   const selesai=()=>{const k=S.filter((s,i)=>!lengkap(s,U.a[i])).length;tanya('Selesaikan ujian?',k?`Masih ada ${k} soal yang belum dijawab lengkap.`:'Semua soal sudah dijawab.','Selesai',akhir)};
-  const klik=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  const klik=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(sisa(U)<=0)return akhir();const d=b.dataset;
     if('i'in d){U.a[U.q]=pilih(S[U.q],U.a[U.q],b);if(Array.isArray(U.a[U.q])&&!U.a[U.q].length)U.a[U.q]=null;const id=b.id;isi();$('#'+id).focus({preventScroll:true})}
     else if('g'in d){const i=U.q+ +d.g;i>29?selesai():ke(i)}
     else if('r'in d){U.r=U.r.includes(U.q)?U.r.filter(x=>x!=U.q):[...U.r,U.q];isi()}
@@ -86,14 +103,14 @@ ujian(){
     else if('d'in d){dl.innerHTML='<h2 style="margin:0">Nomor soal</h2>'+peta()+'<button class="t" data-tutup style="width:100%;margin-top:8px">Tutup</button>';dl.onclick=klik;dl.showModal()}
     else if('tutup'in d)dl.close()};
   app.onclick=klik;
-  const detik=()=>{const n=Date.now();U.s-=(n-lalu)/1000;lalu=n;const w=$('#wk');if(!w)return;w.textContent=jam(U.s);w.classList.toggle('h',U.s<300);if(++t5%5==0){U.t=Date.now();simpan()}if(U.s<=0){U.s=0;akhir()}};
+  const detik=()=>{sisa(U);const w=$('#wk');if(!w)return;w.textContent=jam(U.s);w.classList.toggle('h',U.s<300);if(++t5%5==0){U.t=Date.now();simpan()}if(U.s<=0)akhir()};
   isi();detik();jam_=setInterval(detik,1000);
 },
 hasil(i){
   const h=D.p[i];if(!h)return location.replace('#simulasi');const S=PAKET[i],B=S.map((s,q)=>benar(s,h.a[q])),b=B.filter(Boolean).length;let q=null;
   const E=Object.entries(ELEMEN).map(([e,n])=>{const x=S.map((s,k)=>s.t[0]==e?B[k]:null).filter(v=>v!==null);return[n,x.filter(Boolean).length,x.length]});
   const U=[...new Set(S.filter((s,k)=>!B[k]).map(s=>s.t))];
-  app.innerHTML=`<section class="ha"><div class="w"><strong>${rp(h.n)}</strong><div><h1>Hasil Paket ${i+1}: ${kat(h.n)}</h1><p>${b} dari 30 soal benar dalam ${jam(h.w)}. Rerata nasional Matematika SMP 2026: 40,34.</p></div></div></section><div class="w s"><h2>Hasil tiap elemen</h2>${E.map(x=>`<div class="el"><span>${x[0]}</span><div class="bar" aria-hidden="true"><i style="width:${x[1]/x[2]*100}%"></i></div><b>${x[1]}/${x[2]}</b></div>`).join('')}${U.length?`<h2>Topik yang perlu diulang</h2><div class="br">${U.map(t=>`<a class="t" href="#materi-${t}">${MATERI[t].t}</a>`).join('')}</div>`:''}<h2>Pembahasan</h2><p class="m">Pilih nomor. Hijau benar, merah belum tepat.</p><div class="pt" style="grid-template-columns:repeat(auto-fill,minmax(44px,1fr))">${S.map((s,k)=>`<button data-k="${k}" class="${B[k]?'be':'sa'}" aria-label="Soal ${k+1}, ${B[k]?'benar':'belum tepat'}">${k+1}</button>`).join('')}</div><div id="ps"></div><p class="m" style="margin-top:28px">Nilai = soal benar : 30 × 100. Soal dengan jawaban lebih dari satu dan soal Benar atau Salah dihitung benar jika semua bagiannya tepat. Kategori memakai ambang yang diberitakan untuk TKA 2026: Memadai mulai 50, Baik mulai 76,67, Istimewa mulai 95. Penilaian resmi bisa berbeda.</p><a class="t" href="#simulasi">Kembali ke simulasi</a></div>`;
+  app.innerHTML=`<section class="ha"><div class="w"><strong>${rp(h.n)}</strong><div><h1>Hasil Paket ${i+1}: ${kat(h.n)}</h1><p>${h.w>=WAKTU?'Waktu habis, jawabanmu dinilai otomatis. ':''}${b} dari 30 soal benar dalam ${jam(h.w)}. Rerata nasional Matematika SMP 2026: 40,34.</p></div></div></section><div class="w s"><h2>Hasil tiap elemen</h2>${E.map(x=>`<div class="el"><span>${x[0]}</span><div class="bar" aria-hidden="true"><i style="width:${x[1]/x[2]*100}%"></i></div><b>${x[1]}/${x[2]}</b></div>`).join('')}${U.length?`<h2>Topik yang perlu diulang</h2><div class="br">${U.map(t=>`<a class="t" href="#materi-${t}">${MATERI[t].t}</a>`).join('')}</div>`:''}<h2>Pembahasan</h2><p class="m">Pilih nomor. Hijau benar, merah belum tepat.</p><div class="pt" style="grid-template-columns:repeat(auto-fill,minmax(44px,1fr))">${S.map((s,k)=>`<button data-k="${k}" class="${B[k]?'be':'sa'}" aria-label="Soal ${k+1}, ${B[k]?'benar':'belum tepat'}">${k+1}</button>`).join('')}</div><div id="ps"></div><p class="m" style="margin-top:28px">Nilai = soal benar : 30 × 100. Soal dengan jawaban lebih dari satu dan soal Benar atau Salah dihitung benar jika semua bagiannya tepat. Kategori memakai ambang yang diberitakan untuk TKA 2026: Memadai mulai 50, Baik mulai 76,67, Istimewa mulai 95. Penilaian resmi bisa berbeda.</p><a class="t" href="#simulasi">Kembali ke simulasi</a></div>`;
   const buka=k=>{q=k;app.querySelectorAll('.pt button').forEach((b,j)=>j==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));const s=S[k];$('#ps').innerHTML=`<h3 style="margin:20px 0 10px">Soal ${k+1} <span class="m">${MATERI[s.t].t}, Level ${s.l}</span></h3>${soal(s,h.a[k]===null?undefined:h.a[k],true)}${bahas(s,h.a[k])}<div class="br"><a class="t" href="#materi-${s.t}">Pelajari topiknya</a>${k<29?`<button class="t u" data-k="${k+1}">Soal berikutnya</button>`:''}</div>`};
   buka(Math.max(0,B.indexOf(false)));
   app.onclick=e=>{const b=e.target.closest('[data-k]');if(b){buka(+b.dataset.k);if(!b.closest('.pt'))$('#ps').scrollIntoView()}};
@@ -151,5 +168,5 @@ function pasang(d){
 }
 addEventListener('hashchange',rute);addEventListener('pagehide',()=>simpan());
 if(sekali('rumatika:tka:buka')){let baru=false;try{baru=!localStorage.getItem('rumatika:tka:pernah');localStorage.setItem('rumatika:tka:pernah','1')}catch(e){}catat('buka',{baru})}
-AKUN.init(()=>D,pasang,kabarAkun);rute();
+AKUN.init(()=>D,pasang,kabarAkun);rute();cekWaktu();setInterval(cekWaktu,1000);
 }
