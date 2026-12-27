@@ -201,6 +201,6 @@ window.RBACA = (function () {
     "misteri-transaksi": function (d) { return urut(8, function (i) { var r = ((d.S || {}).rekam || [])[i]; if (!r) return null; var k = (r.pola || 0) + (r.baris || 0) + (r.nilai || 0) + (r.pelaku || 0); return selesai({ keliru: k, bintang: bintangKeliru(k, 3) }); }); },
     "brankas-menara-pola": function (d) { return urut(5, function (i) { var r = ((d.S || {}).rekam || [])[i]; return r ? selesai({ keliru: r.coba || 0, bintang: r.coba ? (r.coba <= 2 ? 2 : 1) : 3 }) : null; }); },
     "warisan-cicilan": function (s) { return [["m", 7], ["e", 5], ["e2", 4], ["e3", 5]].map(function (x) { var n = (s[x[0]] || []).length; return sederhana(n >= x[1], n); }); },
-    "bendahara-baru": peta(7, function (s, i) { if (i < 5) { var e = (s.e0 || [])[i]; return e && sederhana(e.done, true, e.sc >= 2 ? 3 : e.sc >= 1 ? 2 : 1); } var d = ((s.ep || {})[i - 4] || {}).done || {}, n = Object.keys(d).filter(function (k) { return d[k]; }).length; return sederhana(n >= (i === 5 ? 5 : 4), n); })
+    "bendahara-baru": peta(8, function (s, i) { if (i < 5 || i === 7) { var e = (s.e0 || [])[i === 7 ? 5 : i]; return e && sederhana(e.done, true, e.sc >= 2 ? 3 : e.sc >= 1 ? 2 : 1); } var d = ((s.ep || {})[i - 4] || {}).done || {}, n = Object.keys(d).filter(function (k) { return d[k]; }).length; return sederhana(n >= (i === 5 ? 5 : 4), n); })
   };
 })();

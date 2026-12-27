@@ -318,7 +318,7 @@ const GAME={judul:'Bendahara Baru',sub:'Gim Novel Visual · Aritmetika Sosial',k
 const NM={laras:'Bu Laras',darto:'Pak Darto',dion:'Dion',nisa:'Nisa',nar:''};
 const TOK=[{t:'Tokoh 1',d:'Putra · ramah, rambut rapi'},{t:'Tokoh 2',d:'Putra · berkacamata, teliti'},{t:'Tokoh 3',d:'Putri · ceria'},{t:'Tokoh 4',d:'Putri · berkacamata, kalem'}];
 const RJL={kas:'Kas',kep:'Kepercayaan',ama:'Amanah',lit:'Literasi'};
-const RJD={kas:'Hasil usaha koperasi',kep:'Kepercayaan teman, guru, dan pemasok (peduli dan kerja sama)',ama:'Kejujuran dan kedisiplinan mencatat',lit:'Ketepatan menghitung di Episode 0'};
+const RJD={kas:'Hasil usaha koperasi',kep:'Kepercayaan teman, guru, dan pemasok (peduli dan kerja sama)',ama:'Kejujuran dan kedisiplinan mencatat',lit:'Ketepatan menghitung dan menaksir di Episode 0'};
 
 const TP=[
  ['TP-AS.1','Menentukan harga beli, harga jual, untung, rugi, dan impas dalam kegiatan jual beli.'],
@@ -326,7 +326,8 @@ const TP=[
  ['TP-AS.3','Menghitung besar diskon dan harga setelah diskon, termasuk diskon bertingkat.'],
  ['TP-AS.4','Menentukan bruto, neto, dan tara dalam konteks perdagangan.'],
  ['TP-AS.5','Menghitung bunga tunggal dan pajak dalam pengelolaan uang sederhana.'],
- ['TP-AS.6','Mengambil keputusan keuangan yang bertanggung jawab berdasarkan hasil perhitungan.']
+ ['TP-AS.6','Mengambil keputusan keuangan yang bertanggung jawab berdasarkan hasil perhitungan.'],
+ ['TP-AS.7','Menaksir hasil perhitungan uang dengan pembulatan, lalu memakainya untuk menyiapkan uang dan memeriksa kewajaran hasil.']
 ];
 
 /* ---------- Soal "Coba hitung" Episode 0 ---------- */
@@ -350,7 +351,11 @@ const Q0=[
  {t:'isi',u:'Rp',q:'Kas koperasi Rp300.000 ditabung dengan bunga tunggal 8% per tahun. Berapa besar bunganya setelah 6 bulan?',a:12000,
   mis:[[24000,'Itu bunga satu tahun penuh. Waktunya baru 6 bulan, jadi dikali 6/12.'],[312000,'Itu saldo akhir. Yang ditanya bunganya saja.'],[324000,'Itu saldo setelah 1 tahun. Yang ditanya bunga 6 bulan.']],
   h:'Bunga = 300.000 × 8% × 6/12.',
-  ex:'Bunga setahun = 300.000 × 8% = Rp24.000. Untuk 6 bulan: 24.000 × 6/12 = Rp12.000.'}
+  ex:'Bunga setahun = 300.000 × 8% = Rp24.000. Untuk 6 bulan: 24.000 × 6/12 = Rp12.000.'},
+ {t:'isi',u:'Rp',q:'Koperasi akan membeli 29 kotak susu seharga Rp4.900 per kotak. Bulatkan banyak kotak ke puluhan terdekat dan harganya ke ribuan terdekat. Kira-kira berapa uang yang perlu disiapkan?',a:150000,
+  mis:[[142100,'Itu hasil tepatnya. Yang diminta taksiran, jadi bulatkan dulu kedua bilangannya.'],[147000,'Banyak kotak sudah kamu bulatkan. Harganya juga perlu dibulatkan ke ribuan terdekat.'],[145000,'Harganya sudah kamu bulatkan. Banyak kotaknya juga perlu dibulatkan ke puluhan terdekat.'],[100000,'29 lebih dekat ke 30 daripada ke 20.'],[120000,'4.900 lebih dekat ke 5.000 daripada ke 4.000.']],
+  h:'29 dibulatkan menjadi 30, dan Rp4.900 dibulatkan menjadi Rp5.000. Kalikan keduanya.',
+  ex:'30 × Rp5.000 = Rp150.000. Hasil tepatnya 29 × Rp4.900 = Rp142.100. Karena kedua bilangan dibulatkan ke atas, uang Rp150.000 pasti cukup.'}
 ];
 
 /* ---------- Episode 0 ---------- */
@@ -431,8 +436,30 @@ const E0=[
   ['laras','Ada juga pajak, yaitu iuran wajib. Pajak bisa ditambahkan pada harga atau dipotong dari penghasilan.','jelaskan'],
   {meja:{t:'Pajak dan Kesalahan Umum',w:1,h:'<table class="mt"><tr><td>Makan Rp50.000, pajak restoran 10%</td><td>pajak Rp5.000 → bayar <b>Rp55.000</b></td></tr></table><ul class="ml"><li>Lupa membagi 12 ketika waktunya dalam bulan.</li><li>Menjawab saldo akhir, padahal yang ditanya bunganya.</li><li>Membaca 10% sebagai 1%. Ingat, 10% = sepersepuluh.</li></ul>'}},
   ['laras','Kalau waktunya dalam bulan, jangan lupa dibagi 12.','semangat'],
-  ['laras','Soal terakhir. Kamu pasti bisa.','tanya'],
+  ['laras','Sekarang hitung bunga tabungan koperasi. Kamu pasti bisa.','tanya'],
   {q:4},
+  ['laras','Tepat waktu, tepat hitungan. Tinggal satu bekal lagi sebelum koperasi dibuka.','senang']]},
+ {t:'Taksir Dulu',sc:'koperasi',tp:'TP-AS.7',steps:[
+  {scn:'koperasi',hd:'Chapter 6 · Taksir Dulu'},
+  ['nar','Sehari sebelum koperasi dibuka, kamu dan Dion menyusun daftar belanja.'],
+  {cast:['p','dion']},
+  ['dion','Kopi Rp19.800, teh Rp30.500, gula Rp9.900. Aduh, kalkulatornya tertinggal di kelas!'],
+  ['p','Tenang. Kita belum perlu angka yang tepat, cukup perkiraannya dulu.'],
+  {cast:['p','laras']},
+  ['laras','Betul, {N}. Itu namanya menaksir: bulatkan dulu bilangannya, baru dihitung.'],
+  {solo:'laras',pose:'jelaskan'},
+  ['laras','Lihat angka di sebelah kanan tempat yang dibulatkan. Jika 5 atau lebih, bulatkan ke atas. Jika kurang dari 5, bulatkan ke bawah.','jelaskan'],
+  {meja:{t:'Contoh: Menaksir Daftar Belanja',h:'<table class="mt"><tr><td>Barang</td><td>Harga → puluh ribuan terdekat</td></tr><tr><td>Kopi</td><td>Rp19.800 → Rp20.000</td></tr><tr><td>Teh</td><td>Rp30.500 → Rp30.000</td></tr><tr><td>Gula</td><td>Rp9.900 → Rp10.000</td></tr><tr class="hl"><td>Taksiran</td><td>20.000 + 30.000 + 10.000 = <b>Rp60.000</b></td></tr><tr><td>Hasil tepat</td><td>Rp60.200, selisihnya hanya Rp200</td></tr></table>'}},
+  {cast:['p','dion']},
+  ['dion','Berarti kita bawa Rp60.000 saja, pas!'],
+  ['p','Tunggu. Hasil tepatnya Rp60.200. Kita malah kurang Rp200.'],
+  {solo:'laras',pose:'jelaskan'},
+  ['laras','Nah, itu bedanya. Kalau menyiapkan uang, bulatkan semua harga ke atas supaya pasti cukup.','jelaskan'],
+  {meja:{t:'Dua Kegunaan Taksiran',h:'<table class="mt"><tr><td>1. Menyiapkan uang<br>Bulatkan semua harga ke atas</td><td>20.000 + 40.000 + 10.000 = <b>Rp70.000</b><br>Belanja Rp60.200 pasti terbayar.</td></tr><tr class="hl"><td>2. Memeriksa hasil<br>48 roti × Rp2.450</td><td>Taksiran: 50 × 2.500 = <b>Rp125.000</b><br>Hasil tepat Rp117.600: masuk akal.</td></tr></table>'}},
+  {meja:{t:'Kesalahan yang sering terjadi',w:1,h:'<ul class="ml"><li>Kalkulator menulis 48 × 2.450 = 1.176.000 dan langsung dipercaya. Taksirannya sekitar 125.000, jadi pasti ada angka nol yang kelebihan.</li><li>Membulatkan setelah dihitung. Bulatkan <b>dulu</b>, baru hitung.</li><li>Menulis taksiran di buku kas. Buku kas harus memuat angka yang <b>tepat</b>.</li></ul>'}},
+  ['laras','Menaksir membuatmu cepat, menghitung membuatmu tepat. Bendahara perlu keduanya.','semangat'],
+  ['laras','Soal terakhir di Episode 0. Taksir dulu, ya.','tanya'],
+  {q:5},
   ['laras','Selesai! Kamu siap mengelola kas koperasi. Episode 1 sekarang terbuka.','senang']]}
 ];
 
@@ -590,7 +617,7 @@ const INTRO=[
   {l:'Belum pernah',r:[['laras','Tidak apa-apa. Kita belajar dari awal bersama.','semangat']]}]}},
  ['laras','Sekarang coba pikirkan pertanyaan ini.','tanya'],
  {ch:{k:'pemantik',q:'Sebuah toko memasang tulisan “Diskon 20% + 10%”. Apakah itu sama dengan diskon 30%?',o:[{l:'Ya, sama'},{l:'Tidak sama'},{l:'Belum tahu'}],r:[['laras','Simpan jawabanmu. Di Episode 0, kita akan membuktikannya bersama.','jelaskan']]}},
- {meja:{t:'Yang Akan Kamu Pelajari',h:'<ol class="ml"><li>Harga beli, harga jual, untung, dan rugi</li><li>Persentase untung dan rugi</li><li>Diskon, termasuk diskon bertingkat</li><li>Bruto, neto, dan tara</li><li>Bunga tunggal dan pajak</li></ol><p class="mn">Lalu kamu memakai semuanya untuk mengelola kas koperasi selama satu semester.</p>'}},
+ {meja:{t:'Yang Akan Kamu Pelajari',h:'<ol class="ml"><li>Harga beli, harga jual, untung, dan rugi</li><li>Persentase untung dan rugi</li><li>Diskon, termasuk diskon bertingkat</li><li>Bruto, neto, dan tara</li><li>Bunga tunggal dan pajak</li><li>Menaksir hasil dan menyiapkan uang</li></ol><p class="mn">Lalu kamu memakai semuanya untuk mengelola kas koperasi selama satu semester.</p>'}},
  ['laras','Sebelum mulai, kerjakan pretest singkat. Jawab sejujurnya; nilainya tidak memengaruhi cerita.','tanya']
 ];
 
@@ -712,7 +739,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function loadS(){try{const t=localStorage.getItem(KEY);if(!t)return;const o=JSON.parse(t),d=DEF();S=Object.assign(d,o);S.set=Object.assign(DEF().set,o.set||{});S.ep={1:Object.assign({dec:{},done:{}},(o.ep||{})[1]||{}),2:Object.assign({dec:{},done:{}},(o.ep||{})[2]||{})};S.pre=Object.assign(DEF().pre,o.pre||{});S.sum=Object.assign(DEF().sum,o.sum||{})}catch(e){S=DEF()}}
 
 /* ============ LOGIKA REKAM JEJAK ============ */
-function lit(){let t=0;for(let i=0;i<E0.length;i++)t+=(S.e0[i]&&S.e0[i].sc)||0;return Math.round(t/(E0.length*2)*100)}
+function lit(){let t=0;/* progres lama (sebelum ada Chapter 6) tetap dinilai dari 5 chapter */const n=S.e0[5]&&S.e0[5].done||!lama0()?E0.length:5;for(let i=0;i<n;i++)t+=(S.e0[i]&&S.e0[i].sc)||0;return Math.round(t/(n*2)*100)}
+const lama0=()=>[0,1,2,3,4].every(i=>S.e0[i]&&S.e0[i].done)&&S.ep[1]&&Object.keys(S.ep[1].dec||{}).length>0;
 const reqOk=(o,s)=>!o.req||Object.keys(o.req).every(k=>s[k]>=o.req[k]);
 function simulate(dec,litv,stop){let s={kas:50,kep:50,ama:50,lit:litv};const sn={s1:{...s}},tl=[];
  for(const e of[1,2]){if(e===2)sn.s2={...s};
@@ -726,7 +754,7 @@ function bestIdx(id,snap){const o=DEC[id].o;for(let i=0;i<o.length;i++){const b=
 const dimH=s=>Math.round(.75*s.kas+.25*s.lit),dimK=s=>Math.round((s.kep+s.ama)/2);
 const endKey=s=>(dimH(s)>=60?'H':'L')+(dimK(s)>=60?'H':'L');
 function bestPath(litv){const dec={};for(const e of[1,2])for(const id of EPDEC[e]){const snap=simulate(dec,litv,id).s;dec[id]=bestIdx(id,snap)}return dec}
-const e0Done=()=>E0.every((_,i)=>S.e0[i]&&S.e0[i].done);
+const e0Done=()=>E0.every((_,i)=>S.e0[i]&&S.e0[i].done)||!!lama0();
 const epDone=e=>EP[e].ch.every((_,i)=>S.ep[e].done[i]);
 function progCount(){let d=0;E0.forEach((_,i)=>{if(S.e0[i]&&S.e0[i].done)d++});[1,2].forEach(e=>EP[e].ch.forEach((_,i)=>{if(S.ep[e].done[i])d++}));return{d,n:E0.length+EP[1].ch.length+EP[2].ch.length}}
 
@@ -983,7 +1011,7 @@ function menu(sel){MU.sync('menu');const R=recompute(),p=progCount();
   {ic:'📝',t:'Sumatif',st:S.sum.done?`Nilai ${S.sum.score} · pretest ${S.pre.score}`:'20 soal · 5 jenis',lock:!S.end,why:'Selesaikan Episode 2 untuk membuka Sumatif.',info:'Ujian akhir 20 soal. Nilainya dibandingkan dengan pretest. Musik dimatikan selama Sumatif.',btn:S.sum.done?'Lihat hasil ►':'Mulai ►',act:()=>S.sum.done?sumRes():startTest('sum')}]})}
 function gameMenu(sel){MU.sync('menu');const n0=E0.filter((_,i)=>S.e0[i]&&S.e0[i].done).length,c=e=>EP[e].ch.filter((_,i)=>S.ep[e].done[i]).length;
  drum({title:'Pilih Episode',back:()=>menu(0),sel:sel!=null?sel:(!e0Done()?0:!epDone(1)?1:2),items:[
-  {ic:'📘',t:'Episode 0 · Belajar Dulu',st:`${n0}/${E0.length} chapter · Literasi ${lit()}`,done:e0Done(),info:'Lima chapter materi Aritmetika Sosial bersama Bu Laras. Setiap chapter berisi contoh, kesalahan umum, dan satu soal “Coba hitung”. Skornya menjadi Literasi.',act:()=>chapMenu(0)},
+  {ic:'📘',t:'Episode 0 · Belajar Dulu',st:`${n0}/${E0.length} chapter · Literasi ${lit()}`,done:e0Done(),info:'Enam chapter materi Aritmetika Sosial bersama Bu Laras. Setiap chapter berisi contoh, kesalahan umum, dan satu soal “Coba hitung”. Skornya menjadi Literasi.',act:()=>chapMenu(0)},
   {ic:'🏪',t:'Episode 1 · '+EP[1].t,st:`${c(1)}/${EP[1].ch.length} chapter`,done:epDone(1),lock:!e0Done(),why:'Selesaikan Episode 0 terlebih dahulu.',info:EP[1].d,act:()=>chapMenu(1)},
   {ic:'🎪',t:'Episode 2 · '+EP[2].t,st:`${c(2)}/${EP[2].ch.length} chapter`,done:epDone(2),lock:!epDone(1),why:'Selesaikan Episode 1 terlebih dahulu.',info:EP[2].d+' Hasil Episode 1 menentukan titik awalmu.',act:()=>chapMenu(2)}]})}
 function chapMenu(e){MU.sync('menu');const L=e===0?E0:EP[e].ch,dn=i=>e===0?!!(S.e0[i]&&S.e0[i].done):!!S.ep[e].done[i];let f=L.findIndex((_,i)=>!dn(i));if(f<0)f=0;
@@ -1095,14 +1123,15 @@ function lkHTML(k){const K=k==='k',f=(a,b)=>K?`<b>${a}</b>`:(b||'');
  const hdr=`<h1>${K?'Kunci Guru · ':''}LKPD Kelompok · ${GAME.judul}</h1><p class="mut">Matematika · Aritmetika Sosial · Fase D · Kelas VII · 3 JP · digunakan bersama gim novel visual</p>`;
  const idt=K?'':`<h2>Identitas Kelompok</h2><table><tr><th style="width:30%">Nama kelompok</th><td></td><th style="width:14%">Kelas</th><td style="width:20%"></td></tr></table><table><tr><th style="width:30%">Peran</th><th>Nama anggota</th><th style="width:34%">Tugas</th></tr><tr><td>Pemandu gim</td><td></td><td>Mengoperasikan gim, membacakan dialog</td></tr><tr><td>Penghitung</td><td></td><td>Menghitung dan memeriksa angka</td></tr><tr><td>Pencatat</td><td></td><td>Mengisi tabel dan jurnal LKPD</td></tr><tr><td>Juru bicara</td><td></td><td>Menyampaikan hasil ke kelas</td></tr></table>`;
  const tp=`<h2>Tujuan Pembelajaran</h2><ol>${TP.map(t=>`<li><b>${t[0]}</b> ${t[1]}</li>`).join('')}</ol>`;
- const rum=`<h2>Rumus Ringkas</h2><table><tr><th style="width:34%">Konsep</th><th>Rumus</th></tr><tr><td>Untung / rugi</td><td>Untung = penjualan − pembelian · Rugi = pembelian − penjualan</td></tr><tr><td>Persentase untung / rugi</td><td>(untung atau rugi) : harga beli × 100%</td></tr><tr><td>Diskon</td><td>Besar diskon = persen × harga awal · Harga bayar = harga awal − diskon</td></tr><tr><td>Bruto, neto, tara</td><td>Bruto = neto + tara · Tara persen dihitung dari bruto</td></tr><tr><td>Bunga tunggal</td><td>Bunga = modal × persen per tahun × (bulan : 12)</td></tr><tr><td>Pajak</td><td>Pajak = persen pajak × harga · Total = harga + pajak</td></tr></table>`;
+ const rum=`<h2>Rumus Ringkas</h2><table><tr><th style="width:34%">Konsep</th><th>Rumus</th></tr><tr><td>Untung / rugi</td><td>Untung = penjualan − pembelian · Rugi = pembelian − penjualan</td></tr><tr><td>Persentase untung / rugi</td><td>(untung atau rugi) : harga beli × 100%</td></tr><tr><td>Diskon</td><td>Besar diskon = persen × harga awal · Harga bayar = harga awal − diskon</td></tr><tr><td>Bruto, neto, tara</td><td>Bruto = neto + tara · Tara persen dihitung dari bruto</td></tr><tr><td>Bunga tunggal</td><td>Bunga = modal × persen per tahun × (bulan : 12)</td></tr><tr><td>Pajak</td><td>Pajak = persen pajak × harga · Total = harga + pajak</td></tr><tr><td>Taksiran</td><td>Bulatkan dulu, lalu hitung · Untuk menyiapkan uang, bulatkan ke atas</td></tr></table>`;
  const ptj=K?'':`<h2>Petunjuk</h2><ol><li>Mainkan gim bersama kelompok. Pemandu gim memegang perangkat; semua anggota ikut berdiskusi.</li><li>Kerjakan Kegiatan 1 setelah Episode 0, Kegiatan 2 dan 3 selama Episode 1–2, lalu Kegiatan 4 dan 5 setelah ending.</li><li>Tulis setiap alasan keputusan dengan angka, misalnya “karena untung Rp500 per roti”.</li><li>Gunakan 🧮 Kalkulator Kas di gim hanya untuk memeriksa, bukan menggantikan cara.</li></ol>`;
  const k1=`<h2>Kegiatan 1 · Episode 0: Menghitung Dasar</h2><table><tr><th style="width:5%">No</th><th style="width:43%">Soal</th><th>Cara / perhitungan</th><th style="width:16%">Hasil</th></tr>
  <tr><td>a</td><td>Koperasi membeli 30 roti seharga Rp60.000 total dan menjual Rp2.500 per roti. Berapa untungnya?</td><td>${f('30 × 2.500 = 75.000; 75.000 − 60.000')}</td><td>${f('Rp15.000')}</td></tr>
  <tr><td>b</td><td>20 pensil dibeli Rp40.000 dan terjual Rp46.000. Berapa persen untungnya?</td><td>${f('6.000 : 40.000 × 100%')}</td><td>${f('15%')}</td></tr>
  <tr><td>c</td><td>Baju Rp100.000 diskon 20%, lalu diskon 10%. Berapa harga bayarnya? Setara diskon berapa persen?</td><td>${f('100.000 − 20.000 = 80.000; 80.000 − 8.000')}</td><td>${f('Rp72.000; 28%')}</td></tr>
  <tr><td>d</td><td>Bruto 50 kg, tara 2%. Berapa tara dan netonya?</td><td>${f('2% × 50 = 1 kg; 50 − 1')}</td><td>${f('tara 1 kg; neto 49 kg')}</td></tr>
- <tr><td>e</td><td>Rp300.000 ditabung dengan bunga tunggal 8% per tahun. Berapa bunganya setelah 6 bulan?</td><td>${f('300.000 × 8% × 6/12')}</td><td>${f('Rp12.000')}</td></tr></table>
+ <tr><td>e</td><td>Rp300.000 ditabung dengan bunga tunggal 8% per tahun. Berapa bunganya setelah 6 bulan?</td><td>${f('300.000 × 8% × 6/12')}</td><td>${f('Rp12.000')}</td></tr>
+  <tr><td>f</td><td>29 kotak susu dibeli dengan harga Rp4.900 per kotak. Taksir uang yang perlu disiapkan, lalu bandingkan dengan hasil tepatnya.</td><td>${f('30 × 5.000 = 150.000; 29 × 4.900 = 142.100')}</td><td>${f('± Rp150.000; tepatnya Rp142.100')}</td></tr></table>
  <table><tr><th>Barang</th><th>Harga awal</th><th>Diskon</th><th>Besar diskon</th><th>Harga bayar</th></tr><tr><td>Buku</td><td>Rp10.000</td><td>10%</td><td>${f('Rp1.000')}</td><td>${f('Rp9.000')}</td></tr><tr><td>Tas</td><td>Rp80.000</td><td>25%</td><td>${f('Rp20.000')}</td><td>${f('Rp60.000')}</td></tr><tr><td>Botol minum</td><td>Rp40.000</td><td>20%</td><td>${f('Rp8.000')}</td><td>${f('Rp32.000')}</td></tr></table>`;
  const k2=`<h2>Kegiatan 2 · Membandingkan Dua Cara</h2><h3>A. Pemasok minuman (Episode 2, Chapter 1) — kebutuhan ±100 botol</h3><table><tr><th>Pemasok</th><th>Harga awal</th><th>Promo</th><th>Botol diterima</th><th>Total bayar</th><th>Harga per botol</th></tr><tr><td>A</td><td>Rp4.000</td><td>Diskon 10%</td><td>${f('100')}</td><td>${f('Rp360.000')}</td><td>${f('Rp3.600')}</td></tr><tr><td>B</td><td>Rp4.200</td><td>Beli 10 gratis 1</td><td>${f('110')}</td><td>${f('Rp420.000')}</td><td>${f('± Rp3.818')}</td></tr></table>
  <h3>B. Promo kue (Episode 2, Chapter 2) — modal Rp3.000, harga normal Rp5.000</h3><table><tr><th>Promo</th><th>Harga per kue</th><th>Untung per kue</th><th>Persentase untung</th></tr><tr><td>Beli 2 gratis 1</td><td>${f('± Rp3.333')}</td><td>${f('± Rp333')}</td><td>${f('± 11%')}</td></tr><tr><td>Diskon 25%</td><td>${f('Rp3.750')}</td><td>${f('Rp750')}</td><td>${f('25%')}</td></tr></table>

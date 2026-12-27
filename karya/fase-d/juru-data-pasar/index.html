@@ -172,9 +172,13 @@ const A=window.ASET||{},PR=window.PROMPT||{},BG=window.BGM||{};
 let S=null,SIMPAN=null;
 const $=q=>document.querySelector(q);
 const STG=()=>document.getElementById('stage');
-function baru(){return{v:1,nama:'',kelas:'',absen:'',mode:'mandiri',grup:[],gil:0,pro:false,ep:{},tant:null,suara:true,musik:true,pos:{s:'peta'}}}
+function baru(){return{v:1,angket:1,nama:'',kelas:'',absen:'',mode:'mandiri',grup:[],gil:0,pro:false,ep:{},tant:null,suara:true,musik:true,pos:{s:'peta'}}}
 function simpan(){if(SIMPAN)SIMPAN()}
-function muat(){const d=RSIMPAN.baca();return d&&d.v===1&&d.nama?d:null}
+function muat(){const d=RSIMPAN.baca();if(!(d&&d.v===1&&d.nama))return null;
+  /* progres sebelum ada kegiatan angket: geser langkah Rapat Paguyuban sebanyak 4 */
+  if(!d.angket){d.angket=1;const r=(d.ep||{}).rapat;if(r){if(r.step>=1)r.step+=4;const a={};for(const k in r.aksi||{})a[+k>=1?+k+4:k]=r.aksi[k];r.aksi=a}
+    if(d.pos&&d.pos.s==='ep'&&d.pos.id==='rapat'&&d.pos.step>=1)d.pos.step+=4}
+  return d}
 function im(n,cls,sty){return A[n]?`<img src="${A[n]}" class="${cls||''}" ${sty?`style="${sty}"`:''} alt="" draggable="false">`:''}
 function F(a,b){return`<span class="fr"><b>${a}</b><i>${b}</i></span>`}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -441,6 +445,33 @@ function aksiRekomendasi(el,done,cfg){
     else{bunyi('salah');salah.forEach(i=>el.querySelector(`.op[data-i="${i}"]`).classList.add('salah'));umpan(el,'s','Pernyataan bertanda merah tidak didukung data. Kesimpulan harus bisa ditunjukkan dari diagram.')}};
 }
 
+/* 11. Memilah pertanyaan: perlu data atau cukup satu jawaban */
+function aksiPilahTanya(el,done,cfg){
+  let i=0,kunci=false;const hs=[];
+  el.innerHTML=`<div class="lab"><div class="kiri"><p>${cfg.ket}</p><div class="paper kt" style="padding:1em 1.1em;margin-top:.6em;min-height:6em;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:1.15em"></div>
+  <div class="opsi"><button class="op" data-j="1"><b>Perlu data</b><br><small>Jawaban tiap orang bisa berbeda</small></button><button class="op" data-j="0"><b>Cukup satu jawaban</b><br><small>Tinggal dicek atau ditanyakan sekali</small></button></div><div class="umpan"></div></div>
+  <div class="kanan"><p><b><span class="ke">0</span> dari ${cfg.K.length} pertanyaan terpilah</b></p><table class="t" style="width:100%"><tr><th>Perlu data</th><th>Cukup satu jawaban</th></tr><tr><td class="d1" style="text-align:left;vertical-align:top;width:50%;height:9em;font-size:.85em"></td><td class="d0" style="text-align:left;vertical-align:top;font-size:.85em"></td></tr></table></div></div>`;
+  const kt=el.querySelector('.kt');
+  function tampil(){kt.innerHTML=i<cfg.K.length?cfg.K[i][0]:'Semua pertanyaan sudah terpilah!'}
+  el.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(kunci||i>=cfg.K.length)return;const k=cfg.K[i];
+    if(+b.dataset.j===k[1]){bunyi('benar');el.querySelector('.d'+k[1]).insertAdjacentHTML('beforeend',`<div style="margin-bottom:.35em">${k[0]}</div>`);umpan(el,'b',k[2]);i++;el.querySelector('.ke').textContent=i;tampil();if(i===cfg.K.length)done()}
+    else{bunyi('salah');umpan(el,'s','Belum tepat. Bayangkan kamu bertanya kepada 10 orang: apakah jawabannya bisa berbeda-beda?')}});
+  tampil();
+}
+/* 12. Menyusun angket bagian demi bagian */
+function aksiAngket(el,done,cfg){
+  let i=0;const isi=cfg.B.map(()=>'');
+  function gambar(){const b=cfg.B[i];
+    el.innerHTML=`<div class="lab"><div class="kiri" style="flex:1.25">${b?`<p><span class="tag">${i+1} dari ${cfg.B.length}</span><b>${b.j}</b></p><p style="margin-top:.3em">${b.k}</p><div class="opsi satu">${b.o.map((o,k)=>`<button class="op" data-k="${k}">${o[0]}</button>`).join('')}</div>`:`<p class="besar">Angketmu siap dibagikan!</p><p>Pertanyaannya jelas dan netral, pilihannya lengkap, yang ditanya beragam, dan jawabannya jujur.</p>`}<div class="umpan"></div><div class="stepnav nx" style="display:none"><button class="btn sec">${i<cfg.B.length-1?'Bagian berikutnya':'Lihat angket'}</button></div></div>
+    <div class="kanan" style="flex:.9"><div class="buku"><b style="font-size:1.15em">Angket Pasar Minggu</b>${cfg.B.map((x,k)=>`<div style="margin-top:.5em"><small><b>${x.l}</b></small><div class="a${k}">${isi[k]||'<span style="opacity:.55">belum diisi</span>'}</div></div>`).join('')}</div></div></div>`;
+    if(!b)return;
+    let beres=false;el.querySelectorAll('.op').forEach(x=>x.onclick=()=>{if(beres)return;const o=b.o[+x.dataset.k];el.querySelectorAll('.op').forEach(y=>y.classList.remove('salah'));
+      if(o[1]){beres=true;bunyi('benar');x.classList.add('benar');umpan(el,'b',o[2]);isi[i]=b.o[+x.dataset.k][3]||o[0];el.querySelector('.a'+i).innerHTML=isi[i];el.querySelector('.nx').style.display='';if(i===cfg.B.length-1)done()}
+      else{bunyi('salah');x.classList.add('salah');umpan(el,'s',o[2])}});
+    el.querySelector('.nx button').onclick=()=>{bunyi('klik');i++;gambar()}}
+  gambar();
+}
+
 /* ===== Konten ===== */
 const C=(id,x,sisi,e)=>({id,x,sisi:sisi||'l',e});
 const VIS={
@@ -568,15 +599,29 @@ const EP=[
  {t:'akibat',lines:[['alim','','Pesanan hari ini: 105 bolu, 75 lapis, 90 sus, dan 30 klepon. Diagram lingkarannya sudah menempel di etalase!'],['ucup','paham','Jadi persen harus dikalikan jumlah seluruh data. 35% dari 200 itu 70.'],['alim','','Tidak ada kue yang sisa terlalu banyak lagi. Terima kasih, {N}.']]},
  {t:'refleksi',op:['Mengubah persen menjadi banyak data','Mengubah persen menjadi sudut','Memilih jenis diagram','Memeriksa jumlah 100% dan 360°']},
  {t:'lencana'}]},
-{id:'rapat',no:5,judul:'Rapat Paguyuban',bg:'E05',bgS:'E10',len:'L05',lnm:'Juru Data Pasar',lok:'balai',akhir:true,tp:'Mengolah, menyajikan, dan menarik kesimpulan dari data untuk mengambil keputusan',steps:[
+{id:'rapat',no:5,judul:'Rapat Paguyuban',bg:'E05',bgS:'E10',len:'L05',lnm:'Juru Data Pasar',lok:'balai',akhir:true,tp:'Merumuskan pertanyaan, mengumpulkan, menyajikan, dan menyimpulkan data untuk mengambil keputusan',steps:[
  {t:'dlg',cast:[C('wati',3),C('ucup',5,'r','yakin')],lines:[
-  ['narr','','Sore hari, paguyuban mengadakan rapat di balai untuk persiapan Pasar Minggu.'],
-  ['wati','jelas','Kami membagikan kertas suara kepada 60 pengunjung: lapak mana yang paling mereka sukai. Pilihan terbanyak mendapat tempat di depan gerbang.'],
-  ['wati','senyum','Tugas akhirmu, {N}: cacah suaranya, sajikan, lalu beri rekomendasi di depan rapat.'],
-  ['ucup','yakin','Tidak usah dihitung, Bu. Sembako pasti menang, kan kebutuhan pokok!'],
-  ['wati','senyum','Kita putuskan dengan data, Ucup.']]},
+  ['narr','','Beberapa hari sebelum Pasar Minggu, paguyuban berkumpul di balai.'],
+  ['wati','jelas','Satu lapak akan mendapat tempat istimewa di depan gerbang. Kami ingin memilihnya berdasarkan kesukaan pengunjung.'],
+  ['wati','senyum','Kali ini datanya belum ada, {N}. Kamu yang menyusun pertanyaannya, mengumpulkan jawabannya, lalu memberi rekomendasi di depan rapat.'],
+  ['ucup','yakin','Tidak usah bertanya, Bu. Sembako pasti menang, kan kebutuhan pokok!'],
+  ['wati','senyum','Kita putuskan dengan data, Ucup. Dan data yang baik berawal dari pertanyaan yang baik.']]},
  {t:'konsep',items:[
-  {h:'Alur kerja juru data',t:'<b>Cacah</b> data dengan turus, <b>catat</b> ke tabel frekuensi, <b>sajikan</b> dengan diagram yang tepat, lalu <b>simpulkan</b> hanya dari yang ditunjukkan data.',v:()=>svgTabel()},
+  {h:'Pertanyaan yang perlu data',t:'Pertanyaan penyelidikan punya jawaban yang <b>beragam</b>, sehingga kita perlu bertanya kepada banyak orang.<br>Perlu data: "Buah apa yang disukai pengunjung?"<br>Cukup satu jawaban: "Berapa harga melon hari ini?"',v:()=>VIS.batang(KAT.es,[6,4,7,3])},
+  {h:'Angket yang adil',t:'Pertanyaannya <b>jelas</b> dan <b>tidak menggiring</b> ke satu jawaban. Pilihannya <b>lengkap</b> dan tidak tumpang tindih, supaya setiap orang punya tepat satu tempat menjawab.',v:()=>`<div class="buku"><div><small><b>Menggiring</b></small><br>"Es melon paling segar, kan?"</div><div style="margin-top:.7em"><small><b>Adil</b></small><br>"Es apa yang paling kamu sukai?"</div></div>`},
+  {h:'Siapa yang ditanya, dan bagaimana',t:'Tanyai orang yang <b>beragam</b>: waktu dan tempatnya berbeda. Pilih cara yang membuat mereka berani menjawab <b>jujur</b>, lalu catat setiap jawaban apa adanya.',v:()=>VIS.turus(12,'12 jawaban')}]},
+ {t:'aksi',judul:'Pilah Pertanyaan',peran:'Pencatat',cfg:()=>({fn:aksiPilahTanya,ket:'Ucup menulis enam pertanyaan. Mana yang perlu data dari banyak orang?',K:[['Dengan apa pengunjung datang ke pasar?',1,'Tepat. Ada yang berjalan kaki, bersepeda, atau naik motor.'],['Pukul berapa gerbang pasar dibuka?',0,'Tepat. Cukup ditanyakan sekali kepada pengelola.'],['Berapa kali pengunjung berbelanja dalam seminggu?',1,'Tepat. Jawaban tiap pengunjung bisa berbeda.'],['Berapa harga satu kilogram beras di warung Pak Darman hari ini?',0,'Tepat. Harganya tinggal dilihat di warung.'],['Siapa ketua paguyuban Pasar Kampung?',0,'Tepat. Jawabannya hanya satu, yaitu Bu Wati.'],['Lapak mana yang paling disukai pengunjung?',1,'Tepat. Inilah pertanyaan yang dibutuhkan rapat!']]})},
+ {t:'aksi',judul:'Susun Angket Pasar Minggu',peran:'Penyaji',cfg:()=>({fn:aksiAngket,B:[
+  {l:'Pertanyaan',j:'Tulis pertanyaannya',k:'Kalimat mana yang jelas dan tidak menggiring jawaban?',o:[['Sembako itu kebutuhan pokok. Setuju, kan, kalau lapaknya di depan?',0,'Kalimat ini menggiring orang untuk setuju dengan Ucup.'],['Bagaimana pendapatmu tentang pasar?',0,'Terlalu luas. Jawabannya tidak menunjukkan lapak yang disukai.'],['Lapak mana yang paling kamu sukai di Pasar Kampung?',1,'Jelas, netral, dan langsung menjawab kebutuhan rapat.']]},
+  {l:'Pilihan jawaban',j:'Tentukan pilihan jawabannya',k:'Setiap pengunjung harus punya tepat satu tempat menjawab.',o:[['Makanan, Minuman, Sembako',0,'Tumpang tindih: es buah bisa masuk makanan atau minuman, sedangkan sayur tidak jelas tempatnya.'],['Es Buah, Sembako, Sayur, Toko Kue (pilih satu)',1,'Keempat lapak tercantum dan tidak ada yang tumpang tindih.'],['Suka, Tidak suka',0,'Pilihan ini tidak menunjukkan lapak mana yang dimaksud.']]},
+  {l:'Yang ditanya',j:'Pilih siapa yang ditanya',k:'Rapat ingin tahu kesukaan pengunjung pasar secara umum.',o:[['60 pengunjung pada pagi, siang, dan sore, di berbagai sudut pasar',1,'Pengunjungnya beragam, jadi datanya mewakili pengunjung pasar.'],['60 pembeli yang sedang antre di warung sembako',0,'Mereka memang sedang membeli sembako, jadi hasilnya berat sebelah.'],['Lima teman dekat Ucup',0,'Terlalu sedikit, dan mereka belum tentu mewakili pengunjung pasar.']]},
+  {l:'Cara mengumpulkan',j:'Tentukan cara mengumpulkannya',k:'Cara mana yang membuat orang menjawab dengan jujur?',o:[['Angkat tangan di depan para pedagang',0,'Pengunjung bisa sungkan kepada pedagang, sehingga jawabannya belum tentu jujur.'],['Ucup mengisikan jawaban sesuai perkiraannya',0,'Itu tebakan Ucup, bukan data pengunjung.'],['Kertas suara tanpa nama, dilipat, lalu dimasukkan ke kotak',1,'Rahasia terjaga, dan setiap orang memberi tepat satu suara.']]}]})},
+ {t:'dlg',cast:[C('wati',3),C('ucup',5,'r','bingung')],lines:[
+  ['narr','','Angketmu dibagikan sejak pagi sampai sore. Menjelang rapat, 60 kertas suara sudah terkumpul di dalam kotak.'],
+  ['ucup','bingung','Kertasnya banyak sekali. Kalau begini, aku tidak bisa menebak siapa yang menang.'],
+  ['wati','jelas','Itu sebabnya kita mencacah. Lanjutkan tugasmu, {N}: cacah suaranya, sajikan, lalu beri rekomendasi.']]},
+ {t:'konsep',items:[
+  {h:'Alur kerja juru data',t:'<b>Tanyakan</b> dengan angket yang adil, <b>cacah</b> data dengan turus, <b>catat</b> ke tabel frekuensi, <b>sajikan</b> dengan diagram yang tepat, lalu <b>simpulkan</b> hanya dari yang ditunjukkan data.',v:()=>svgTabel()},
   {h:'Kesimpulan yang sah',t:'Kesimpulan harus bisa <b>ditunjuk di diagram</b>. Pendapat pribadi boleh disampaikan, tetapi keputusan rapat mengikuti data.',v:()=>VIS.batang(KAT.lapak,[18,10,12,20],{skala:2,kotak:10})}]},
  {t:'aksi',judul:'Cacah Kertas Suara',peran:'Pencacah',cfg:()=>({fn:aksiCacahKartu,kat:KAT.lapak,f:[18,10,12,20],bobot:2,satuan:['Lapak','suara'],satuanKartu:'bundel',labelKartu:i=>'Bundel ke-'+(i+1)+' (2 suara)',ket:'Kertas suara sudah dijepit per bundel. Setiap bundel berisi 2 suara untuk lapak yang sama. Ketuk lapaknya.'})},
  {t:'aksi',judul:'Diagram Batang Hasil Suara',peran:'Penyaji',cfg:()=>({fn:aksiBatang,kat:KAT.lapak,f:[18,10,12,20],skala:2,kotak:10,judul:'Lapak Pilihan Pengunjung',ket:'Sajikan hasil suara dengan diagram batang.'})},
@@ -586,15 +631,16 @@ const EP=[
   {b:'C3',t:'isi',q:'Berapa derajat sudut sektor toko kue?',fig:tabelHTML(KAT.lapak,[18,10,12,20]),a:120,u:'derajat',h:'20 dari 60 suara. Hitung 20/60 × 360°.',p:'20/60 × 360° = 120°.'},
   {b:'C4',t:'isi',q:'Berapa selisih suara lapak terbanyak dan lapak tersedikit?',fig:batangSVG({kat:KAT.lapak,seri:[[18,10,12,20]],skala:2,kotak:10}),a:10,u:'suara',h:'Terbanyak toko kue, tersedikit sembako.',p:'20 − 10 = 10 suara.'},
   {b:'C5',t:'pg',q:'Bu Wati ingin peserta rapat langsung melihat bagian tiap lapak dari seluruh 60 pengunjung. Penyajian yang paling tepat adalah ...',op:['Diagram lingkaran, karena menunjukkan bagian dari keseluruhan','Diagram batang dengan sumbu dimulai dari 10 agar perbedaan tampak jelas','Daftar turus saja tanpa diagram','Diagram batang tanpa skala'],a:0,satu:true,fb:{1:'Sumbu yang tidak dimulai dari 0 menyesatkan.',2:'Turus untuk mencacah, sulit dibaca peserta rapat.',3:'Tanpa skala, nilai batang tidak dapat dibaca.'},h:'Kata kuncinya "bagian dari seluruh pengunjung".',p:'Diagram lingkaran menunjukkan bagian dari keseluruhan.'},
-  {b:'C6',t:'pg',q:'Ucup tetap berpendapat sembako harus di depan gerbang. Tanggapan juru data yang paling tepat adalah ...',op:['Data menunjukkan sembako paling sedikit dipilih (10 dari 60). Pendapat boleh, tetapi keputusan rapat mengikuti data pengunjung','Ucup benar karena sembako memang penting','Ulangi pemungutan suara sampai sembako menang','Data tidak perlu ditunjukkan, cukup suara terbanyak di rapat'],a:0,satu:true,fb:{1:'Pentingnya barang tidak sama dengan pilihan pengunjung pada data ini.',2:'Mengulang sampai hasil sesuai keinginan tidak jujur terhadap data.',3:'Keputusan yang baik menunjukkan datanya.'},h:'Cari tanggapan yang menyebut angka dari data.',p:'Keputusan didasarkan pada data: sembako 10 suara, terkecil.'}]},
+  {b:'C6',t:'pg',q:'Ucup tetap berpendapat sembako harus di depan gerbang. Tanggapan juru data yang paling tepat adalah ...',op:['Data menunjukkan sembako paling sedikit dipilih (10 dari 60). Pendapat boleh, tetapi keputusan rapat mengikuti data pengunjung','Ucup benar karena sembako memang penting','Ulangi pemungutan suara sampai sembako menang','Data tidak perlu ditunjukkan, cukup suara terbanyak di rapat'],a:0,satu:true,fb:{1:'Pentingnya barang tidak sama dengan pilihan pengunjung pada data ini.',2:'Mengulang sampai hasil sesuai keinginan tidak jujur terhadap data.',3:'Keputusan yang baik menunjukkan datanya.'},h:'Cari tanggapan yang menyebut angka dari data.',p:'Keputusan didasarkan pada data: sembako 10 suara, terkecil.'},
+  {b:'C5',t:'pg',q:'Tahun depan, Ucup ingin mengetahui jam belanja yang paling disukai pengunjung. Angket mana yang paling baik?',op:['"Belanja pagi lebih segar, kan? Ya atau tidak"','"Kapan kamu paling suka berbelanja? Pagi, siang, atau sore (pilih satu)"','"Kapan kamu berbelanja? Pagi, sebelum siang, atau siang"','"Apakah kamu suka berbelanja?"'],a:1,satu:true,fb:{0:'Kalimatnya menggiring orang untuk memilih pagi.',2:'"Pagi" dan "sebelum siang" tumpang tindih, dan sore tidak ada.',3:'Jawabannya tidak menunjukkan jam belanja.'},h:'Cari pertanyaan yang netral dengan pilihan yang lengkap dan tidak tumpang tindih.',p:'Pertanyaannya netral, dan setiap pengunjung punya tepat satu pilihan.'}]},
  {t:'hasil'},
  {t:'akibat',lines:[['wati','bangga','Rapat sepakat: toko kue di depan gerbang, es buah di sampingnya. Semua pedagang setuju karena datanya jelas.'],['wati','bangga','Mulai sekarang setiap lapak mencatat penjualan dengan turus dan diagram. Kamu resmi menjadi Juru Data Pasar, {N}!'],['ucup','paham','Aku juga mau jadi juru data yang memakai data, bukan tebakan!']]},
- {t:'refleksi',op:['Mencacah dan mencatat data','Menyusun diagram batang','Menyusun diagram lingkaran','Menarik kesimpulan dari data']},
+ {t:'refleksi',op:['Menyusun pertanyaan dan angket','Mencacah dan mencatat data','Menyusun diagram batang dan lingkaran','Menarik kesimpulan dari data']},
  {t:'lencana'}]}
 ];
 const EPI=id=>EP.find(e=>e.id===id);
 const URUT=['lat','es','sem','say','kue','rapat'];
-const LANGKAH={lat:'Ulangi Pelatihan: latih membaca turus (1 ikat = 5) dan rumus sudut f/n × 360°.',es:'Latih lagi mencacah dengan turus dan membaca skala diagram batang.',sem:'Latih memilih skala dan selalu memulai sumbu tegak dari 0.',say:'Latih menghitung sudut sektor dan memeriksa jumlahnya 360°.',kue:'Latih mengubah persen menjadi banyak data (persen × jumlah) dan sudut (persen × 360°).',rapat:'Latih menarik kesimpulan yang dapat ditunjukkan dari diagram.'};
+const LANGKAH={lat:'Ulangi Pelatihan: latih membaca turus (1 ikat = 5) dan rumus sudut f/n × 360°.',es:'Latih lagi mencacah dengan turus dan membaca skala diagram batang.',sem:'Latih memilih skala dan selalu memulai sumbu tegak dari 0.',say:'Latih menghitung sudut sektor dan memeriksa jumlahnya 360°.',kue:'Latih mengubah persen menjadi banyak data (persen × jumlah) dan sudut (persen × 360°).',rapat:'Latih menyusun angket yang adil dan menarik kesimpulan yang dapat ditunjukkan dari diagram.'};
 
 /* ---------- Mode Tantangan ---------- */
 function buatTantangan(){const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const qs=buatGerbang().slice(0,4);
@@ -754,11 +800,11 @@ R.laporan=()=>{const el=STG();musik('ceria');
 
 /* ===== Info ===== */
 R.panduan=()=>{const el=STG();el.innerHTML=im('M01','bg','filter:brightness(.6)')+topbar('Panduan','peta')+`<div class="pan paper"><div style="display:flex;gap:2em"><div style="flex:1"><h2>Tujuan Pembelajaran</h2><ul class="l">
-  <li>Mencacah data dengan turus dan menyusunnya dalam tabel frekuensi.</li><li>Menyajikan data dalam diagram batang dengan skala yang tepat dan sumbu tegak dimulai dari 0.</li><li>Menghitung sudut dan persen, lalu menyajikan data dalam diagram lingkaran.</li><li>Memilih penyajian yang tepat dan menarik kesimpulan yang didukung data.</li></ul>
+  <li>Merumuskan pertanyaan yang memerlukan data dan menyusun angket yang adil untuk mengumpulkannya.</li><li>Mencacah data dengan turus dan menyusunnya dalam tabel frekuensi.</li><li>Menyajikan data dalam diagram batang dengan skala yang tepat dan sumbu tegak dimulai dari 0.</li><li>Menghitung sudut dan persen, lalu menyajikan data dalam diagram lingkaran.</li><li>Memilih penyajian yang tepat dan menarik kesimpulan yang didukung data.</li></ul>
   <h3>Materi</h3><p>Penyajian data: tabel, diagram batang, dan diagram lingkaran (Kelas VII, Fase D, elemen Analisis Data dan Peluang).</p>
   <h3>Alokasi waktu</h3><p>Sekitar 5 × 40 menit: pelatihan, empat lapak, dan rapat paguyuban.</p></div>
   <div style="flex:1"><h2>Cara Bermain</h2><ul class="l"><li>Mulai dari <b>Pelatihan</b> di balai. Lulus bila minimal 4 dari 5 soal gerbang tuntas.</li><li>Bantu empat lapak berurutan: es buah, sembako, sayur, dan toko kue. Tiap lapak: cerita, penjelasan Bu Wati, kegiatan, soal, akibat, refleksi, lencana.</li><li>Setiap soal punya <b>3 kesempatan</b>: coba lagi, lalu petunjuk, lalu kunci (ditandai belum tuntas).</li><li>Bintang: benar di percobaan ke-1 = 3, ke-2 = 2, ke-3 atau kunci = 1.</li><li><b>Mode kelompok</b>: kelompok menjawab soal bergiliran dan mengumpulkan poin di papan skor. Di setiap kegiatan bagi peran pencacah, pencatat, dan penyaji.</li><li>Progres tersimpan otomatis. Laporan A4 dapat dicetak dari peta.</li></ul></div></div></div>`;ikatTop()};
-const RANGKUM=[['Turus','Satu data = satu garis. Garis kelima mencoret empat garis: satu ikat = 5.'],['Tabel frekuensi','Frekuensi = banyak data tiap kategori. Jumlah frekuensi = banyak data.'],['Diagram batang','Batang sama lebar dan berjarak sama, sumbu tegak dimulai dari 0, skala tetap.'],['Memilih skala','Batang tertinggi muat dan nilai mudah dibaca di garis kotak.'],['Diagram lingkaran','Sudut = f/n × 360°. Jumlah semua sudut 360°.'],['Persen','Persen = f/n × 100%. Banyak = persen × jumlah data. Sudut = persen × 360°.'],['Memilih diagram','Batang untuk membandingkan banyaknya; lingkaran untuk bagian dari keseluruhan.'],['Menyimpulkan','Kesimpulan harus dapat ditunjukkan dari data, bukan tebakan.']];
+const RANGKUM=[['Pertanyaan dan angket','Pertanyaan perlu data bila jawabannya beragam. Angket: jelas, tidak menggiring, pilihan lengkap dan tidak tumpang tindih.'],['Turus','Satu data = satu garis. Garis kelima mencoret empat garis: satu ikat = 5.'],['Tabel frekuensi','Frekuensi = banyak data tiap kategori. Jumlah frekuensi = banyak data.'],['Diagram batang','Batang sama lebar dan berjarak sama, sumbu tegak dimulai dari 0, skala tetap.'],['Memilih skala','Batang tertinggi muat dan nilai mudah dibaca di garis kotak.'],['Diagram lingkaran','Sudut = f/n × 360°. Jumlah semua sudut 360°.'],['Persen','Persen = f/n × 100%. Banyak = persen × jumlah data. Sudut = persen × 360°.'],['Memilih diagram','Batang untuk membandingkan banyaknya; lingkaran untuk bagian dari keseluruhan.'],['Menyimpulkan','Kesimpulan harus dapat ditunjukkan dari data, bukan tebakan.']];
 R.referensi=p=>{const el=STG();const tab=p.tab||'pustaka';let isi='';
   if(tab==='pustaka')isi=`<h2>Daftar Pustaka</h2><ul class="l"><li>Badan Standar, Kurikulum, dan Asesmen Pendidikan. (2024). <i>Capaian Pembelajaran Matematika Fase D</i>. Elemen Analisis Data dan Peluang.</li><li>Pusat Kurikulum dan Pembelajaran. (2025). <i>Pemetaan Materi Esensial Matematika</i>. Kementerian Pendidikan Dasar dan Menengah. Bagian Penyajian Data, Fase D.</li><li>Susanto, D., dkk. (2022). <i>Matematika untuk SMP/MTs Kelas VII</i>. Pusat Perbukuan, Kemendikbudristek. Bagian penyajian data.</li></ul>
   <h3>Catatan aset</h3><p>Seluruh ilustrasi bergaya paper cutout dibuat dengan bantuan AI generatif berdasarkan prompt yang dapat dilihat dan disalin pada tab Galeri Aset AI. Diagram, turus, dan angka digambar oleh kode. Efek suara dibuat dengan Web Audio API.</p>`;
