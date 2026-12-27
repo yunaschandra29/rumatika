@@ -179,7 +179,7 @@
   }
 
   /* ---------- Toko (/kelas/founder/#toko): kunjungan dan klik tombol produk, lihat rekapToko di worker/toko.js ---------- */
-  var ASAL = { mgmp: "MGMP", wa: "WhatsApp", ig: "Instagram", yt: "YouTube", fb: "Facebook", tiktok: "TikTok", google: "Google", situs: "Halaman lain di Rumatika", langsung: "Langsung atau tidak diketahui", lain: "Situs lain" };
+  var ASAL = { mgmp: "MGMP", wa: "WhatsApp", ig: "Instagram", yt: "YouTube", fb: "Facebook", tiktok: "TikTok", iklan: "Iklan di beranda", google: "Google", situs: "Halaman lain di Rumatika", langsung: "Langsung atau tidak diketahui", lain: "Situs lain" };
   function persen(a, b) { return b ? nilai(a / b * 100) + "%" : "0%"; }
   function hariToko(id, H, k, pesan) {
     var m = Math.max.apply(null, H.map(function (h) { return h[k]; })), r = H.reduce(function (a, b) { return b[k] > a[k] ? b : a; });

@@ -17,7 +17,7 @@ const SKEMA = [
   "CREATE TABLE IF NOT EXISTS hitungan (kunci TEXT PRIMARY KEY, jumlah INTEGER NOT NULL DEFAULT 0)"
 ];
 const TAMBAH = "INSERT INTO toko_hitung (hari, jenis, barang, jumlah) VALUES (?1, ?2, ?3, 1) ON CONFLICT(hari, jenis, barang) DO UPDATE SET jumlah = jumlah + 1";
-export const ASAL = ["mgmp", "wa", "ig", "yt", "fb", "tiktok", "google", "situs", "langsung", "lain"];
+export const ASAL = ["mgmp", "wa", "ig", "yt", "fb", "tiktok", "iklan", "google", "situs", "langsung", "lain"];
 const LAMA = 30;
 
 let siap = false;

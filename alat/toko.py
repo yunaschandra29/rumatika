@@ -28,6 +28,26 @@ def baca(akar):
     return json.loads(berkas.read_text(encoding="utf-8"))
 
 
+def iklan(toko):
+    """Isi iklan Toko di beranda. Hanya produk yang tautan belinya sudah ada; kosong jika `iklan` di toko.json dimatikan."""
+    if not toko.get("iklan", True):
+        return []
+    w = [x for x in toko.get("worksheet", []) if x.get("tautan")]
+    p = [x for f in toko["fase"] for x in f.get("paket", []) if x.get("tautan") and x["nama"].startswith("Paket Lengkap Kelas ")]
+    hasil = []
+    if w:
+        k = [str(x["kelas"]) for x in w]
+        hasil.append({"untuk": "Untuk latihan murid", "judul": "Worksheet Matematika Kelas " + (k[0] if len(k) == 1 else f"{k[0]} sampai {k[-1]}"),
+                      "isi": "50 lembar kerja per kelas, lengkap dengan kunci jawaban.", "harga": rupiah(toko["harga"]["worksheet"]) + " per kelas",
+                      "ke": "worksheet", "sampul": [w[i]["sampul"] for i in sorted({0, len(w) // 2, len(w) - 1})]})
+    if p:
+        k, h = [x["nama"].rsplit(" ", 1)[1] for x in p], sorted({x["harga"] for x in p})
+        hasil.append({"untuk": "Untuk guru", "judul": "Paket Lengkap Kelas " + (k[0] if len(k) == 1 else ", ".join(k[:-1]) + " dan " + k[-1]),
+                      "isi": "Buku Murid, PPT, dan lembar kerja untuk satu tahun.", "harga": ("mulai " if len(h) > 1 else "") + rupiah(h[0]) + " per kelas",
+                      "ke": "paket", "sampul": [x["sampul"][0] for x in p[:3]]})
+    return hasil
+
+
 def id_bab(b):
     return f"bab-{b['kelas'].lower()}-{b['no']}"
 
@@ -452,9 +472,10 @@ def tulis(A, katalog):
         if lama.is_dir() and lama.name not in ada:
             shutil.rmtree(lama)
     (akar / "data" / "toko-produk.json").write_text(json.dumps(PRODUK, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    # untuk portal (tombol di Ruang Fase)
+    # untuk portal (tombol di Ruang Fase dan iklan Toko saat beranda dibuka)
     (akar / "data" / "toko.js").write_text(
         "/* Dibuat otomatis oleh alat/artikel.py dari data/konten/toko.json. Jangan diedit manual. */\n"
-        "window.RUMATIKA_TOKO = " + json.dumps({f["kode"]: f"toko/fase-{f['kode'].lower()}/" for f in toko["fase"]}) + ";\n",
+        "window.RUMATIKA_TOKO = " + json.dumps({f["kode"]: f"toko/fase-{f['kode'].lower()}/" for f in toko["fase"]}) + ";\n"
+        "window.RUMATIKA_IKLAN = " + json.dumps(iklan(toko), ensure_ascii=False) + ";\n",
         encoding="utf-8")
     return [f"{A.SITUS}/toko/"] + [f"{A.SITUS}/toko/fase-{f['kode'].lower()}/" for f in toko["fase"]]

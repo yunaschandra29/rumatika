@@ -565,6 +565,18 @@
 </dialog>
 
 <!-- Tur pengenalan: dibuka setelah sambutan ("Mulai Jelajahi") atau lewat tombol data-buka-tur. Isi gambar diisi assets/site.js dari katalog. -->
+<dialog class="sambutan iklan" id="iklan" aria-labelledby="iklan-judul">
+  <div class="iklan-isi">
+    <button type="button" class="sambutan-tutup" data-tutup-iklan aria-label="Tutup iklan Toko">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="iklan-judul">Butuh lembar latihan atau bahan mengajar?</h2>
+    <p>Tersedia di Toko Rumatika. Gim, MPI, dan lab maya tetap gratis.</p>
+    <div class="iklan-pilihan" id="iklan-pilihan"></div>
+    <button type="button" class="tombol tombol-garis" id="iklan-lanjut" data-tutup-iklan>Lanjut ke Rumatika</button>
+  </div>
+</dialog>
+
 <dialog class="tur" id="tur" aria-label="Tur singkat Rumatika">
   <div class="tur-isi">
     <div class="tur-kepala">

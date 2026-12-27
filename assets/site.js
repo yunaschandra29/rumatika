@@ -733,6 +733,30 @@
     document.addEventListener("click", function (e) { if (e.target.closest("[data-buka-tur]")) bukaTur(); });
   }
 
+  /* ---------- iklan Toko ----------
+     Permintaan pemilik (27 Desember 2026): tampil setiap kali orang masuk Rumatika, yaitu sekali per sesi browser
+     saat beranda terbuka. Menunggu intro, sambutan, dan tur selesai. Isinya dari data/toko.js (alat/toko.py).
+     Tidak tampil di halaman karya, di dalam gim, di Mode Kelas, dan di TKA Bisa!. */
+  var iklan = $("#iklan"), IKLAN = window.RUMATIKA_IKLAN || [];
+  function bukaIklan() {
+    var h = location.hash.replace(/^#/, "");
+    if (!iklan || !iklan.showModal || !IKLAN.length || PRATINJAU || (h && h !== "beranda") || adaSesi("rumatika-iklan")) return;
+    if (document.documentElement.classList.contains("intro-on") || $("dialog[open]")) return;
+    simpanSesi("rumatika-iklan");
+    $("#iklan-pilihan").innerHTML = IKLAN.map(function (x) {
+      return '<a href="toko/?dari=iklan#' + esc(x.ke) + '"><span class="iklan-sampul">' + x.sampul.map(function (s) { return '<img src="' + esc(s) + '" alt="">'; }).join("") +
+        '</span><span class="iklan-teks"><small>' + esc(x.untuk) + "</small><b>" + esc(x.judul) + "</b><span>" + esc(x.isi) + "</span><strong>" + esc(x.harga) + "</strong></span></a>";
+    }).join("");
+    iklan.showModal();
+    $(".sambutan-tutup", iklan).focus();   /* di atas, supaya layar pendek tidak tergulir */
+  }
+  function nantiIklan() { setTimeout(bukaIklan, 500); }
+  if (iklan) {
+    iklan.addEventListener("click", function (e) { if (e.target === iklan || e.target.closest("[data-tutup-iklan], a")) iklan.close(); });
+    [sambutan, tur].forEach(function (d) { if (d) d.addEventListener("close", nantiIklan); });
+    window.addEventListener("hashchange", nantiIklan);
+  }
+
   /* ---------- intro motion graphic ----------
      Kelas intro-on dipasang oleh skrip kecil di <head> (setiap kali beranda dibuka langsung).
      Sambutan baru dibuka setelah intro selesai. */
@@ -765,5 +789,5 @@
   window.addEventListener("hashchange", function () { rute(false); });
   rute(true);
   muatStatistik();
-  jalankanIntro(function () { setTimeout(bukaSambutan, 350); });
+  jalankanIntro(function () { setTimeout(function () { bukaSambutan(); nantiIklan(); }, 350); });
 })();

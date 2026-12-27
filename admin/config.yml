@@ -185,6 +185,7 @@ collections:
         file: data/konten/toko.json
         format: json
         fields:
+          - { name: iklan, label: Tampilkan iklan Toko saat beranda dibuka, widget: boolean, default: true, required: false }
           - name: harga
             label: Harga satuan (rupiah, tanpa titik)
             widget: object
